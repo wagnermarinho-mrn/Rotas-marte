@@ -125,6 +125,10 @@ out['source'] = ' e '.join(srcs) if srcs else 'nenhuma fonte respondeu'
 dec = sum(1 for v in out['metar'].values() if v['src'] in ('REDEMET', 'AISWEB'))
 out['note'] = ('METAR e TAF da REDEMET (DECEA).' if srcs == ['REDEMET'] else
                'A etiqueta ao lado de cada mensagem diz de onde ela veio; a fonte oficial é a REDEMET.')
-json.dump(out, open('data/wx.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# nunca publicar chave ou senha: apaga qualquer ocorrência delas do que vai para o site e para o log
+txt = json.dumps(out, ensure_ascii=False, indent=0)
+for sec in (key, ak, ap):
+    if sec: txt = txt.replace(sec, '***'); out['log'] = [l.replace(sec, '***') for l in out['log']]
+open('data/wx.json', 'w', encoding='utf-8').write(txt)
 print(len(out['metar']), 'METAR', len(out['taf']), 'TAF', 'DECEA:', dec, out['source'])
 for l in out['log']: print('  ', l)
