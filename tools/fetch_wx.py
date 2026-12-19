@@ -55,6 +55,16 @@ def chunks(n):
 # 1. API REDEMET (precisa de chave)
 key = os.environ.get('REDEMET_API_KEY', '').strip().strip('"\'').strip()
 if key:
+    # testa onde o gateway aceita a chave (query api_key, ou cabeçalhos x-api-key / apikey)
+    for modo in ('query', 'x-api-key', 'apikey'):
+        tu = 'https://api-redemet.decea.mil.br/mensagens/metar/SBMT' + ('?api_key=' + urllib.parse.quote(key) if modo == 'query' else '')
+        hd = {'User-Agent': 'Mozilla/5.0 (rotas-marte; site estatico)'}
+        if modo != 'query': hd[modo] = key
+        try:
+            with urllib.request.urlopen(urllib.request.Request(tu, headers=hd), timeout=30) as f: f.read()
+            out['log'].append(f'REDEMET teste {modo}: OK'); KEYMODE = modo; break
+        except urllib.error.HTTPError as e: out['log'].append(f'REDEMET teste {modo}: HTTP {e.code}')
+        except Exception as e: out['log'].append(f'REDEMET teste {modo}: {type(e).__name__}')
     # diagnóstico sem expor a chave: só o tamanho e se tem caractere estranho
     out['log'].append(f'REDEMET chave: {len(key)} caracteres, ' + ('só letras e números' if key.isalnum() else 'tem caracteres além de letras e números'))
     ini = (now - datetime.timedelta(hours=3)).strftime('%Y%m%d%H'); fim = now.strftime('%Y%m%d%H')
