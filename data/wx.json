@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T18:40:03Z",
+"updated": "2026-12-19T18:41:25Z",
 "metar": {
 "SBKP": {
 "icaoId": "SBKP",
@@ -75,5 +75,5 @@
 }
 },
 "taf": {},
-"taf_error": "IncompleteRead(13974 bytes read, 1296 more expected)"
+"taf_error": "HTTP Error 502: Bad Gateway"
 }
