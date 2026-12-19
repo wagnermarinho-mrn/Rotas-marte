@@ -106,3 +106,14 @@ footer.site{font-size:13px;color:var(--mut);border-top:1px solid var(--line);mar
 .camlist a span{font-size:13px;color:var(--mut)}
 .src{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px}
 @media(max-width:799px){#wOv{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}#wOv button{flex:0 0 auto}}
+
+.fplc{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin:0 0 12px}
+.fplc h3{margin:6px 0 8px}
+.fr{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fr span{font-size:13px;color:var(--mut)}
+.fr code,.fplc pre{font:600 14px ui-monospace,Menlo,Consolas,monospace;word-break:break-word;white-space:pre-wrap;margin:0}
+.fplc details{margin-top:10px}.fplc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.fplc pre{background:light-dark(#f3f5fa,#111a33);padding:10px;border-radius:8px;margin:6px 0}
+button.cp{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--band);background:transparent;color:var(--ink);font:700 14px "Red Hat Text",sans-serif;cursor:pointer}
+:root:not([data-theme=light]) button.cp{border-color:light-dark(var(--band),#7ea2ff)}
+@media(max-width:599px){.fr{grid-template-columns:1fr auto}.fr span{grid-column:1/-1}}

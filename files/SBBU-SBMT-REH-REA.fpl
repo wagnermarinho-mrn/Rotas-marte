@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-19T19:15:57Z</created>
+<created>2026-12-19T19:28:22Z</created>
 <waypoint-table>
-<waypoint><identifier>SDPW</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.710556</lat><lon>-47.619444</lon><comment>SDPW</comment></waypoint>
-<waypoint><identifier>PEDRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.824722</lat><lon>-47.573611</lon><comment>PEDRAS</comment></waypoint>
-<waypoint><identifier>CAPIV</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.996111</lat><lon>-47.498889</lon><comment>CAPIVARI</comment></waypoint>
+<waypoint><identifier>SBBU</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.345000</lat><lon>-49.053889</lon><comment>SBBU</comment></waypoint>
 <waypoint><identifier>ITU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.266667</lat><lon>-47.298056</lon><comment>ITU</comment></waypoint>
 <waypoint><identifier>CABRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.306389</lat><lon>-47.131389</lon><comment>CABREÚVA</comment></waypoint>
 <waypoint><identifier>PIRAP</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.396389</lat><lon>-46.999444</lon><comment>PIRAPORA</comment></waypoint>
@@ -16,10 +14,8 @@
 <waypoint><identifier>MEMOR</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526667</lat><lon>-46.664444</lon><comment>MEMORIAL</comment></waypoint>
 <waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
 </waypoint-table>
-<route><route-name>SDPW-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
-<route-point><waypoint-identifier>SDPW</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
-<route-point><waypoint-identifier>PEDRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
-<route-point><waypoint-identifier>CAPIV</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route><route-name>SBBU-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBBU</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
 <route-point><waypoint-identifier>ITU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
 <route-point><waypoint-identifier>CABRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
 <route-point><waypoint-identifier>PIRAP</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>

@@ -31,14 +31,14 @@ function pick(o, d, k, id) {
   $('kHeli').disabled = !hasH; $('kAviao').disabled = !hasA;
   $('kHeli').setAttribute('aria-pressed', k === 'heli'); $('kAviao').setAttribute('aria-pressed', k === 'aviao');
   const msg = $('kmsg');
-  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn + ' ' + all[0].on) ? 'É heliponto: só helicóptero.' : 'Ainda não traçamos rota de avião para este destino. Só aparecem as rotas já feitas.'; }
-  else if (!hasH) { msg.hidden = false; msg.textContent = 'Ainda não traçamos rota de helicóptero para este destino.'; }
+  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn + ' ' + all[0].on) ? 'Heliponto: só pela opção REH + REA.' : 'Este trecho ainda não tem rota só pelas REA. Só aparecem as rotas já traçadas.'; }
+  else if (!hasH) { msg.hidden = false; msg.textContent = 'Este trecho só tem rota pelas REA.'; }
   else msg.hidden = true;
   const list = all.filter(r => r.kinds.includes(k));
   const r = list.find(x => x.id === id) || list[0];
   $('vars').innerHTML = list.length > 1 ? list.map(x => `<button type="button" data-id="${esc(x.id)}" aria-pressed="${x === r}">${esc(x.var)}</button>`).join('') : '';
   if (r !== cur) render(r);
-  const h = '#' + r.id + (k === 'aviao' && r.kinds[0] !== 'aviao' ? '-aviao' : k === 'heli' && r.kinds[0] !== 'heli' ? '-heli' : '');
+  const h = '#' + r.id;
   if (location.hash !== h) history.replaceState(null, '', h);
 }
 $('selO').addEventListener('change', () => { fillDest($('selO').value); pick($('selO').value, $('selD').value, kind); });
@@ -222,6 +222,33 @@ function renderNotam(r) {
 }
 
 // ---------- página da rota ----------
+
+// ---------- plano de voo semipreenchido ----------
+const hhmm = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0'); };
+function fplText(f) {
+  const v = 'N' + String(spd).padStart(4, '0');
+  return `(FPL-_______-V_\n-__/_-_/_\n-${f.dep}____\n-${v}VFR ${f.route}\n-${f.dest}${hhmm(f.nm / spd)}\n-${f.rmk})`;
+}
+function renderFpl(r) {
+  const F = r.fpl || [], v = 'N' + String(spd).padStart(4, '0');
+  const row = (l, val) => `<div class="fr"><span>${esc(l)}</span><code>${esc(val)}</code><button type="button" class="cp" data-v="${esc(val)}">Copiar</button></div>`;
+  $('fpl').innerHTML = F.map((f, i) => `<div class="fplc">${F.length > 1 ? `<h3>Plano ${i + 1} de ${F.length}: ${esc(f.dep)} → ${esc(f.dest)}</h3>` : ''}
+    ${row('Regras de voo (item 8)', 'V')}${row('Aeródromo de partida (item 13)', f.dep)}${row('Velocidade de cruzeiro (item 15)', v)}${row('Nível (item 15)', 'VFR')}${row('Rota (item 15)', f.route)}${row('Aeródromo de destino (item 16)', f.dest)}${row('EET total (item 16)', hhmm(f.nm / spd))}${row('Observações (item 18)', f.rmk)}
+    <details><summary>Mensagem completa no formato OACI</summary><pre>${esc(fplText(f))}</pre><button type="button" class="cp" data-v="${esc(fplText(f))}">Copiar a mensagem</button></details></div>`).join('') +
+    `<p class="nt">Em branco, para você preencher: indicativo, tipo de voo, aeronave, esteira, equipamentos, hora (EOBT), data (DOF), alternativa, autonomia, pessoas a bordo, cores, comandante e telefone. A rota vai em coordenadas com DCT, porque os pontos das REH e REA não estão no cadastro do SIGMA; os nomes das REH e REA e a altitude prevista vão nas observações, que o SIGMA pede no voo VFR. Confira tudo antes de enviar.</p>` +
+    `<div class="dl"><a class="alt" href="#" id="fplDl">Baixar plano em texto</a></div>`;
+  $('fplDl').addEventListener('click', e => {
+    e.preventDefault();
+    const t = F.map(f => `${f.dep} → ${f.dest}\nRegras de voo: V\nPartida: ${f.dep}\nVelocidade: ${'N' + String(spd).padStart(4, '0')}\nNível: VFR\nRota: ${f.route}\nDestino: ${f.dest}\nEET total: ${hhmm(f.nm / spd)}\nObservações: ${f.rmk}\n\n${fplText(f)}`).join('\n\n----------\n\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = r.id.toUpperCase() + '-plano-de-voo.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.cp'); if (!b) return;
+  const done = () => { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1500); };
+  const fb = () => { const x = document.createElement('textarea'); x.value = b.dataset.v; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); done(); } catch (_) {} x.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.v).then(done, fb); else fb();
+});
 function render(r) {
   cur = r; sel = 1;
   const P = r.D.pts;
@@ -235,13 +262,14 @@ function render(r) {
   if (r.dated) $('rDated').textContent = `Esta rota foi preparada para um voo em ${r.dated}. O que o texto da rota diz de meteorologia e NOTAM era daquele dia; para hoje, use as câmeras, o METAR, o TAF e o Windy desta página.`;
   const kp = `<div><b>${nm1(tot)} NM</b><span>distância total</span></div><div><b id="kT">${fm(tot / spd * 60)}</b><span>sem vento</span></div><div><b>${P.length - 1}</b><span>pernas</span></div><div><label><input id="kS" type="number" inputmode="numeric" min="40" max="300" step="5" value="${spd}"> <span>kt de velocidade</span></label></div>`;
   $('kpi').innerHTML = kp;
-  $('kS').addEventListener('input', () => { const v = +$('kS').value; if (v >= 40 && v <= 300) { spd = v; $('kT').textContent = fm(tot / spd * 60); show(sel, false); drawPopups(); } });
+  $('kS').addEventListener('input', () => { const v = +$('kS').value; if (v >= 40 && v <= 300) { spd = v; $('kT').textContent = fm(tot / spd * 60); show(sel, false); drawPopups(); renderFpl(r); } });
   const f = r.files;
   $('dl').innerHTML = `<a href="${esc(f.gpx)}" download>GPX para o NexAtlas</a>${f.kml ? `<a class="alt" href="${esc(f.kml)}" download>KML (Google Earth)</a>` : ''}${f.fpl ? `<a class="alt" href="${esc(f.fpl)}" download>FPL (Garmin)</a>` : ''}`;
   $('pts').innerHTML = P.map(p => `<li tabindex="0" data-n="${p.n}"><span class="n${p.chg ? ' c' : ''}">${p.n}</span><div><b>${esc(p.name)}</b><small>${esc(p.out ? p.out.alt : 'pouso')}</small></div></li>`).join('');
   drawRoute(r);
   show(1, false);
   renderCams(r);
+  renderFpl(r);
   wxIds = stationsFor(r);
   loadWx();
   const now = new Date(), A = P[0], B = P[P.length - 1], sa = sunTimes(A.lat, A.lon, now), sb = sunTimes(B.lat, B.lon, now);

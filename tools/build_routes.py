@@ -11,15 +11,15 @@ ROUTES = [
   dict(id='sbmt-sdyh', src='Marte para Campinas (SDYH).html', o='SBMT', d='SDYH', dn='Campinas (heliponto)', kinds=['heli'], var='REH (padrão)', gpx='nexatlas/SBMT-SDYH.gpx'),
   dict(id='sbmt-sjci', src='Marte para São José dos Campos (SJCI).html', o='SBMT', d='SJCI', dn='São José dos Campos (heliponto)', kinds=['heli'], var='REH (padrão)', gpx='nexatlas/SBMT-SJCI.gpx'),
   dict(id='sbmt-sjrx', src='Marte para heliponto da PM em Praia Grande (SJRX).html', o='SBMT', d='SJRX', dn='Praia Grande (heliponto)', kinds=['heli'], var='REH (padrão)', gpx='nexatlas/SBMT-SJRX.gpx'),
-  dict(id='sbmt-sdub', src='ubatuba/Marte para Ubatuba (SDUB).html', o='SBMT', d='SDUB', dn='Ubatuba', kinds=['heli'], var='REH e REA (padrão)', gpx='ubatuba/SBMT-SDUB.gpx', kml='ubatuba/SBMT-SDUB.kml'),
-  dict(id='sbmt-sdpw', src='Marte para Piracicaba (SDPW).html', o='SBMT', d='SDPW', dn='Piracicaba', kinds=['heli'], var='REH e REA (padrão)', gpx='nexatlas/SBMT-SDPW.gpx'),
-  dict(id='sbmt-sbbu', src='Marte para Bauru (SBBU).html', o='SBMT', d='SBBU', dn='Bauru', kinds=['heli'], var='REH e REA (padrão)', gpx='nexatlas/SBMT-SBBU.gpx'),
-  dict(id='sbmt-sbrp', src='Marte para Ribeirão Preto (SBRP).html', o='SBMT', d='SBRP', dn='Ribeirão Preto', kinds=['heli'], var='REH e REA (padrão)', gpx='nexatlas/SBMT-SBRP.gpx'),
-  dict(id='sbmt-sbsr', src='Marte para São José do Rio Preto (SBSR).html', o='SBMT', d='SBSR', dn='São José do Rio Preto', kinds=['heli'], var='REH e REA (padrão)', gpx='nexatlas/SBMT-SBSR.gpx'),
-  dict(id='sbmt-sbau', src='Marte para Araçatuba (SBAU).html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['heli'], var='REH e REA CHARLIE (padrão)', gpx='nexatlas/SBMT-SBAU.gpx'),
-  dict(id='sbmt-sbau-rea', src='aracatuba-rea/Marte para Araçatuba REA via PEDRAS 20-12.html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['aviao','heli'], var='REA via PEDRAS', gpx='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.gpx', kml='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.kml', fpl='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.fpl', dated='20/12/2026'),
-  dict(id='sbmt-sbdn', src='Marte para Presidente Prudente (SBDN).html', o='SBMT', d='SBDN', dn='Presidente Prudente', kinds=['heli'], var='REH e REA, escala em Bauru', gpx='nexatlas/SBMT-SBDN.gpx'),
-  dict(id='siav-sdam', src='amarais/Briefing-Amarais-RNP16-REA.html', o='SIAV', d='SDAM', dn='Campinas, Amarais (RNP 16)', kinds=['aviao','heli'], var='REA + RNP 16', gpx='amarais/HPARK-SDAM-REA-RNP16.gpx', kml='amarais/HPARK-SDAM-REA-RNP16.kml', fpl='amarais/HPARK-SDAM-REA-RNP16.fpl', dated='18/12/2026'),
+  dict(id='sbmt-sdub', src='ubatuba/Marte para Ubatuba (SDUB).html', o='SBMT', d='SDUB', dn='Ubatuba', kinds=['heli'], var='REH + REA (padrão)', gpx='ubatuba/SBMT-SDUB.gpx', kml='ubatuba/SBMT-SDUB.kml'),
+  dict(id='sbmt-sdpw', src='Marte para Piracicaba (SDPW).html', o='SBMT', d='SDPW', dn='Piracicaba', kinds=['heli'], var='REH + REA (padrão)', gpx='nexatlas/SBMT-SDPW.gpx'),
+  dict(id='sbmt-sbbu', src='Marte para Bauru (SBBU).html', o='SBMT', d='SBBU', dn='Bauru', kinds=['heli'], var='REH + REA (padrão)', gpx='nexatlas/SBMT-SBBU.gpx'),
+  dict(id='sbmt-sbrp', src='Marte para Ribeirão Preto (SBRP).html', o='SBMT', d='SBRP', dn='Ribeirão Preto', kinds=['heli'], var='REH + REA (padrão)', gpx='nexatlas/SBMT-SBRP.gpx'),
+  dict(id='sbmt-sbsr', src='Marte para São José do Rio Preto (SBSR).html', o='SBMT', d='SBSR', dn='São José do Rio Preto', kinds=['heli'], var='REH + REA (padrão)', gpx='nexatlas/SBMT-SBSR.gpx'),
+  dict(id='sbmt-sbau', src='Marte para Araçatuba (SBAU).html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['heli'], var='REH + REA CHARLIE (padrão)', gpx='nexatlas/SBMT-SBAU.gpx'),
+  dict(id='sbmt-sbau-rea', src='aracatuba-rea/Marte para Araçatuba REA via PEDRAS 20-12.html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['aviao'], var='REA via PEDRAS', gpx='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.gpx', kml='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.kml', fpl='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.fpl', dated='20/12/2026'),
+  dict(id='sbmt-sbdn', src='Marte para Presidente Prudente (SBDN).html', o='SBMT', d='SBDN', dn='Presidente Prudente', kinds=['heli'], var='REH + REA, escala em Bauru', gpx='nexatlas/SBMT-SBDN.gpx'),
+  dict(id='siav-sdam', src='amarais/Briefing-Amarais-RNP16-REA.html', o='SIAV', d='SDAM', dn='Campinas, Amarais (RNP 16)', kinds=['aviao'], var='REA + RNP 16', gpx='amarais/HPARK-SDAM-REA-RNP16.gpx', kml='amarais/HPARK-SDAM-REA-RNP16.kml', fpl='amarais/HPARK-SDAM-REA-RNP16.fpl', dated='18/12/2026'),
 ]
 ORIGINS = {'SBMT': 'Campo de Marte (SBMT)', 'SIAV': 'Helipark, Carapicuíba (SIAV)'}
 
@@ -67,7 +67,7 @@ def _cut(body, heads):
         body = body[:i] + body[min(nxt):] if nxt else body[:i]
     return body
 CLEAN = {
-  'sbmt-sbau-rea': dict(sub='Rotas de avião (REA) NOVEMBER, CHARLIE e HOTEL até PEDRAS, desvio ao norte de uma área de balonismo, depois direto.',
+  'sbmt-sbau-rea': dict(sub='REA NOVEMBER, CHARLIE e HOTEL até PEDRAS, desvio ao norte de uma área de balonismo, depois direto.',
       heads=['<h2>Decisão</h2>', '<h2 id="met">Meteorologia</h2>', '<h2>NOTAM que pesam no voo</h2>'],
       rep=[(' NOTAM F7251/26: área de PQD de 5 km em volta de SDPW, GND-FL160 (a rota passa a uns 4,5 NM do centro).', ' Área de paraquedismo em volta de SDPW: confira NOTAM.'),
            ('Desvio de 2 NM ao norte da área de balonismo do NOTAM F7511/26 (raio 3 NM, GND-FL050, ativa do nascer ao pôr do sol). A linha reta PEDRAS → SBAU passa a 0,1 NM da borda dela.',
@@ -112,6 +112,38 @@ if os.path.exists('data/cams_extra.json'):
 json.dump(out, open('data/routes_heli.json', 'w', encoding='utf-8'), ensure_ascii=False)
 subprocess.run([sys.executable, '-I', 'tools/build_aviao.py'], check=True)
 out += json.load(open('data/aviao.json', encoding='utf-8'))
-js = 'window.ROUTES=' + json.dumps(out, ensure_ascii=False).replace('</', '<\\/') + ';\n'
+
+# plano de voo semipreenchido (FPL BR / SIGMA): só os campos que não mudam; dados de aeronave e pessoas ficam em branco
+import re, unicodedata
+def _up(t):
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().upper()
+    return re.sub(r'[^A-Z0-9 /]', ' ', t).strip()
+def _co(q):
+    la, lo = abs(q['lat']), abs(q['lon'])
+    d1, m1 = divmod(round(la * 60), 60); d2, m2 = divmod(round(lo * 60), 60)
+    return '%02d%02d%s%03d%02d%s' % (d1, m1, 'S' if q['lat'] < 0 else 'N', d2, m2, 'W' if q['lon'] < 0 else 'E')
+def _fpl(P):
+    vias, alts = [], []
+    for q in P[:-1]:
+        o = q.get('out') or {}
+        v = re.split(r'  +', _up(o.get('via', '')))[0].strip()
+        if re.match(r'^(REH|REA) ', v) and (not vias or vias[-1] != v): vias.append(v)
+        if 'conforme' not in o.get('alt', ''): alts += [int(x) for x in re.findall(r'(\d{4,5}) ?ft', o.get('alt', ''))]
+    mid = P[1:-1]
+    rota = ' '.join('DCT ' + _co(q) for q in mid) + (' DCT' if mid else 'DCT')
+    rmk = 'RMK/VFR' + (' SAIDA ' + _up(P[1]['name']) if P[0]['name'] == 'SBMT' and len(P) > 2 else '') + (' VIA ' + ' '.join(vias) if vias else ' DCT') + (' ENTRADA ' + _up(P[-2]['name']) if P[-1]['name'] == 'SBMT' and len(P) > 2 else '')
+    if alts: rmk += ' ALT PREVISTA ' + ('%dFT' % min(alts) if min(alts) == max(alts) else '%dFT A %dFT' % (min(alts), max(alts)))
+    return dict(dep=P[0]['name'], dest=P[-1]['name'], route=rota, rmk=rmk, nm=round(sum((q.get('out') or {}).get('nm', 0) for q in P[:-1]), 1))
+for r in out:
+    P = r['D']['pts']; cut = [i for i, q in enumerate(P) if 0 < i < len(P) - 1 and re.match(r'^S[A-Z]{3}$', q['name'])]
+    segs, a = [], 0
+    for i in cut + [len(P) - 1]:
+        segs.append(P[a:i + 1]); a = i
+    r['fpl'] = [_fpl(x) for x in segs]
+    for f in r['fpl']:
+        if not re.match(r'^S[A-Z]{3}$', f['dep']): f['dep'] = r['o']
+        if not re.match(r'^S[A-Z]{3}$', f['dest']): f['dest'] = r['d']
+
+js = 'window.ROUTES=' + json.dumps(out, ensure_ascii=False).replace('pelas REA de avião', 'pelas REA').replace('</', '<\\/') + ';\n'
 open('data/routes.js', 'w', encoding='utf-8').write(js)
 print('routes.js', len(js))

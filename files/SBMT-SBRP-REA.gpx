@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SBMT-SBRP REA</name><desc>Rota de avião (REA) ECHO, saída obrigatória da TMA-SP pelo setor norte, até LINDÓIA, depois direto. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SBMT-SBRP REA</name><desc>REA ECHO, saída obrigatória da TMA-SP pelo setor norte, até LINDÓIA, depois direto. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
 <name>SBMT-SBRP REA</name>
 <rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TORRE MARTE</desc></rtept>

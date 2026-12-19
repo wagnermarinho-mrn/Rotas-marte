@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SBMT-SBBU REA</name><desc>Rotas de avião (REA) NOVEMBER e CHARLIE até CERQUILHO, depois direto. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SBMT-SBBU REA</name><desc>REA NOVEMBER e CHARLIE até CERQUILHO, depois direto. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
 <name>SBMT-SBBU REA</name>
 <rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TORRE MARTE</desc></rtept>

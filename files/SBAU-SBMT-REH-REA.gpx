@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SBBU-SBMT REH</name><desc>Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SBAU-SBMT REH</name><desc>Volta: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
-<name>SBBU-SBMT REH</name>
-<rtept lat="-22.345000" lon="-49.053889"><name>SBBU</name><desc>sugestão 5500 ft (nível VFR para RM 141°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft</desc></rtept>
+<name>SBAU-SBMT REH</name>
+<rtept lat="-21.144167" lon="-50.426389"><name>SBAU</name><desc>sugestão 5500 ft (nível VFR para RM 148°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft</desc></rtept>
 <rtept lat="-23.266667" lon="-47.298056"><name>P01 ITU</name><desc>máx 5000 / mín 4800 ft (AIC: 126°)</desc></rtept>
 <rtept lat="-23.306389" lon="-47.131389"><name>P02 CABREÚVA</name><desc>3600 ft (AIC: 148°)</desc></rtept>
 <rtept lat="-23.396389" lon="-46.999444"><name>P03 PIRAPORA</name><desc>3600 ft (AIC: 155°)</desc></rtept>

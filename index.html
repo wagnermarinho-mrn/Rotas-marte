@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rotas saindo de Marte</title>
-<meta name="description" content="Rotas VFR de helicóptero e avião já traçadas saindo do Campo de Marte: mapa de satélite, pontos com altitude e frequência, câmeras ao vivo, METAR, TAF, Windy e arquivo GPX para o NexAtlas.">
+<meta name="description" content="Rotas VFR pelas REH e REA já traçadas saindo do Campo de Marte: mapa de satélite, pontos com altitude e frequência, câmeras ao vivo, METAR, TAF, Windy e arquivo GPX para o NexAtlas.">
 <meta name="theme-color" content="#0b1f4b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612191930">
+<link rel="stylesheet" href="style.css?v=202612191945">
 </head>
 <body>
 <header>
  <div class="wrap">
   <h1>Rotas saindo de Marte</h1>
-  <p class="lead">Escolha a partida, o destino e o tipo de aeronave. Só aparecem as rotas que já foram traçadas.</p>
+  <p class="lead">Escolha a partida, o destino e o tipo de rota. Só aparecem as rotas que já foram traçadas.</p>
   <form id="pick" class="pick" onsubmit="return false">
    <label>Partida<select id="selO"></select></label>
    <label>Destino<select id="selD"></select></label>
-   <div class="kind" role="group" aria-label="Tipo de aeronave">
-    <button type="button" id="kHeli" aria-pressed="true">Helicóptero</button>
-    <button type="button" id="kAviao" aria-pressed="false">Avião</button>
+   <div class="kind" role="group" aria-label="Tipo de rota">
+    <button type="button" id="kHeli" aria-pressed="true">REH + REA</button>
+    <button type="button" id="kAviao" aria-pressed="false">REA</button>
    </div>
   </form>
   <div id="vars" class="vars"></div>
@@ -42,7 +42,7 @@
   </details>
  </section>
 
- <nav class="jump" aria-label="Seções"><a href="#sMap">Mapa</a><a href="#sWx">METAR e TAF</a><a href="#sWindy">Windy</a><a href="#sNotam">NOTAM</a><a href="#sLegs">Pernas e detalhes</a><a href="#sCams">Câmeras</a></nav>
+ <nav class="jump" aria-label="Seções"><a href="#sMap">Mapa</a><a href="#sWx">METAR e TAF</a><a href="#sWindy">Windy</a><a href="#sNotam">NOTAM</a><a href="#sLegs">Pernas e detalhes</a><a href="#sFpl">Plano de voo</a><a href="#sCams">Câmeras</a></nav>
 
  <section id="sMap">
   <h2>Mapa de satélite</h2>
@@ -83,6 +83,11 @@
   <p class="nt" id="legsNote"></p>
   <div id="body"></div>
  </section>
+ <section id="sFpl">
+  <h2>Plano de voo semipreenchido</h2>
+  <p class="nt">Campos que não mudam nesta rota, prontos para copiar no FPL BR (SIGMA). A velocidade e o EET seguem a velocidade escolhida no topo.</p>
+  <div id="fpl"></div>
+ </section>
  <section id="sCams">
   <h2>Câmeras ao vivo</h2>
   <p class="nt">Câmeras de terceiros, na ordem da rota. Toque no nome para abrir a câmera no site dela.</p>
@@ -95,9 +100,9 @@
  <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. Meteorologia: REDEMET/DECEA (METAR e TAF) e Windy. Rotas atualizadas em <span id="upd">19/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612191930"></script>
-<script src="data/stations.js?v=202612191930"></script>
+<script src="data/routes.js?v=202612191945"></script>
+<script src="data/stations.js?v=202612191945"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612191930"></script>
+<script src="app.js?v=202612191945"></script>
 </body>
 </html>

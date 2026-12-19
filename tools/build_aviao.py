@@ -109,7 +109,7 @@ L['ÉDEN>INDUSTRIAL'] = dict(via='Portão de SDCO (setor E)', alt='conforme TORR
     note='Na FIZ-Sorocaba o setor E entra e sai pelos portões INDUSTRIAL e RAPOSO (Tabela 7 da AIC).')
 L['INDUSTRIAL>SDCO'] = dict(via='Circuito de SDCO', alt='conforme TORRE SOROCABA (circuito)', freq='TORRE SOROCABA 118,800; após o pouso SOLO 121,800',
     note='Entrada no circuito pelo setor E, conforme a TWR e a VAC de SDCO.')
-L['PEDRAS>SDPW'] = dict(via='Portão de SDPW', alt='conforme a VAC de SDPW (circuito de avião)', freq='APP-YS 122,400 ao sair da TMA-SP; perto de SDPW: FCA PIRACICABA 125,125',
+L['PEDRAS>SDPW'] = dict(via='Portão de SDPW', alt='conforme a VAC de SDPW (circuito do aeródromo)', freq='APP-YS 122,400 ao sair da TMA-SP; perto de SDPW: FCA PIRACICABA 125,125',
     note='Entrada no circuito conforme a VAC de SDPW (pontos PEDRAS e PIRACICABA). Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.')
 L['PEDREIRA>PERUS'] = dict(via='Ligação até a REA ECHO', alt='conforme APP-SP; chegar em PERUS a 4000-4200 ft', freq='APP SÃO PAULO 129,500',
     note='Saída RWY 30 pelo PENTEADO e PEDREIRA (quadro da REA DELTA). Não achei altitude publicada para PEDREIRA → PERUS; siga o APP-SP.')
@@ -137,7 +137,7 @@ L['REPRESA RIBEIRÃO>USINA CARAGUÁ'] = dict(via='REA QUEBEC', alt='máx 7500 / 
     note='Travessia da Serra do Mar até a usina termoelétrica, través E de Caraguatatuba.')
 L['USINA CARAGUÁ>ILHA ANCHIETA'] = dict(via='REA FOXTROT', alt='máx FL095 / mín 4000 ft', freq='FCA LITORAL 122,925 (classe G)', note='Ilha Anchieta, través S de Ubatuba.')
 L['ILHA ANCHIETA>SDUB'] = dict(via='DCT', alt='desça sobre o mar para o circuito, conforme ROTAER e FCA UBATUBA', freq='FCA UBATUBA 124,525 (ATZ Ubatuba)',
-    note='Desça sobre a baía, ao sul da cidade. Coordene na FCA de Ubatuba antes de entrar na ATZ. Pista 09/27 com 940 x 30 m e THR 09 deslocada 380 m: confira se serve para o seu avião.')
+    note='Desça sobre a baía, ao sul da cidade. Coordene na FCA de Ubatuba antes de entrar na ATZ. Pista 09/27 com 940 x 30 m e THR 09 deslocada 380 m: confira o desempenho da sua aeronave.')
 
 DEST = {
  'SBBU': dict(freq='Saindo da TMA-SP, APP da área (ver ERC). Antes de chegar: ATIS BAURU 127,875, depois AFIS BAURU 121,300',
@@ -152,19 +152,19 @@ DEST = {
 
 ROUTES = [
  dict(d='SDCO', dn='Sorocaba', seq=['SBMT','PENTEADO','PEDREIRA','ANHANGUERA','PEDÁGIO CASTELO','SANTANA','CABREÚVA','ITU','RONDON','ÉDEN','INDUSTRIAL','SDCO'],
-      sub='Rotas de avião (REA) NOVEMBER, CHARLIE e ALFA até o portão INDUSTRIAL de Sorocaba.'),
+      sub='REA NOVEMBER, CHARLIE e ALFA até o portão INDUSTRIAL de Sorocaba.'),
  dict(d='SDPW', dn='Piracicaba', seq=['SBMT','PENTEADO','PEDREIRA','ANHANGUERA','PEDÁGIO CASTELO','SANTANA','CABREÚVA','ITU','CAPIVARI','PEDRAS','SDPW'],
-      sub='Rotas de avião (REA) NOVEMBER, CHARLIE e HOTEL até PEDRAS, portão de Piracicaba.'),
+      sub='REA NOVEMBER, CHARLIE e HOTEL até PEDRAS, portão de Piracicaba.'),
  dict(d='SBBU', dn='Bauru', seq=['SBMT','PENTEADO','PEDREIRA','ANHANGUERA','PEDÁGIO CASTELO','SANTANA','CABREÚVA','ITU','RONDON','PORTO FELIZ','CERQUILHO','SBBU'],
-      sub='Rotas de avião (REA) NOVEMBER e CHARLIE até CERQUILHO, depois direto.'),
+      sub='REA NOVEMBER e CHARLIE até CERQUILHO, depois direto.'),
  dict(d='SBDN', dn='Presidente Prudente', seq=['SBMT','PENTEADO','PEDREIRA','ANHANGUERA','PEDÁGIO CASTELO','SANTANA','CABREÚVA','ITU','RONDON','PORTO FELIZ','CERQUILHO','SBDN'],
-      sub='Rotas de avião (REA) NOVEMBER e CHARLIE até CERQUILHO, depois direto, sem escala.'),
+      sub='REA NOVEMBER e CHARLIE até CERQUILHO, depois direto, sem escala.'),
  dict(d='SBSR', dn='São José do Rio Preto', seq=['SBMT','PENTEADO','PEDREIRA','ANHANGUERA','PEDÁGIO CASTELO','SANTANA','CABREÚVA','ITU','CAPIVARI','PEDRAS','SBSR'],
-      sub='Rotas de avião (REA) NOVEMBER, CHARLIE e HOTEL até PEDRAS, depois direto.'),
+      sub='REA NOVEMBER, CHARLIE e HOTEL até PEDRAS, depois direto.'),
  dict(d='SBRP', dn='Ribeirão Preto', seq=['SBMT','PENTEADO','PEDREIRA','PERUS','MORATO','TRAVÉS JARINU','DOM PEDRO','MORUNGABA','TRAVÉS AMPARO','SERRA NEGRA','LINDÓIA','SBRP'],
-      sub='Rota de avião (REA) ECHO, saída obrigatória da TMA-SP pelo setor norte, até LINDÓIA, depois direto.'),
+      sub='REA ECHO, saída obrigatória da TMA-SP pelo setor norte, até LINDÓIA, depois direto.'),
  dict(d='SDUB', dn='Ubatuba', seq=['SBMT','DUTRA','PARQUE DO CARMO','RODOANEL SUL','PALMEIRAS','MOGI BERTIOGA','REPRESA RIBEIRÃO','USINA CARAGUÁ','ILHA ANCHIETA','SDUB'],
-      sub='Rotas de avião (REA) QUEBEC e FOXTROT, saída leste de Marte pelo portão DUTRA.'),
+      sub='REA QUEBEC e FOXTROT, saída leste de Marte pelo portão DUTRA.'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -304,35 +304,35 @@ HE = ['ITAQUERA', 'ELEVADO ARICANDUVA', 'SHOPPING TATUAPÉ', 'BRÁS', 'LUZ', 'SB
 C_RWY = 'Com a RWY 12 em Marte a entrada muda de portão (veja a nota da perna de entrada).'
 RET = [
  # avião
- dict(place='SDCO', mode='aviao', seq=['SDCO', 'INDUSTRIAL', 'ÉDEN', 'RONDON'] + WT, sub='Volta de avião: portão INDUSTRIAL, REA ALFA e CHARLIE, entrada oeste de Marte por PERUS.'),
- dict(place='SDPW', mode='aviao', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
- dict(place='SBBU', mode='aviao', seq=['SBBU', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta de avião: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
+ dict(place='SDCO', mode='aviao', seq=['SDCO', 'INDUSTRIAL', 'ÉDEN', 'RONDON'] + WT, sub='Volta pelas REA: portão INDUSTRIAL, REA ALFA e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SDPW', mode='aviao', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta pelas REA: REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBBU', mode='aviao', seq=['SBBU', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta pelas REA: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
       conf=['PORTO FELIZ → RONDON não tem altitude rotulada no sentido leste; usei o teto de 5000 ft.']),
- dict(place='SBDN', mode='aviao', seq=['SBDN', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta de avião sem escala: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
+ dict(place='SBDN', mode='aviao', seq=['SBDN', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta pelas REA, sem escala: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
       conf=['PORTO FELIZ → RONDON não tem altitude rotulada no sentido leste; usei o teto de 5000 ft.']),
- dict(place='SBSR', mode='aviao', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
- dict(place='SBAU', mode='aviao', seq=['SBAU', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBSR', mode='aviao', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta pelas REA: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBAU', mode='aviao', seq=['SBAU', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta pelas REA: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
  dict(place='SBRP', mode='aviao', seq=['SBRP', 'LINDÓIA', 'SERRA NEGRA', 'TRAVÉS AMPARO', 'MORUNGABA', 'DOM PEDRO', 'TRAVÉS JARINU', 'MORATO', 'PEDÁGIO LEROY', 'PERUS', 'ESCOLA PM', 'ABRIL', 'SBMT'],
-      sub='Volta de avião: direto até LINDÓIA, REA ECHO (entrada obrigatória pelo setor norte), LIMA e DELTA até PERUS.',
+      sub='Volta pelas REA: direto até LINDÓIA, REA ECHO (entrada obrigatória pelo setor norte), LIMA e DELTA até PERUS.',
       conf=['MORATO → PERUS não tem altitude no sentido sul na REA ECHO; a rota segue pela LIMA e DELTA (confirme com o APP-SP).']),
  dict(place='SDUB', mode='aviao', seq=['SDUB', 'ILHA ANCHIETA', 'REPRESA PARAIBUNA', 'SALESÓPOLIS', 'REPRESA SUZANO', 'RODOANEL NORTE', 'ITAQUERA', 'COMETA', 'SBMT'],
-      sub='Volta de avião pela REA ROMEO, entrada leste de Marte pelo portão COMETA.'),
+      sub='Volta pela REA ROMEO, entrada leste de Marte pelo portão COMETA.'),
  # helicóptero
  dict(place='SDCO', mode='heli', seq=['SDCO', 'CLUBE', 'ALUMÍNIO', 'MAIRINQUE', 'SÃO ROQUE', 'MAILASQUI', 'VARGEM GRANDE', 'EXTRA COTIA', 'RODOANEL RAPOSO', 'RODOANEL CASTELO', 'CEBOLÃO', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT'],
-      sub='Volta de helicóptero pelas REH RAPOSO, RODOANEL, CASTELO e MARTE, entrada pelo portão MEMORIAL.', conf=['EXTRA COTIA → RODOANEL RAPOSO não tem altitude rotulada no sentido leste; usei 3600 ft.']),
+      sub='Volta pelas REH RAPOSO, RODOANEL, CASTELO e MARTE, entrada pelo portão MEMORIAL.', conf=['EXTRA COTIA → RODOANEL RAPOSO não tem altitude rotulada no sentido leste; usei 3600 ft.']),
  dict(place='SDYH', mode='heli', seq=['SDYH', 'SANTOS DUMONT', 'REPRESA VINHEDO', 'ROTATÓRIA LOUVEIRA', 'LOUVEIRA', 'ASSAÍ JUNDIAÍ', 'ESTAÇÃO', 'BAHIA', 'TREVO ANHANGUERA-BANDEIRANTES', 'JARAGUÁ', 'PÃO DE AÇÚCAR', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT'],
-      sub='Volta de helicóptero pelas REH JUNDIAÍ, ANHANGUERA SUL e MARTE, entrada pelo portão MEMORIAL.'),
- dict(place='SJCI', mode='heli', seq=['SJCI', 'UNIP', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ'] + HE, sub='Volta de helicóptero pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE, entrada pelo portão LUZ.'),
+      sub='Volta pelas REH JUNDIAÍ, ANHANGUERA SUL e MARTE, entrada pelo portão MEMORIAL.'),
+ dict(place='SJCI', mode='heli', seq=['SJCI', 'UNIP', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ'] + HE, sub='Volta pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE, entrada pelo portão LUZ.'),
  dict(place='SJRX', mode='heli', seq=['SJRX', 'INTERLIGAÇÃO', 'PEDÁGIO ANCHIETA', 'TREVO ANCHIETA', 'MERCEDES', 'ESTAÇÃO SALADINO', 'UTINGA', 'BARTIRA', 'VD GDE SÃO PAULO', 'VD SÃO CARLOS', 'ALCÂNTARA MACHADO', 'BRÁS', 'LUZ', 'SBMT'],
-      sub='Volta de helicóptero pela Anchieta e pelas REH FÁBRICA, ESTADO e MARTE, entrada pelo portão LUZ.'),
+      sub='Volta pela Anchieta e pelas REH FÁBRICA, ESTADO e MARTE, entrada pelo portão LUZ.'),
  dict(place='SDUB', mode='heli', seq=['SDUB', 'ILHA ANCHIETA', 'REDENÇÃO', 'PARAIBUNA', 'SALESÓPOLIS', 'GUARAREMA', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ'] + HE,
-      sub='Volta de helicóptero pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE.'),
- dict(place='SDPW', mode='heli', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: REA HOTEL até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
- dict(place='SBBU', mode='heli', seq=['SBBU'] + HT, sub='Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
- dict(place='SBRP', mode='heli', seq=['SBRP', 'MORRO PIRIPAU', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
- dict(place='SBSR', mode='heli', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
- dict(place='SBAU', mode='heli', seq=['SBAU'] + HT, sub='Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
- dict(place='SBDN', mode='heli', seq=['SBDN', 'SBBU'] + HT, sub='Volta de helicóptero com escala em Bauru, direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+      sub='Volta pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE.'),
+ dict(place='SDPW', mode='heli', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta: REA HOTEL até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBBU', mode='heli', seq=['SBBU'] + HT, sub='Volta: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBRP', mode='heli', seq=['SBRP', 'MORRO PIRIPAU', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBSR', mode='heli', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBAU', mode='heli', seq=['SBAU'] + HT, sub='Volta: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBDN', mode='heli', seq=['SBDN', 'SBBU'] + HT, sub='Volta com escala em Bauru, direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
 ]
 for R in RET:
     R['conf'] = R.get('conf', []) + ['A volta não é a ida ao contrário: as altitudes são as do sentido de volta publicadas na AIC; onde a AIC não rotula o sentido, está dito na perna.']
@@ -353,13 +353,14 @@ for r in HELI:
     for q in r['D']['pts']: HP.setdefault(q['name'], (q['lat'], q['lon'], (q.get('coord') or '').split('(')[-1].rstrip(')') or 'rota de helicóptero'))
 for R in ROUTES:
     R.update(o='SBMT', place=R['d'], mode='aviao', rid='sbmt-%s-rea' % R['d'].lower(), base='SBMT-%s-REA' % R['d'],
-             title='Marte → %s (%s) · avião (REA)' % (R['dn'], R['d']), kinds=['aviao'], var='REA (avião)')
+             title='Marte → %s (%s) · REA' % (R['dn'], R['d']), kinds=['aviao'], var='REA')
+REH_ONLY = {'SDCO', 'SDYH', 'SJCI', 'SJRX'}
 for R in RET:
     pl = R['place']; hr = next(r for r in HELI if r['id'] == 'sbmt-' + pl.lower())
     av = R['mode'] == 'aviao'
-    R.update(o=pl, d='SBMT', dn=hr['dn'], kinds=[R['mode']], var='Volta' + (' (REA)' if av else ''),
-             rid='%s-sbmt%s' % (pl.lower(), '-rea' if av else ''), base='%s-SBMT%s' % (pl, '-REA' if av else '-REH'),
-             title='%s (%s) → Marte · %s, volta' % (hr['dn'], pl, 'avião (REA)' if av else 'helicóptero'))
+    R.update(o=pl, d='SBMT', dn=hr['dn'], kinds=[R['mode']], var='Volta',
+             rid='%s-sbmt%s' % (pl.lower(), '-rea' if av else ''), base='%s-SBMT%s' % (pl, '-REA' if av else ('-REH' if pl in REH_ONLY else '-REH-REA')),
+             title='%s (%s) → Marte · %s, volta' % (hr['dn'], pl, 'REA' if av else ('REH' if pl in REH_ONLY else 'REH + REA')))
 out = []
 for R in ROUTES + RET:
     d = R['d']; place = R['place']; mode = R['mode']
@@ -435,7 +436,7 @@ for R in ROUTES + RET:
     conf += R.get('conf', [])
     if d == 'SBRP': conf.append('Na REA ECHO a AIC desenha uma seta só para o sentido norte de MORATO até DOM PEDRO e outra de TRAVÉS AMPARO até LINDÓIA; usei a mesma faixa em cada trecho.')
     if d in ('SBBU', 'SBDN'): conf.append('PORTO FELIZ → CERQUILHO não tem altitude rotulada no sentido oeste; usei o teto de 5000 ft da área não controlada.')
-    if d == 'SDUB': conf.append('Pista de Ubatuba curta (940 m) e com THR 09 deslocada: confira o desempenho do seu avião e o ROTAER.')
+    if d == 'SDUB': conf.append('Pista de Ubatuba curta (940 m) e com THR 09 deslocada: confira o desempenho da sua aeronave e o ROTAER.')
     body = ('<table class="stack"><thead><tr><th>#</th><th>Perna</th><th>Altitude</th><th>RM</th><th>Dist.</th><th>Tempo</th><th>Frequência e notas</th></tr></thead><tbody>' + ''.join(rows) +
             '</tbody></table><h2>Pontos a confirmar</h2><ul>' + ''.join('<li>%s</li>' % esc(c) for c in conf) + '</ul>'
             '<footer>Fontes: AIC N 29/26 (REA, portões, posições e altitudes, Anexos A e C) e ROTAER no AISWEB (frequências e pistas do destino, como nas rotas de helicóptero). '

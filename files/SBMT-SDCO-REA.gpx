@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SBMT-SDCO REA</name><desc>Rotas de avião (REA) NOVEMBER, CHARLIE e ALFA até o portão INDUSTRIAL de Sorocaba. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SBMT-SDCO REA</name><desc>REA NOVEMBER, CHARLIE e ALFA até o portão INDUSTRIAL de Sorocaba. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
 <name>SBMT-SDCO REA</name>
 <rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
