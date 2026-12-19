@@ -1,33 +1,130 @@
-"""Busca METAR e TAF das estações do site e grava data/wx.json (roda no GitHub Actions)."""
-import json, re, urllib.request, datetime
+"""Busca METAR e TAF das estações do site e grava data/wx.json (roda no GitHub Actions).
+Ordem das fontes:
+ 1. API da REDEMET, se o repositório tiver o secret REDEMET_API_KEY;
+ 2. AISWEB, se tiver os secrets AISWEB_API_KEY e AISWEB_API_PASS;
+ 3. consulta automática pública da REDEMET (sem chave);
+ 4. aviationweather.gov, só para estação que nenhuma fonte do DECEA trouxe."""
+import json, re, os, urllib.request, urllib.parse, datetime, calendar
+
 src = open('data/stations.js', encoding='utf-8').read()
 ids = re.findall(r'\["(S[A-Z]{3})"', src)
-q = ','.join(ids)
-def get(u):
-    r = urllib.request.Request(u, headers={'User-Agent': 'rotas-marte-site'})
-    with urllib.request.urlopen(r, timeout=40) as f:
-        t = f.read().decode('utf-8')
-    return json.loads(t) if t.strip() else []
-out = {'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'metar': {}, 'taf': {}}
-try:
-    for x in get(f'https://aviationweather.gov/api/data/metar?ids={q}&format=json&hours=3'):
-        i = x.get('icaoId'); 
-        if i and (i not in out['metar'] or (x.get('obsTime') or 0) > (out['metar'][i].get('obsTime') or 0)):
-            out['metar'][i] = {k: x.get(k) for k in ('icaoId', 'rawOb', 'obsTime', 'fltCat')}
-except Exception as e:
-    out['metar_error'] = str(e)
-tafs = []
-for k in range(0, len(ids), 4):
+now = datetime.datetime.now(datetime.timezone.utc)
+out = {'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'metar': {}, 'taf': {}, 'log': []}
+
+def http(u, timeout=40):
+    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (rotas-marte; site estatico)'})
+    with urllib.request.urlopen(r, timeout=timeout) as f:
+        return f.read().decode('utf-8', 'replace')
+
+def obs_time(raw):
+    """Hora da observação a partir do grupo ddhhmmZ (mês atual ou anterior)."""
+    m = re.search(r'\b(\d{2})(\d{2})(\d{2})Z\b', raw or '')
+    if not m: return None
+    d, h, mi = map(int, m.groups())
+    y, mo = now.year, now.month
+    if d > now.day + 1:
+        mo -= 1
+        if mo == 0: y, mo = y - 1, 12
     try:
-        tafs += get('https://aviationweather.gov/api/data/taf?ids=' + ','.join(ids[k:k + 4]) + '&format=json')
+        return calendar.timegm(datetime.datetime(y, mo, d, h, mi).timetuple())
+    except ValueError:
+        return None
+
+def put_metar(raw, srcname):
+    raw = re.sub(r'\s+', ' ', raw).strip().rstrip('=').strip()
+    m = re.match(r'(?:METAR|SPECI)(?: COR)? (S[A-Z0-9]{3})\b', raw)
+    if not m: return
+    i, t = m.group(1), obs_time(raw)
+    old = out['metar'].get(i)
+    if not old or (t or 0) >= (old.get('obsTime') or 0):
+        out['metar'][i] = {'icaoId': i, 'rawOb': raw, 'obsTime': t, 'src': srcname}
+
+def put_taf(raw, srcname):
+    raw = re.sub(r'\s+', ' ', raw).strip().rstrip('=').strip()
+    m = re.match(r'TAF(?: AMD| COR)? (S[A-Z0-9]{3})\b', raw)
+    if not m: return
+    i = m.group(1)
+    t = obs_time(raw)
+    old = out['taf'].get(i)
+    if not old or (t or 0) >= (old.get('issue') or 0):
+        out['taf'][i] = {'icaoId': i, 'rawTAF': raw, 'issue': t, 'src': srcname}
+
+def chunks(n):
+    for k in range(0, len(ids), n): yield ids[k:k + n]
+
+# 1. API REDEMET (precisa de chave)
+key = os.environ.get('REDEMET_API_KEY', '').strip()
+if key:
+    ini = (now - datetime.timedelta(hours=3)).strftime('%Y%m%d%H'); fim = now.strftime('%Y%m%d%H')
+    for kind, fn in (('metar', put_metar), ('taf', put_taf)):
+        for c in chunks(8):
+            q = {'api_key': key}
+            if kind == 'metar': q.update(data_ini=ini, data_fim=fim)
+            u = f'https://api-redemet.decea.mil.br/mensagens/{kind}/{",".join(c)}?' + urllib.parse.urlencode(q)
+            try:
+                j = json.loads(http(u))
+                for x in (j.get('data') or {}).get('data') or []:
+                    fn(x.get('mens') or '', 'REDEMET')
+            except Exception as e:
+                out['log'].append(f'REDEMET API {kind}: {type(e).__name__} {str(e)[:120]}')
+
+# 2. AISWEB (precisa de chave e senha)
+ak, ap = os.environ.get('AISWEB_API_KEY', '').strip(), os.environ.get('AISWEB_API_PASS', '').strip()
+if ak and ap:
+    for i in ids:
+        if i in out['metar'] and i in out['taf']: continue
+        try:
+            x = http('https://aisweb.decea.mil.br/api/?' + urllib.parse.urlencode({'apiKey': ak, 'apiPass': ap, 'area': 'met', 'icaoCode': i}))
+            m = re.search(r'<metar>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</metar>', x, re.S)
+            t = re.search(r'<taf>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</taf>', x, re.S)
+            if m and m.group(1).strip() and i not in out['metar']:
+                r = m.group(1).strip(); put_metar(r if r.startswith(('METAR', 'SPECI')) else 'METAR ' + r, 'AISWEB')
+            if t and t.group(1).strip() and i not in out['taf']:
+                r = t.group(1).strip(); put_taf(r if r.startswith('TAF') else 'TAF ' + r, 'AISWEB')
+        except Exception as e:
+            out['log'].append(f'AISWEB {i}: {type(e).__name__} {str(e)[:120]}')
+
+# 3. consulta automática pública da REDEMET
+for kind, fn in (('metar', put_metar), ('taf', put_taf)):
+    miss = [i for i in ids if i not in out[kind]]
+    for k in range(0, len(miss), 8):
+        c = miss[k:k + 8]
+        u = 'https://redemet.decea.mil.br/api/consulta_automatica/index.php?' + urllib.parse.urlencode({'local': ','.join(c), 'msg': kind})
+        try:
+            x = http(u)
+            for blk in re.findall(r'((?:METAR|SPECI|TAF)\b.*?=)', x, re.S):
+                fn(blk, 'REDEMET')
+            if not re.search(r'(METAR|SPECI|TAF) S', x):
+                out['log'].append(f'REDEMET consulta {kind} {",".join(c)}: sem mensagem ({x.strip()[:100]!r})')
+        except Exception as e:
+            out['log'].append(f'REDEMET consulta {kind}: {type(e).__name__} {str(e)[:120]}')
+
+# 4. aviationweather.gov para o que faltou
+miss = [i for i in ids if i not in out['metar']]
+if miss:
+    try:
+        for x in json.loads(http('https://aviationweather.gov/api/data/metar?ids=' + ','.join(miss) + '&format=json&hours=3') or '[]'):
+            if x.get('rawOb'): put_metar(x['rawOb'] if x['rawOb'].startswith(('METAR', 'SPECI')) else 'METAR ' + x['rawOb'], 'aviationweather.gov')
     except Exception as e:
-        out['taf_error'] = str(e)
-try:
-    for x in tafs:
-        i = x.get('icaoId')
-        if i and (i not in out['taf'] or str(x.get('issueTime') or '') > str(out['taf'][i].get('issueTime') or '')):
-            out['taf'][i] = {k: x.get(k) for k in ('icaoId', 'rawTAF', 'issueTime')}
-except Exception as e:
-    out['taf_error'] = str(e)
+        out['log'].append(f'AWC metar: {type(e).__name__} {str(e)[:120]}')
+miss = [i for i in ids if i not in out['taf']]
+for k in range(0, len(miss), 4):
+    try:
+        for x in json.loads(http('https://aviationweather.gov/api/data/taf?ids=' + ','.join(miss[k:k + 4]) + '&format=json') or '[]'):
+            if x.get('rawTAF'): put_taf(x['rawTAF'], 'aviationweather.gov')
+    except Exception as e:
+        out['log'].append(f'AWC taf: {type(e).__name__} {str(e)[:120]}')
+
+# descarta METAR com mais de 3 h
+cut = now.timestamp() - 3 * 3600
+for i in list(out['metar']):
+    if (out['metar'][i].get('obsTime') or 0) < cut: del out['metar'][i]
+
+srcs = sorted({v['src'] for v in list(out['metar'].values()) + list(out['taf'].values())}, key=lambda s: s != 'REDEMET')
+out['source'] = ' e '.join(srcs) if srcs else 'nenhuma fonte respondeu'
+dec = sum(1 for v in out['metar'].values() if v['src'] in ('REDEMET', 'AISWEB'))
+out['note'] = ('METAR e TAF da REDEMET (DECEA).' if srcs == ['REDEMET'] else
+               'A etiqueta ao lado de cada mensagem diz de onde ela veio; a fonte oficial é a REDEMET.')
 json.dump(out, open('data/wx.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-print(len(out['metar']), 'METAR', len(out['taf']), 'TAF')
+print(len(out['metar']), 'METAR', len(out['taf']), 'TAF', 'DECEA:', dec, out['source'])
+for l in out['log']: print('  ', l)

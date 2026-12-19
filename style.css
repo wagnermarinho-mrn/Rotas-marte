@@ -100,3 +100,8 @@ ul{padding-left:20px}li{margin:4px 0}
 #body footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
 footer.site{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:40px;padding-top:12px;padding-bottom:40px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+.camlist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.camlist a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:inherit;min-height:44px}
+.camlist a b{color:#0b1f4b}.camlist a b::after{content:" ›";color:var(--ok)}
+.camlist a span{font-size:13px;color:var(--mut)}
+.src{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px}

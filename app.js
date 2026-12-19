@@ -126,19 +126,7 @@ $('pts').addEventListener('click', e => { const li = e.target.closest('li'); if 
 $('pts').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const li = e.target.closest('li'); if (li) { e.preventDefault(); show(+li.dataset.n); } } });
 $('mapbox').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(sel - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); show(sel + 1); } });
 
-// ---------- câmeras ----------
-const camId = c => c.url.replace(/^https?:\/\/(www\.)?/, '').replace(/[^a-z0-9]+/gi, '-').slice(0, 60);
-function camCfg(c) { return CAMS[c.url] || (/climaaovivo\.com\.br/.test(c.url) ? CAMS._climaaovivo : null) || { t: 'link' }; }
-function camHtml(c) {
-  const k = camCfg(c);
-  let v = '';
-  if (k.t === 'yt') v = `<div class="v"><iframe src="https://www.youtube.com/embed/live_stream?channel=${esc(k.ch)}&autoplay=1&mute=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-  else if (k.t === 'teleport') v = `<div class="v tall"><iframe src="https://www.teleport.io/feed/${esc(k.feed)}" title="${esc(c.name)}" loading="lazy" allowfullscreen></iframe></div>`;
-  else if (k.t === 'img') v = `<div class="v"><img data-src="${esc(k.src)}" alt="${esc(c.name)}" style="width:100%;height:100%;object-fit:cover"></div>`;
-  else if (k.t === 'frame') v = `<div class="v tall"><iframe src="${esc(k.src || c.url)}" title="${esc(c.name)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
-  else v = `<div class="v"><div class="ph"><span>O site da câmera não deixa o vídeo tocar dentro de outra página. Toque para ver ao vivo:</span><a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir ao vivo ›</a></div></div>`;
-  return `<article class="cam" id="cam-${camId(c)}">${v}<div class="t"><b>${esc(c.name)}</b><span>${esc(c.note || '')}</span>${k.t !== 'link' ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">Abrir em tela cheia ›</a>` : ''}</div></article>`;
-}
+// ---------- câmeras (só links, no fim da página) ----------
 function renderCams(r) {
   const P = r.D.pts, A = P[0], B = P[P.length - 1];
   const g = { o: [], t: [], d: [] };
@@ -146,14 +134,22 @@ function renderCams(r) {
   const along = c => { let best = 0, bd = 1e9; P.forEach((p, j) => { const d = dist(c, p); if (d < bd) { bd = d; best = j; } }); return best; };
   g.t.sort((a, b) => along(a) - along(b));
   const names = { o: 'Origem: ' + P[0].name, t: 'Trajeto', d: 'Destino: ' + r.d };
-  $('cams').innerHTML = ['o', 't', 'd'].map(k => `<div class="camgrp"><h3>${esc(names[k])} <span class="tag">${g[k].length}</span></h3>${g[k].length ? `<div class="camgrid">${g[k].map(camHtml).join('')}</div>` : '<p class="nt">Nenhuma câmera pública encontrada neste trecho.</p>'}</div>`).join('');
-  $('camNote').textContent = 'Câmeras de terceiros, na ordem da rota. As que tocam aqui começam sem som; as do Clima ao Vivo só abrem no site deles, em outra aba. Se alguma ficar preta, use Abrir em tela cheia.';
-  refreshImgs();
+  const li = c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)}</b><span class="dd">${nm1(dist(c, B))} NM de ${esc(r.d)}</span><span>${esc(c.note || '')}</span></a></li>`;
+  $('cams').innerHTML = ['o', 't', 'd'].map(k => `<div class="camgrp"><h3>${esc(names[k])}</h3>${g[k].length ? `<ul class="camlist">${g[k].map(li).join('')}</ul>` : '<p class="nt">Nenhuma câmera pública encontrada neste trecho.</p>'}</div>`).join('');
 }
-function refreshImgs() { document.querySelectorAll('.cam img[data-src]').forEach(im => { const u = im.dataset.src; im.src = u + (u.includes('?') ? '&' : '?') + '_=' + Date.now(); }); }
-setInterval(refreshImgs, 60000);
 
 // ---------- METAR e TAF ----------
+function fcat(raw) {
+  if (!raw) return null;
+  let vis = 9999, ceil = 99999;
+  if (/\bCAVOK\b/.test(raw)) return 'VFR';
+  const v = raw.match(/\s(\d{4})(?:NDV)?\s/); if (v) vis = +v[1];
+  const re = /\b(BKN|OVC|VV)(\d{3})/g; let m; while ((m = re.exec(raw))) ceil = Math.min(ceil, +m[2] * 100);
+  if (ceil < 500 || vis < 1600) return 'LIFR';
+  if (ceil < 1000 || vis < 5000) return 'IFR';
+  if (ceil <= 3000 || vis <= 8000) return 'MVFR';
+  return 'VFR';
+}
 let wxIds = [];
 function stationsFor(r) {
   const P = r.D.pts, ids = [];
@@ -174,10 +170,11 @@ function loadWx() {
     $('wx').innerHTML = `<table class="stack wx"><thead><tr><th>Estação</th><th>METAR</th><th>TAF</th></tr></thead><tbody>${wxIds.map(id => {
       const a = M[id], b = T[id];
       const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
-      return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'observado há ' + fm(age) : ''}${a.fltCat ? ` <span class="fc ${esc(a.fltCat)}">${esc(a.fltCat)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>` : '<span class="nt">sem TAF</span>'}</td></tr>`;
-    }).join('')}</tbody></table><p class="nt">Estação sem METAR aqui pode ter na <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a>, que é a fonte oficial.</p>`;
+      const fc = a ? (a.fltCat || fcat(a.rawOb)) : null;
+      return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'observado há ' + fm(age) : ''}${fc ? ` <span class="fc ${esc(fc)}">${esc(fc)}</span>` : ''}${a.src ? ` <span class="src">${esc(a.src)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>${b.src ? `<span class="via"><span class="src">${esc(b.src)}</span></span>` : ''}` : '<span class="nt">sem TAF</span>'}</td></tr>`;
+    }).join('')}</tbody></table><p class="nt">${esc(W.note || '')} <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Abrir a REDEMET</a></p>`;
     const up = W.updated ? new Date(W.updated) : null;
-    $('wxWhen').textContent = 'Fonte: aviationweather.gov, copiado pelo site a cada 20 minutos' + (up ? '; última cópia às ' + up.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '') + '. Confira a hora de cada METAR.';
+    $('wxWhen').textContent = 'Fonte: ' + (W.source || 'REDEMET') + ', copiado pelo site a cada 20 minutos' + (up ? '; última cópia às ' + up.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '') + '. Confira a hora de cada METAR.';
   }).catch(wxFail);
 }
 function wxFail() {
