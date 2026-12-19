@@ -1,82 +1,82 @@
 {
-"updated": "2026-12-19T19:45:24Z",
+"updated": "2026-12-19T21:43:33Z",
 "metar": {
-"SBKP": {
-"icaoId": "SBKP",
-"rawOb": "SPECI SBKP 191920Z 25008KT 9999 -RA SCT012 BKN040 FEW040TCU OVC100 22/21 Q1015 RETS",
-"obsTime": 1797708000,
+"SBST": {
+"icaoId": "SBST",
+"rawOb": "METAR SBST 192100Z 19007KT 9999 -RA SCT030 FEW035TCU BKN060 28/22 Q1009",
+"obsTime": 1797714000,
 "src": "aviationweather.gov"
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawOb": "METAR SBSJ 191900Z 24005KT 9999 SCT050 FEW060TCU 30/21 Q1012",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBGR": {
-"icaoId": "SBGR",
-"rawOb": "METAR SBGR 191900Z 28009KT 9999 -RA BKN035 FEW040TCU BKN100 24/21 Q1014",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBTA": {
-"icaoId": "SBTA",
-"rawOb": "METAR SBTA 191900Z 31006KT 270V360 9999 VCSH VCTS SCT035 FEW040CB BKN060 32/21 Q1011",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBAU": {
-"icaoId": "SBAU",
-"rawOb": "METAR SBAU 191900Z 18010KT 9999 VCTS SCT040 FEW045CB 30/22 Q1011",
-"obsTime": 1797706800,
+"rawOb": "METAR SBSJ 192100Z 26009KT 6000 SCT030 FEW035TCU BKN100 24/20 Q1015 RETSRA",
+"obsTime": 1797714000,
 "src": "aviationweather.gov"
 },
 "SBBU": {
 "icaoId": "SBBU",
-"rawOb": "METAR SBBU 191900Z 20005KT 8000 -RA FEW007 SCT025 FEW030TCU BKN100 23/23 Q1013 RETS",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBDN": {
-"icaoId": "SBDN",
-"rawOb": "METAR SBDN 191900Z 21010KT 9999 FEW040 FEW060TCU BKN100 25/19 Q1012",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBML": {
-"icaoId": "SBML",
-"rawOb": "METAR SBML 191900Z 27006KT 9999 FEW040 SCT100 26/21 Q1013",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBMT": {
-"icaoId": "SBMT",
-"rawOb": "METAR SBMT 191900Z 28005KT 250V320 9999 -TSRA BKN030 FEW040CB BKN080 23/20 Q1014",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBSR": {
-"icaoId": "SBSR",
-"rawOb": "METAR SBSR 191900Z VRB04KT 9999 VCSH SCT035 FEW045TCU BKN100 32/20 Q1012",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBST": {
-"icaoId": "SBST",
-"rawOb": "METAR SBST 191900Z 35004KT 9999 -RA SCT030 FEW035TCU BKN070 32/23 Q1008",
-"obsTime": 1797706800,
-"src": "aviationweather.gov"
-},
-"SBSP": {
-"icaoId": "SBSP",
-"rawOb": "METAR SBSP 191900Z 06010KT 8000 -RA SCT015 SCT030 BKN070 22/20 Q1014 RERA",
-"obsTime": 1797706800,
+"rawOb": "METAR SBBU 192100Z 23002KT CAVOK 26/23 Q1013",
+"obsTime": 1797714000,
 "src": "aviationweather.gov"
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawOb": "METAR SBRP 191900Z 30010KT 9999 FEW040 33/17 Q1011",
-"obsTime": 1797706800,
+"rawOb": "METAR SBRP 192100Z 20012KT 9999 SCT040 FEW043TCU 25/19 Q1013 RETS",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBKP": {
+"icaoId": "SBKP",
+"rawOb": "METAR SBKP 192100Z 11004KT 050V150 CAVOK 21/20 Q1014",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBGR": {
+"icaoId": "SBGR",
+"rawOb": "METAR SBGR 192100Z 24003KT 9999 FEW020 22/21 Q1015",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBSR": {
+"icaoId": "SBSR",
+"rawOb": "METAR SBSR 192100Z 20009KT 150V230 9999 FEW035 FEW045TCU BKN100 26/20 Q1012",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBMT": {
+"icaoId": "SBMT",
+"rawOb": "METAR SBMT 192100Z 28004KT 9999 TS SCT012 BKN018 FEW040CB 21/19 Q1014 RERA",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBML": {
+"icaoId": "SBML",
+"rawOb": "METAR SBML 192100Z 27006KT 9999 FEW040 BKN100 26/21 Q1013",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBDN": {
+"icaoId": "SBDN",
+"rawOb": "METAR SBDN 192100Z 25006KT 9999 FEW040 23/19 Q1012",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBSP": {
+"icaoId": "SBSP",
+"rawOb": "METAR SBSP 192100Z 34008KT 8000 -RA FEW008 SCT025 OVC070 21/19 Q1015 RETS",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBTA": {
+"icaoId": "SBTA",
+"rawOb": "METAR SBTA 192100Z 23030G45KT 9999 -TSRA BKN030 FEW040CB BKN060 28/21 Q1012",
+"obsTime": 1797714000,
+"src": "aviationweather.gov"
+},
+"SBAU": {
+"icaoId": "SBAU",
+"rawOb": "METAR SBAU 192000Z 18012KT 9999 TS SCT030 FEW045CB SCT080 24/21 Q1011",
+"obsTime": 1797710400,
 "src": "aviationweather.gov"
 }
 },
@@ -119,19 +119,19 @@
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawTAF": "TAF SBRP 191645Z 1918/2006 27010KT 9999 SCT040 TX30/1918Z TN22/2005Z PROB30 TEMPO 1918/1921 18005KT 8000 TSRA SCT030 FEW045CB BECMG 1921/1923 10004KT FEW040 RMK PGL",
-"issue": 1797698700,
+"rawTAF": "TAF SBRP 192000Z 2000/2012 10004KT 9999 FEW040 TN22/2008Z TX28/2011Z RMK PGL",
+"issue": 1797710400,
 "src": "aviationweather.gov"
 }
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"783a5849d984052fdd99076669ebed7c\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"f2dd877edf96a074bf52a34fcc9a7939\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c6fecc4059e7d15d9bfb4d59fcc23923\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"3b72f72fec57fd6deb58dd15b3fec006\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"69c20d661677ab6180b5601c2c0d8c52\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"9c979209839fff582b786a007829e52a\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"9cd5f33e83315d10448a390153151d55\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"64b1251f5a1ba15378645b1a85a31f52\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"03782a5b02a5eb6849115a3a51db6c6f\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"5b0a9b24de45b05a95368d4113040d06\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"d15a244f6fb72e34c0850b51a0c3b530\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"9319923b90d746500738e97fd8104868\"\\n}'",
 "REDEMET consulta metar SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
