@@ -175,7 +175,7 @@ function loadWx() {
       const a = M[id], b = T[id];
       const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
       return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'observado há ' + fm(age) : ''}${a.fltCat ? ` <span class="fc ${esc(a.fltCat)}">${esc(a.fltCat)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>` : '<span class="nt">sem TAF</span>'}</td></tr>`;
-    }).join('')}</tbody></table>`;
+    }).join('')}</tbody></table><p class="nt">Estação sem METAR aqui pode ter na <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a>, que é a fonte oficial.</p>`;
     const up = W.updated ? new Date(W.updated) : null;
     $('wxWhen').textContent = 'Fonte: aviationweather.gov, copiado pelo site a cada 20 minutos' + (up ? '; última cópia às ' + up.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '') + '. Confira a hora de cada METAR.';
   }).catch(wxFail);
