@@ -60,11 +60,13 @@ if key:
     ini = (now - datetime.timedelta(hours=3)).strftime('%Y%m%d%H'); fim = now.strftime('%Y%m%d%H')
     for kind, fn in (('metar', put_metar), ('taf', put_taf)):
         for c in chunks(8):
-            q = {'api_key': key}
+            q = {}
             if kind == 'metar': q.update(data_ini=ini, data_fim=fim)
-            u = f'https://api-redemet.decea.mil.br/mensagens/{kind}/{",".join(c)}?' + urllib.parse.urlencode(q)
+            u = f'https://api-redemet.decea.mil.br/mensagens/{kind}/{",".join(c)}' + ('?' + urllib.parse.urlencode(q) if q else '')
             try:
-                j = json.loads(http(u))
+                # chave no cabeçalho X-Api-Key, como no e-mail do token (fica fora do endereço)
+                rq = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (rotas-marte; site estatico)', 'X-Api-Key': key})
+                with urllib.request.urlopen(rq, timeout=40) as f: j = json.loads(f.read().decode('utf-8', 'replace'))
                 for x in (j.get('data') or {}).get('data') or []:
                     fn(x.get('mens') or '', 'REDEMET')
             except urllib.error.HTTPError as e:
