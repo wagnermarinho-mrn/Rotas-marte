@@ -8,5 +8,5 @@ window.CAMS={
 "https://www.teleport.io/feed/fes3qiwkalll":{t:"teleport",feed:"fes3qiwkalll"},
 "https://www.camsurf.com.br/praia/praia-do-pereque-acu-ubatuba-sp":{t:"frame"},
 "https://ubatubaon.com.br/informacoes-de-ubatuba/cameras-das-estradas-de-ubatuba":{t:"frame"},
-"_climaaovivo":{t:"frame"}
+"_climaaovivo":{t:"link"}
 };

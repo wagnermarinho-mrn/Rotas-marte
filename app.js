@@ -133,10 +133,10 @@ function camHtml(c) {
   const k = camCfg(c);
   let v = '';
   if (k.t === 'yt') v = `<div class="v"><iframe src="https://www.youtube.com/embed/live_stream?channel=${esc(k.ch)}&autoplay=1&mute=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-  else if (k.t === 'teleport') v = `<div class="v"><iframe src="https://www.teleport.io/feed/${esc(k.feed)}" title="${esc(c.name)}" loading="lazy" allowfullscreen></iframe></div>`;
+  else if (k.t === 'teleport') v = `<div class="v tall"><iframe src="https://www.teleport.io/feed/${esc(k.feed)}" title="${esc(c.name)}" loading="lazy" allowfullscreen></iframe></div>`;
   else if (k.t === 'img') v = `<div class="v"><img data-src="${esc(k.src)}" alt="${esc(c.name)}" style="width:100%;height:100%;object-fit:cover"></div>`;
   else if (k.t === 'frame') v = `<div class="v tall"><iframe src="${esc(k.src || c.url)}" title="${esc(c.name)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
-  else v = `<div class="v"><div class="ph"><span>Esta câmera não pode tocar dentro do site.</span><a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir ao vivo ›</a></div></div>`;
+  else v = `<div class="v"><div class="ph"><span>O site da câmera não deixa o vídeo tocar dentro de outra página. Toque para ver ao vivo:</span><a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir ao vivo ›</a></div></div>`;
   return `<article class="cam" id="cam-${camId(c)}">${v}<div class="t"><b>${esc(c.name)}</b><span>${esc(c.note || '')}</span>${k.t !== 'link' ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">Abrir em tela cheia ›</a>` : ''}</div></article>`;
 }
 function renderCams(r) {
@@ -147,7 +147,7 @@ function renderCams(r) {
   g.t.sort((a, b) => along(a) - along(b));
   const names = { o: 'Origem: ' + P[0].name, t: 'Trajeto', d: 'Destino: ' + r.d };
   $('cams').innerHTML = ['o', 't', 'd'].map(k => `<div class="camgrp"><h3>${esc(names[k])} <span class="tag">${g[k].length}</span></h3>${g[k].length ? `<div class="camgrid">${g[k].map(camHtml).join('')}</div>` : '<p class="nt">Nenhuma câmera pública encontrada neste trecho.</p>'}</div>`).join('');
-  $('camNote').textContent = 'Câmeras de terceiros, na ordem da rota. As de vídeo começam sem som. Se alguma ficar preta, use Abrir em tela cheia.';
+  $('camNote').textContent = 'Câmeras de terceiros, na ordem da rota. As que tocam aqui começam sem som; as do Clima ao Vivo só abrem no site deles, em outra aba. Se alguma ficar preta, use Abrir em tela cheia.';
   refreshImgs();
 }
 function refreshImgs() { document.querySelectorAll('.cam img[data-src]').forEach(im => { const u = im.dataset.src; im.src = u + (u.includes('?') ? '&' : '?') + '_=' + Date.now(); }); }
@@ -167,20 +167,17 @@ const stName = id => (ST.find(s => s[0] === id) || [id, ''])[1];
 function loadWx() {
   if (!wxIds.length) { $('wx').innerHTML = '<p class="nt">Nenhuma estação com METAR perto desta rota.</p>'; return; }
   $('wxWhen').textContent = 'Buscando...';
-  const q = wxIds.join(',');
-  const get = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
-  Promise.allSettled([get(`https://aviationweather.gov/api/data/metar?ids=${q}&format=json&hours=3`), get(`https://aviationweather.gov/api/data/taf?ids=${q}&format=json`)]).then(([m, t]) => {
-    if (m.status !== 'fulfilled' && t.status !== 'fulfilled') { wxFail(); return; }
-    const M = {}, T = {};
-    (m.value || []).forEach(x => { const id = x.icaoId; if (!M[id] || (x.obsTime || 0) > (M[id].obsTime || 0)) M[id] = x; });
-    (t.value || []).forEach(x => { const id = x.icaoId; if (!T[id] || (x.issueTime || '') > (T[id].issueTime || '')) T[id] = x; });
+  fetch('data/wx.json?_=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(W => {
+    const M = W.metar || {}, T = W.taf || {};
+    if (!Object.keys(M).length && !Object.keys(T).length) throw 'vazio';
     const now = Date.now() / 1000;
     $('wx').innerHTML = `<table class="stack wx"><thead><tr><th>Estação</th><th>METAR</th><th>TAF</th></tr></thead><tbody>${wxIds.map(id => {
       const a = M[id], b = T[id];
       const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
-      return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'há ' + fm(age) : ''}${a.fltCat ? ` <span class="fc ${esc(a.fltCat)}">${esc(a.fltCat)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>` : '<span class="nt">sem TAF</span>'}</td></tr>`;
+      return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'observado há ' + fm(age) : ''}${a.fltCat ? ` <span class="fc ${esc(a.fltCat)}">${esc(a.fltCat)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>` : '<span class="nt">sem TAF</span>'}</td></tr>`;
     }).join('')}</tbody></table>`;
-    $('wxWhen').textContent = 'Fonte: aviationweather.gov. Buscado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local).';
+    const up = W.updated ? new Date(W.updated) : null;
+    $('wxWhen').textContent = 'Fonte: aviationweather.gov, copiado pelo site a cada 20 minutos' + (up ? '; última cópia às ' + up.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '') + '. Confira a hora de cada METAR.';
   }).catch(wxFail);
 }
 function wxFail() {
