@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T19:40:07Z",
+"updated": "2026-12-19T19:41:17Z",
 "metar": {
 "SBKP": {
 "icaoId": "SBKP",
@@ -125,12 +125,13 @@
 }
 },
 "log": [
-"REDEMET API metar: HTTPError HTTP Error 401: Unauthorized",
-"REDEMET API metar: HTTPError HTTP Error 401: Unauthorized",
-"REDEMET API metar: HTTPError HTTP Error 401: Unauthorized",
-"REDEMET API taf: HTTPError HTTP Error 401: Unauthorized",
-"REDEMET API taf: HTTPError HTTP Error 401: Unauthorized",
-"REDEMET API taf: HTTPError HTTP Error 401: Unauthorized",
+"REDEMET chave: 32 caracteres, só letras e números",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"dd452e5ece5b3929723a5e383ede6655\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"8b92581d64f880566609fe4d909b652d\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c4c23563fc049b2995a2fb6bdc59c173\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"63af164713ccaa7d89e9557eec48a563\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"1fecb87276c20a2fbec2975b7040c923\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c1b7e955a4443e2a49f60f752c4b0914\"\\n}'",
 "REDEMET consulta metar SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
