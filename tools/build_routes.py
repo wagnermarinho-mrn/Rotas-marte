@@ -58,6 +58,60 @@ for r in ROUTES:
                     title=title, sub=sub, kpi=kpi, dated=r.get('dated'), files=files, D=D, body=body))
     print(r['id'], len(D['pts']), 'pts', len(D['cams']), 'cams', files)
 
+# rotas preparadas para um dia: tira a meteorologia e a análise daquele voo, mantém a rota
+def _cut(body, heads):
+    for h in heads:
+        i = body.find(h)
+        if i < 0: continue
+        nxt = [k for k in (body.find('<h2', i + 5), body.find('<footer', i + 5)) if k > 0]
+        body = body[:i] + body[min(nxt):] if nxt else body[:i]
+    return body
+CLEAN = {
+  'sbmt-sbau-rea': dict(sub='Rotas de avião (REA) NOVEMBER, CHARLIE e HOTEL até PEDRAS, desvio ao norte de uma área de balonismo, depois direto.',
+      heads=['<h2>Decisão</h2>', '<h2 id="met">Meteorologia</h2>', '<h2>NOTAM que pesam no voo</h2>'],
+      rep=[(' NOTAM F7251/26: área de PQD de 5 km em volta de SDPW, GND-FL160 (a rota passa a uns 4,5 NM do centro).', ' Área de paraquedismo em volta de SDPW: confira NOTAM.'),
+           ('Desvio de 2 NM ao norte da área de balonismo do NOTAM F7511/26 (raio 3 NM, GND-FL050, ativa do nascer ao pôr do sol). A linha reta PEDRAS → SBAU passa a 0,1 NM da borda dela.',
+            'Desvio de 2 NM ao norte de uma área de balonismo que estava em NOTAM quando a rota foi feita (raio 3 NM, GND-FL050). Confira se ela continua ativa; sem ela, dá para ir direto de PEDRAS.'),
+           ('SBAU: AFIS só seg-sex 1530-1700Z (NOTAM F6646/26); domingo não há serviço de informação.', 'SBAU: confira no NOTAM o horário do AFIS.'),
+           ('SBAU sem AFIS no domingo', 'confira o AFIS de SBAU no NOTAM'),
+           (', METAR/TAF do aviationweather.gov às 10Z de 19/12, modelo MET Norway (rodada 09Z de 19/12)', ''),
+           ('AISWEB 19/12/2026 (ROTAER e NOTAM de SBMT, SBAU e SDPW)', 'AISWEB (ROTAER de SBMT e SBAU)')]),
+  'siav-sdam': dict(sub='Helipark (SIAV) → Amarais (SDAM) pelas REA OSCAR e ECHO e o procedimento RNP RWY 16.',
+      heads=['<h2>Briefing</h2>', '<h2 id="met">Meteorologia</h2>'],
+      rep=[('<li>Termine e saia da região até ~14h locais (trovoada prevista a partir de 17Z).</li>', ''),
+           ('Fontes: METAR/TAF de hoje às 11Z (aviationweather.gov); ', 'Fontes: '),
+           (' Não consegui ler nenhum dos dois.', ''),
+           ('com a base de ~5.200 ft prevista em Viracopos ', '')]),
+}
+for r in out:
+    c = CLEAN.get(r['id'])
+    if c:
+        r['sub'] = c['sub']; r['dated'] = None
+        r['body'] = _cut(r['body'], c['heads'])
+        for a, b in c['rep']:
+            r['body'] = r['body'].replace(a, b)
+            for q in r['D']['pts']:
+                for k in ('out', 'inn'):
+                    if q.get(k):
+                        for f in ('note', 'freq', 'alt'):
+                            if q[k].get(f): q[k][f] = q[k][f].replace(a, b)
+    # as câmeras agora ficam no fim da página: tira a lista repetida de dentro do texto da rota
+    r['body'] = _cut(r['body'], ['<h2>Câmeras públicas</h2>', '<h2>Câmeras no trajeto</h2>'])
+
+# câmeras extras (achadas depois): entram na rota se ficam a até 10 NM de um ponto ou 60 NM do destino
+import math, subprocess, sys
+def _nm(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a['lat'], a['lon'], b['lat'], b['lon']))
+    return 2 * 3440.065 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
+if os.path.exists('data/cams_extra.json'):
+    for c in json.load(open('data/cams_extra.json', encoding='utf-8')):
+        for r in out:
+            P = r['D']['pts']
+            if c['url'] not in [x['url'] for x in r['D']['cams']] and (min(_nm(c, q) for q in P) <= 10 or _nm(c, P[-1]) <= 60):
+                r['D']['cams'].append(c)
+json.dump(out, open('data/routes_heli.json', 'w', encoding='utf-8'), ensure_ascii=False)
+subprocess.run([sys.executable, '-I', 'tools/build_aviao.py'], check=True)
+out += json.load(open('data/aviao.json', encoding='utf-8'))
 js = 'window.ROUTES=' + json.dumps(out, ensure_ascii=False).replace('</', '<\\/') + ';\n'
 open('data/routes.js', 'w', encoding='utf-8').write(js)
 print('routes.js', len(js))

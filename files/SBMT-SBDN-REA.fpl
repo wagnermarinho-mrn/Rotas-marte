@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:08:53Z</created>
+<waypoint-table>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+<waypoint><identifier>PENTE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.489444</lat><lon>-46.691389</lon><comment>PENTEADO</comment></waypoint>
+<waypoint><identifier>PEDRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.461667</lat><lon>-46.711111</lon><comment>PEDREIRA</comment></waypoint>
+<waypoint><identifier>ANHAN</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.499444</lat><lon>-46.755833</lon><comment>ANHANGUERA</comment></waypoint>
+<waypoint><identifier>PEDAG</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.511389</lat><lon>-46.801389</lon><comment>PEDÁGIO CASTELO</comment></waypoint>
+<waypoint><identifier>SANTA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.444722</lat><lon>-46.918056</lon><comment>SANTANA</comment></waypoint>
+<waypoint><identifier>CABRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.306389</lat><lon>-47.131389</lon><comment>CABREÚVA</comment></waypoint>
+<waypoint><identifier>ITU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.266667</lat><lon>-47.298056</lon><comment>ITU</comment></waypoint>
+<waypoint><identifier>RONDO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.231111</lat><lon>-47.443889</lon><comment>RONDON</comment></waypoint>
+<waypoint><identifier>PORTO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.199722</lat><lon>-47.573056</lon><comment>PORTO FELIZ</comment></waypoint>
+<waypoint><identifier>CERQU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.155833</lat><lon>-47.753611</lon><comment>CERQUILHO</comment></waypoint>
+<waypoint><identifier>SBDN</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.175000</lat><lon>-51.424444</lon><comment>SBDN</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBMT-SBDN REA</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PENTE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ANHAN</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDAG</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SANTA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CABRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ITU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RONDO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PORTO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CERQU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBDN</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

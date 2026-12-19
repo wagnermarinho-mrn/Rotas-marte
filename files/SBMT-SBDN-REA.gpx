@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SBDN avião REA</name><desc>Rotas de avião (REA) NOVEMBER e CHARLIE até CERQUILHO, depois direto, sem escala. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SBDN REA</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.489444" lon="-46.691389"><name>P01 PENTEADO</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.461667" lon="-46.711111"><name>P02 PEDREIRA</name><desc>conforme APP-SP; chegar em ANHANGUERA a 3600-3700 ft</desc></rtept>
+<rtept lat="-23.499444" lon="-46.755833"><name>P03 ANHANGUERA</name><desc>máx 3700 / mín 3600 ft (AIC: 276°)</desc></rtept>
+<rtept lat="-23.511389" lon="-46.801389"><name>P04 PEDÁGIO CASTELO</name><desc>máx 4500 / mín 4000 ft (AIC: 306°)</desc></rtept>
+<rtept lat="-23.444722" lon="-46.918056"><name>P05 SANTANA</name><desc>máx 4800 / mín 4500 ft (AIC: 327°)</desc></rtept>
+<rtept lat="-23.306389" lon="-47.131389"><name>P06 CABREÚVA</name><desc>máx 5000 / mín 4800 ft (AIC: 306°)</desc></rtept>
+<rtept lat="-23.266667" lon="-47.298056"><name>P07 ITU</name><desc>máx 5000 / mín 3200 ft (AIC: 306°)</desc></rtept>
+<rtept lat="-23.231111" lon="-47.443889"><name>P08 RONDON</name><desc>máx 5000 / mín 4500 ft</desc></rtept>
+<rtept lat="-23.199722" lon="-47.573056"><name>P09 PORTO FELIZ</name><desc>máx 5000 ft (a AIC não rotula este trecho no sentido oeste)</desc></rtept>
+<rtept lat="-23.155833" lon="-47.753611"><name>P10 CERQUILHO</name><desc>sugestão 4500 ft (nível VFR para RM 306°)</desc></rtept>
+<rtept lat="-22.175000" lon="-51.424444"><name>SBDN</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

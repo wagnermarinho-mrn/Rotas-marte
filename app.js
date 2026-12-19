@@ -31,7 +31,7 @@ function pick(o, d, k, id) {
   $('kHeli').disabled = !hasH; $('kAviao').disabled = !hasA;
   $('kHeli').setAttribute('aria-pressed', k === 'heli'); $('kAviao').setAttribute('aria-pressed', k === 'aviao');
   const msg = $('kmsg');
-  if (!hasA) { msg.hidden = false; msg.textContent = 'Ainda não traçamos rota de avião para este destino. Só aparecem as rotas já feitas.'; }
+  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn) ? 'Este destino é um heliponto: só helicóptero.' : 'Ainda não traçamos rota de avião para este destino. Só aparecem as rotas já feitas.'; }
   else if (!hasH) { msg.hidden = false; msg.textContent = 'Ainda não traçamos rota de helicóptero para este destino.'; }
   else msg.hidden = true;
   const list = all.filter(r => r.kinds.includes(k));
@@ -88,7 +88,7 @@ function drawRoute(r) {
     mk.push(k);
   });
   r.D.cams.forEach(c => L.circleMarker([c.lat, c.lon], { radius: 8, color: '#fff', weight: 2, fillColor: '#1f8a5b', fillOpacity: 1 }).addTo(rl)
-    .bindPopup(`<b>Câmera</b><br>${esc(c.name)}<br><a href="#cam-${camId(c)}">Ver no site</a> · <a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir</a>`));
+    .bindPopup(`<b>Câmera</b><br>${esc(c.name)}<br><a href="${esc(c.url)}" target="_blank" rel="noopener">Abrir ao vivo</a>`));
   r.D.thr.forEach(t => L.circleMarker([t.lat, t.lon], { radius: 5, color: '#fff', weight: 1, fillColor: '#e0115f', fillOpacity: 1 }).addTo(rl).bindTooltip(`${esc(t.ad)} ${esc(t.name)}${t.note ? ' (' + esc(t.note) + ')' : ''}`));
   setView('all');
 }
@@ -204,7 +204,7 @@ function windy() {
   const P = cur.D.pts, A = P[0], B = P[P.length - 1];
   const lat = P.reduce((s, p) => s + p.lat, 0) / P.length, lon = P.reduce((s, p) => s + p.lon, 0) / P.length;
   const len = dist(A, B), z = len < 40 ? 9 : len < 110 ? 8 : 7;
-  const u = `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=kt&zoom=${z}&overlay=${ov}&product=ecmwf&level=surface&lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}&detailLat=${B.lat.toFixed(3)}&detailLon=${B.lon.toFixed(3)}&detail=true&marker=true&pressure=true&message=true`;
+  const u = `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=kt&zoom=${z}&overlay=${ov}&product=ecmwf&level=surface&lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}&detail=&marker=&calendar=now&pressure=&message=true`;
   $('windy').src = u;
   $('windyLink').href = `https://www.windy.com/-${ov}?${ov},${lat.toFixed(3)},${lon.toFixed(3)},${z}`;
 }
