@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T19:42:18Z",
+"updated": "2026-12-19T19:45:24Z",
 "metar": {
 "SBKP": {
 "icaoId": "SBKP",
@@ -125,22 +125,19 @@
 }
 },
 "log": [
-"REDEMET teste query: ConnectionResetError",
-"REDEMET teste x-api-key: ConnectionResetError",
-"REDEMET teste apikey: ConnectionResetError",
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET API metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET API metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET API metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET API taf: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET API taf: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET API taf: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta metar: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta taf: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta taf: ConnectionResetError [Errno 104] Connection reset by peer",
-"REDEMET consulta taf: ConnectionResetError [Errno 104] Connection reset by peer"
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"783a5849d984052fdd99076669ebed7c\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"f2dd877edf96a074bf52a34fcc9a7939\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c6fecc4059e7d15d9bfb4d59fcc23923\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"3b72f72fec57fd6deb58dd15b3fec006\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"69c20d661677ab6180b5601c2c0d8c52\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"9c979209839fff582b786a007829e52a\"\\n}'",
+"REDEMET consulta metar SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta metar SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta metar SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta taf SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta taf SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta taf SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "aviationweather.gov",
 "note": "A etiqueta ao lado de cada mensagem diz de onde ela veio; a fonte oficial é a REDEMET."
