@@ -16,8 +16,14 @@ try:
             out['metar'][i] = {k: x.get(k) for k in ('icaoId', 'rawOb', 'obsTime', 'fltCat')}
 except Exception as e:
     out['metar_error'] = str(e)
+tafs = []
+for k in range(0, len(ids), 4):
+    try:
+        tafs += get('https://aviationweather.gov/api/data/taf?ids=' + ','.join(ids[k:k + 4]) + '&format=json')
+    except Exception as e:
+        out['taf_error'] = str(e)
 try:
-    for x in get(f'https://aviationweather.gov/api/data/taf?ids={q}&format=json'):
+    for x in tafs:
         i = x.get('icaoId')
         if i and (i not in out['taf'] or str(x.get('issueTime') or '') > str(out['taf'][i].get('issueTime') or '')):
             out['taf'][i] = {k: x.get(k) for k in ('icaoId', 'rawTAF', 'issueTime')}
