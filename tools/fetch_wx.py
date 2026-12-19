@@ -53,8 +53,10 @@ def chunks(n):
     for k in range(0, len(ids), n): yield ids[k:k + n]
 
 # 1. API REDEMET (precisa de chave)
-key = os.environ.get('REDEMET_API_KEY', '').strip()
+key = os.environ.get('REDEMET_API_KEY', '').strip().strip('"\'').strip()
 if key:
+    # diagnóstico sem expor a chave: só o tamanho e se tem caractere estranho
+    out['log'].append(f'REDEMET chave: {len(key)} caracteres, ' + ('só letras e números' if key.isalnum() else 'tem caracteres além de letras e números'))
     ini = (now - datetime.timedelta(hours=3)).strftime('%Y%m%d%H'); fim = now.strftime('%Y%m%d%H')
     for kind, fn in (('metar', put_metar), ('taf', put_taf)):
         for c in chunks(8):
@@ -65,6 +67,10 @@ if key:
                 j = json.loads(http(u))
                 for x in (j.get('data') or {}).get('data') or []:
                     fn(x.get('mens') or '', 'REDEMET')
+            except urllib.error.HTTPError as e:
+                try: body = e.read().decode('utf-8', 'replace')[:160]
+                except Exception: body = ''
+                out['log'].append(f'REDEMET API {kind}: HTTP {e.code} {body!r}')
             except Exception as e:
                 out['log'].append(f'REDEMET API {kind}: {type(e).__name__} {str(e)[:120]}')
 
