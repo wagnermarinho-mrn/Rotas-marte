@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SDUB-SBMT REH</name><desc>Volta de helicóptero pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SDUB-SBMT REH</name>
+<rtept lat="-23.441389" lon="-45.076111"><name>SDUB</name><desc>suba sobre o mar; chegar em ILHA ANCHIETA entre 4800 e 5300 ft</desc></rtept>
+<rtept lat="-23.521944" lon="-45.082222"><name>P01 ILHA ANCHIETA</name><desc>máx 5300 / mín 4800 ft (AIC: 325°)</desc></rtept>
+<rtept lat="-23.266389" lon="-45.504722"><name>P02 REDENÇÃO</name><desc>máx 4300 / mín 4100 ft (AIC: 251°)</desc></rtept>
+<rtept lat="-23.388333" lon="-45.662500"><name>P03 PARAIBUNA</name><desc>máx 4300 / mín 4100 ft (AIC: 251°)</desc></rtept>
+<rtept lat="-23.530556" lon="-45.846111"><name>P04 SALESÓPOLIS</name><desc>máx 4500 / mín 3500 ft (AIC: 325°)</desc></rtept>
+<rtept lat="-23.413889" lon="-46.037222"><name>P05 GUARAREMA</name><desc>sugestão 3500 ft (não publicada)</desc></rtept>
+<rtept lat="-23.384167" lon="-46.153889"><name>P06 PEDÁGIO SENNA</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.440833" lon="-46.257222"><name>P07 GM</name><desc>máx 3500 / mín 3400 ft (AIC: 228°)</desc></rtept>
+<rtept lat="-23.534167" lon="-46.308056"><name>P08 SUZANO</name><desc>3400 ft (AIC: 288°)</desc></rtept>
+<rtept lat="-23.538611" lon="-46.390000"><name>P09 FÁBRICA FERRAZ</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.542500" lon="-46.465556"><name>P10 ITAQUERA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.548333"><name>P11 ELEVADO ARICANDUVA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.538889" lon="-46.576111"><name>P12 SHOPPING TATUAPÉ</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P13 BRÁS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.635278"><name>P14 LUZ</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

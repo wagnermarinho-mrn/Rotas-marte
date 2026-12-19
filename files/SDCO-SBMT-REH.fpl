@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SDCO</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.477778</lat><lon>-47.490000</lon><comment>SDCO</comment></waypoint>
+<waypoint><identifier>CLUBE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.515000</lat><lon>-47.427222</lon><comment>CLUBE</comment></waypoint>
+<waypoint><identifier>ALUMI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.530556</lat><lon>-47.248056</lon><comment>ALUMÍNIO</comment></waypoint>
+<waypoint><identifier>MAIRI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.536389</lat><lon>-47.188611</lon><comment>MAIRINQUE</comment></waypoint>
+<waypoint><identifier>SAORO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.542778</lat><lon>-47.136111</lon><comment>SÃO ROQUE</comment></waypoint>
+<waypoint><identifier>MAILA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.566944</lat><lon>-47.072222</lon><comment>MAILASQUI</comment></waypoint>
+<waypoint><identifier>VARGE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.605556</lat><lon>-47.016389</lon><comment>VARGEM GRANDE</comment></waypoint>
+<waypoint><identifier>EXTRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.602500</lat><lon>-46.912500</lon><comment>EXTRA COTIA</comment></waypoint>
+<waypoint><identifier>RODOA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.592222</lat><lon>-46.810278</lon><comment>RODOANEL RAPOSO</comment></waypoint>
+<waypoint><identifier>RODO1</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.508889</lat><lon>-46.821389</lon><comment>RODOANEL CASTELO</comment></waypoint>
+<waypoint><identifier>CEBOL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526111</lat><lon>-46.750278</lon><comment>CEBOLÃO</comment></waypoint>
+<waypoint><identifier>MARCO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.514444</lat><lon>-46.726111</lon><comment>MARCO ZERO</comment></waypoint>
+<waypoint><identifier>VDANT</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.524722</lat><lon>-46.670833</lon><comment>VD ANTÁRTICA</comment></waypoint>
+<waypoint><identifier>MEMOR</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526667</lat><lon>-46.664444</lon><comment>MEMORIAL</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SDCO-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SDCO</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CLUBE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ALUMI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MAIRI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SAORO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MAILA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VARGE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>EXTRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RODOA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RODO1</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CEBOL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MARCO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VDANT</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MEMOR</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

@@ -31,7 +31,7 @@ function pick(o, d, k, id) {
   $('kHeli').disabled = !hasH; $('kAviao').disabled = !hasA;
   $('kHeli').setAttribute('aria-pressed', k === 'heli'); $('kAviao').setAttribute('aria-pressed', k === 'aviao');
   const msg = $('kmsg');
-  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn) ? 'Este destino é um heliponto: só helicóptero.' : 'Ainda não traçamos rota de avião para este destino. Só aparecem as rotas já feitas.'; }
+  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn + ' ' + all[0].on) ? 'É heliponto: só helicóptero.' : 'Ainda não traçamos rota de avião para este destino. Só aparecem as rotas já feitas.'; }
   else if (!hasH) { msg.hidden = false; msg.textContent = 'Ainda não traçamos rota de helicóptero para este destino.'; }
   else msg.hidden = true;
   const list = all.filter(r => r.kinds.includes(k));

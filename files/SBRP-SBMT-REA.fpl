@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SBRP</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-21.136389</lat><lon>-47.776667</lon><comment>SBRP</comment></waypoint>
+<waypoint><identifier>LINDO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.498333</lat><lon>-46.660556</lon><comment>LINDÓIA</comment></waypoint>
+<waypoint><identifier>SERRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.580000</lat><lon>-46.688889</lon><comment>SERRA NEGRA</comment></waypoint>
+<waypoint><identifier>TRAVE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.718333</lat><lon>-46.737222</lon><comment>TRAVÉS AMPARO</comment></waypoint>
+<waypoint><identifier>MORUN</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.877500</lat><lon>-46.793889</lon><comment>MORUNGABA</comment></waypoint>
+<waypoint><identifier>DOMPE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.001944</lat><lon>-46.778611</lon><comment>DOM PEDRO</comment></waypoint>
+<waypoint><identifier>TRAV1</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.129722</lat><lon>-46.762778</lon><comment>TRAVÉS JARINU</comment></waypoint>
+<waypoint><identifier>MORAT</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.255833</lat><lon>-46.747222</lon><comment>MORATO</comment></waypoint>
+<waypoint><identifier>PEDAG</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.322778</lat><lon>-46.823889</lon><comment>PEDÁGIO LEROY</comment></waypoint>
+<waypoint><identifier>PERUS</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.426111</lat><lon>-46.751667</lon><comment>PERUS</comment></waypoint>
+<waypoint><identifier>ESCOL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.470278</lat><lon>-46.741667</lon><comment>ESCOLA PM</comment></waypoint>
+<waypoint><identifier>ABRIL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.502222</lat><lon>-46.698611</lon><comment>ABRIL</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBRP-SBMT REA</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBRP</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>LINDO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SERRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>TRAVE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MORUN</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>DOMPE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>TRAV1</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MORAT</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDAG</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PERUS</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ESCOL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ABRIL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

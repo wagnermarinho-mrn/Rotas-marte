@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SDYH-SBMT REH</name><desc>Volta de helicóptero pelas REH JUNDIAÍ, ANHANGUERA SUL e MARTE, entrada pelo portão MEMORIAL. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SDYH-SBMT REH</name>
+<rtept lat="-22.929167" lon="-47.082778"><name>SDYH</name><desc>conforme RÁDIO AMARAIS / TWR</desc></rtept>
+<rtept lat="-22.932778" lon="-47.073889"><name>P01 SANTOS DUMONT</name><desc>sugestão 3300 ft (não publicada)</desc></rtept>
+<rtept lat="-23.031389" lon="-46.952222"><name>P02 REPRESA VINHEDO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.050833" lon="-46.962222"><name>P03 ROTATÓRIA LOUVEIRA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.090000" lon="-46.949444"><name>P04 LOUVEIRA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.174444" lon="-46.893611"><name>P05 ASSAÍ JUNDIAÍ</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.195000" lon="-46.872222"><name>P06 ESTAÇÃO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.235000" lon="-46.864167"><name>P07 BAHIA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.261944" lon="-46.866389"><name>P08 TREVO ANHANGUERA-BANDEIRANTES</name><desc>máx 3500 / mín 3400 ft</desc></rtept>
+<rtept lat="-23.451944" lon="-46.786944"><name>P09 JARAGUÁ</name><desc>máx 3500 / mín 3400 ft</desc></rtept>
+<rtept lat="-23.485556" lon="-46.769444"><name>P10 PÃO DE AÇÚCAR</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P11 MARCO ZERO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.524722" lon="-46.670833"><name>P12 VD ANTÁRTICA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.526667" lon="-46.664444"><name>P13 MEMORIAL</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

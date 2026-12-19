@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBRP-SBMT REA</name><desc>Volta de avião: direto até LINDÓIA, REA ECHO (entrada obrigatória pelo setor norte), LIMA e DELTA até PERUS. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBRP-SBMT REA</name>
+<rtept lat="-21.136389" lon="-47.776667"><name>SBRP</name><desc>chegar em LINDÓIA entre 5000 e 6000 ft (faixa da REA ECHO no sentido sul)</desc></rtept>
+<rtept lat="-22.498333" lon="-46.660556"><name>P01 LINDÓIA</name><desc>máx 6000 / mín 5000 ft (AIC: 219°)</desc></rtept>
+<rtept lat="-22.580000" lon="-46.688889"><name>P02 SERRA NEGRA</name><desc>máx 6000 / mín 5000 ft (AIC: 219°)</desc></rtept>
+<rtept lat="-22.718333" lon="-46.737222"><name>P03 TRAVÉS AMPARO</name><desc>máx 4700 / mín 4300 ft (AIC: 220°)</desc></rtept>
+<rtept lat="-22.877500" lon="-46.793889"><name>P04 MORUNGABA</name><desc>máx 4500 / mín 4300 ft (AIC: 195°)</desc></rtept>
+<rtept lat="-23.001944" lon="-46.778611"><name>P05 DOM PEDRO</name><desc>máx 4500 / mín 4000 ft (AIC: 195°)</desc></rtept>
+<rtept lat="-23.129722" lon="-46.762778"><name>P06 TRAVÉS JARINU</name><desc>máx 4500 / mín 4000 ft (AIC: 195°)</desc></rtept>
+<rtept lat="-23.255833" lon="-46.747222"><name>P07 MORATO</name><desc>máx 4500 / mín 4100 ft (AIC: 248°)</desc></rtept>
+<rtept lat="-23.322778" lon="-46.823889"><name>P08 PEDÁGIO LEROY</name><desc>máx 4300 / mín 4100 ft</desc></rtept>
+<rtept lat="-23.426111" lon="-46.751667"><name>P09 PERUS</name><desc>conforme APP-SP e TORRE MARTE</desc></rtept>
+<rtept lat="-23.470278" lon="-46.741667"><name>P10 ESCOLA PM</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.502222" lon="-46.698611"><name>P11 ABRIL</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

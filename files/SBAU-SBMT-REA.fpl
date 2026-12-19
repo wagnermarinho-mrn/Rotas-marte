@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SBAU</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-21.144167</lat><lon>-50.426389</lon><comment>SBAU</comment></waypoint>
+<waypoint><identifier>PEDRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.824722</lat><lon>-47.573611</lon><comment>PEDRAS</comment></waypoint>
+<waypoint><identifier>CAPIV</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.996111</lat><lon>-47.498889</lon><comment>CAPIVARI</comment></waypoint>
+<waypoint><identifier>ITU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.266667</lat><lon>-47.298056</lon><comment>ITU</comment></waypoint>
+<waypoint><identifier>CABRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.306389</lat><lon>-47.131389</lon><comment>CABREÚVA</comment></waypoint>
+<waypoint><identifier>SANTA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.444722</lat><lon>-46.918056</lon><comment>SANTANA</comment></waypoint>
+<waypoint><identifier>PERUS</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.426111</lat><lon>-46.751667</lon><comment>PERUS</comment></waypoint>
+<waypoint><identifier>ESCOL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.470278</lat><lon>-46.741667</lon><comment>ESCOLA PM</comment></waypoint>
+<waypoint><identifier>ABRIL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.502222</lat><lon>-46.698611</lon><comment>ABRIL</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBAU-SBMT REA</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBAU</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CAPIV</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ITU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CABRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SANTA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PERUS</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ESCOL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ABRIL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

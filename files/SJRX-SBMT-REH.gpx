@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJRX-SBMT REH</name><desc>Volta de helicóptero pela Anchieta e pelas REH FÁBRICA, ESTADO e MARTE, entrada pelo portão LUZ. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJRX-SBMT REH</name>
+<rtept lat="-24.034167" lon="-46.493611"><name>SJRX</name><desc>subida após a decolagem; sem altitude publicada</desc></rtept>
+<rtept lat="-23.907222" lon="-46.485556"><name>P01 INTERLIGAÇÃO</name><desc>sem altitude publicada (DCT); chegue em PEDÁGIO ANCHIETA a 3300-3500 ft</desc></rtept>
+<rtept lat="-23.789167" lon="-46.519722"><name>P02 PEDÁGIO ANCHIETA</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.763611" lon="-46.534167"><name>P03 TREVO ANCHIETA</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.666111" lon="-46.573333"><name>P04 MERCEDES</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.637500" lon="-46.535000"><name>P05 ESTAÇÃO SALADINO</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.624167" lon="-46.541389"><name>P06 UTINGA</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.610556" lon="-46.560556"><name>P07 BARTIRA</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.586667" lon="-46.598056"><name>P08 VD GDE SÃO PAULO</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.567222" lon="-46.603889"><name>P09 VD SÃO CARLOS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.552778" lon="-46.611389"><name>P10 ALCÂNTARA MACHADO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P11 BRÁS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.635278"><name>P12 LUZ</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

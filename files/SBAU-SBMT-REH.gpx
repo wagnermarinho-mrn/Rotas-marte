@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBAU-SBMT REH</name><desc>Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBAU-SBMT REH</name>
+<rtept lat="-21.144167" lon="-50.426389"><name>SBAU</name><desc>sugestão 5500 ft (nível VFR para RM 148°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft</desc></rtept>
+<rtept lat="-23.266667" lon="-47.298056"><name>P01 ITU</name><desc>máx 5000 / mín 4800 ft (AIC: 126°)</desc></rtept>
+<rtept lat="-23.306389" lon="-47.131389"><name>P02 CABREÚVA</name><desc>3600 ft (AIC: 148°)</desc></rtept>
+<rtept lat="-23.396389" lon="-46.999444"><name>P03 PIRAPORA</name><desc>3600 ft (AIC: 155°)</desc></rtept>
+<rtept lat="-23.505000" lon="-46.876667"><name>P04 BARUERI</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.508889" lon="-46.821389"><name>P05 RODOANEL CASTELO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.526111" lon="-46.750278"><name>P06 CEBOLÃO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P07 MARCO ZERO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.524722" lon="-46.670833"><name>P08 VD ANTÁRTICA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.526667" lon="-46.664444"><name>P09 MEMORIAL</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

@@ -40,7 +40,19 @@ PT = {  # nome: (lat, lon, referência)
  'MOGI BERTIOGA': ('23°38\'52"S', '046°07\'02"W', 'AIC, REA QUEBEC'),
  'REPRESA RIBEIRÃO': ('23°39\'15"S', '045°49\'24"W', 'AIC, REA QUEBEC'),
  'USINA CARAGUÁ': ('23°39\'39"S', '045°29\'30"W', 'AIC, REA QUEBEC/FOXTROT'),
- 'ILHA ANCHIETA': ('23°31\'19"S', '045°04\'56"W', 'AIC, REA FOXTROT'),
+ 'ILHA ANCHIETA': ('23°31\'19"S', '045°04\'56"W', 'AIC, REA FOXTROT/ROMEO/UNIFORM'),
+ 'ESCOLA PM': ('23°28\'13"S', '046°44\'30"W', 'AIC, portão de SBMT'),
+ 'ABRIL': ('23°30\'08"S', '046°41\'55"W', 'AIC, portão de SBMT'),
+ 'COMETA': ('23°31\'04"S', '046°34\'40"W', 'AIC, portão de SBMT'),
+ 'ITAQUERA': ('23°32\'33"S', '046°27\'56"W', 'AIC, REA ROMEO/REH RADIAL'),
+ 'RODOANEL NORTE': ('23°34\'39"S', '046°20\'48"W', 'AIC, REA ROMEO'),
+ 'REPRESA SUZANO': ('23°35\'40"S', '046°15\'48"W', 'AIC, REA ROMEO'),
+ 'SALESÓPOLIS': ('23°31\'50"S', '045°50\'46"W', 'AIC, REA ROMEO/BRAVO/TANGO'),
+ 'REPRESA PARAIBUNA': ('23°31\'37"S', '045°29\'14"W', 'AIC, REA ROMEO'),
+ 'PEDÁGIO LEROY': ('23°19\'22"S', '046°49\'26"W', 'AIC, REA LIMA/DELTA'),
+ 'MEMORIAL': ('23°31\'36"S', '046°39\'52"W', 'AIC, portão de helicóptero de SBMT'),
+ 'LUZ': ('23°32\'06"S', '046°38\'07"W', 'AIC, portão de helicóptero de SBMT'),
+ 'VD ANTÁRTICA': ('23°31\'29"S', '046°40\'15"W', 'AIC, REH MARTE'),
 }
 for k, v in list(PT.items()):
     if isinstance(v[0], str): PT[k] = (dms(v[0]), dms(v[1]), v[2])
@@ -155,6 +167,176 @@ ROUTES = [
       sub='Rotas de avião (REA) QUEBEC e FOXTROT, saída leste de Marte pelo portão DUTRA.'),
 ]
 
+# ---------------------------------------------------------------------------
+# VOLTAS PARA MARTE. Altitudes do sentido de volta lidas na AIC N 29/26 (REA: Anexo A; REH: Anexo B).
+CN = 'COORDENAÇÃO HELICÓPTERO 127,350'
+L.update({
+ # cauda oeste de avião
+ 'ITU>CABREÚVA': dict(via='REA CHARLIE', alt='máx 5000 / mín 4800 ft (AIC: 126°)', freq='FCA NORTE 135,675 (classe G); em CABREÚVA chame o APP SÃO PAULO 129,500',
+     note='Faixa obrigatória de 4800 a 5000 ft (IFR acima). Em CABREÚVA o APP-SP define se você segue por SANTANA e PERUS ou pelo PEDÁGIO LEROY e PERUS (REA LIMA e DELTA), conforme o sequenciamento de Marte.'),
+ 'CABREÚVA>SANTANA': dict(via='REA CHARLIE', alt='máx 5000 / mín 4500 ft (AIC: 147°)', freq='APP SÃO PAULO 129,500', note='Vertical de Santana de Parnaíba, cruzamento de rodovias.'),
+ 'SANTANA>PERUS': dict(via='REA OSCAR', alt='máx 4300 / mín 4100 ft (AIC: 104°)', freq='APP SÃO PAULO 129,500 (classe D)', note='Desça para 4100-4300 ft em SANTANA. PERUS fica na vertical do Rodoanel, distrito de Perus.'),
+ 'PERUS>ESCOLA PM': dict(via='Entrada de SBMT (RWY 30)', alt='conforme APP-SP e TORRE MARTE', freq='ATIS 127,725 antes; APP SÃO PAULO 129,500 até ESCOLA PM, depois TORRE MARTE 133,350',
+     note='Com a RWY 30 a entrada oeste é pelos portões ESCOLA PM e ABRIL (quadro da REA DELTA e Tabela 6 da AIC). Com a RWY 12: PEDREIRA e PENTEADO.'),
+ 'ESCOLA PM>ABRIL': dict(via='Portão de SBMT', alt='conforme VAC e TORRE MARTE', freq='TORRE MARTE 133,350', note='Cuidado com tráfego cruzando perto de ESCOLA PM e PEDREIRA (item 5.4.17.7).'),
+ 'ABRIL>SBMT': dict(via='Circuito de SBMT (VAC)', alt='conforme VAC e TORRE MARTE', freq='TORRE MARTE 133,350; após o pouso SOLO 121,600', note='Velocidade máxima recomendada de 160 kt nos portões de Marte.'),
+ 'PEDRAS>CAPIVARI': dict(via='REA HOTEL', alt='máx 4500 / mín 3200 ft (AIC: 179°)', freq='FCA NORTE 135,675 (classe G)', note='Entrada na TMA-SP em PEDRAS. A AIC pede atenção a NOTAM de paraquedismo (área de SDPW).'),
+ 'CAPIVARI>ITU': dict(via='REA HOTEL', alt='máx 4500 / mín 3200 ft (AIC: 167°)', freq='FCA NORTE 135,675 (classe G)', note='Vertical de Capivari, depois de Itu. Em ITU suba para 4800-5000 ft, faixa obrigatória da REA CHARLIE até CABREÚVA.'),
+ 'CERQUILHO>PORTO FELIZ': dict(via='REA CHARLIE', alt='máx 6500 / mín 5000 ft (AIC: 126°)', freq='FCA NORTE 135,675 (classe G)',
+     note='Trecho de altitude obrigatória para quem vem acima de 5000 ft. Para mudar de rumo, só a 5000 ft ou abaixo (IFR acima).'),
+ 'PORTO FELIZ>RONDON': dict(via='REA CHARLIE', alt='máx 5000 ft (a AIC não rotula este trecho no sentido leste)', freq='FCA NORTE 135,675 (classe G)', note='Desça para 5000 ft ou menos depois de PORTO FELIZ.'),
+ 'RONDON>ITU': dict(via='REA CHARLIE', alt='máx 5000 / mín 3200 ft', freq='FCA NORTE 135,675 (classe G)', note='Em ITU suba para 4800-5000 ft, faixa obrigatória até CABREÚVA.'),
+ 'SDCO>INDUSTRIAL': dict(via='Saída de SDCO (setor E)', alt='conforme TORRE SOROCABA', freq='TORRE SOROCABA 118,800', note='Na FIZ-Sorocaba o setor E sai pelos portões INDUSTRIAL e RAPOSO (Tabela 7 da AIC).'),
+ 'INDUSTRIAL>ÉDEN': dict(via='REA ALFA', alt='máx 4000 / mín 3200 ft', freq='TORRE SOROCABA 118,800 até sair da FIZ; depois FCA NORTE 135,675', note='Bairro do Éden, perto do cruzamento da Castelo Branco.'),
+ 'ÉDEN>RONDON': dict(via='REA ALFA', alt='máx 4000 / mín 3200 ft (AIC: 009°)', freq='FCA NORTE 135,675 (classe G)', note='Rodovia Marechal Rondon, través E de Porto Feliz e W de Itu.'),
+ 'SDPW>PEDRAS': dict(via='Saída de SDPW (VAC)', alt='conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft', freq='FCA PIRACICABA 125,125; em PEDRAS, FCA NORTE 135,675',
+     note='Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.'),
+ 'SBSR>PEDRAS': dict(via='DCT', alt='DCT; 6500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+     note='Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.'),
+ 'SBAU>PEDRAS': dict(via='DCT', alt='DCT; chegar em PEDRAS abaixo de 4500 ft', freq='Saída de SBAU: confira o AFIS no NOTAM; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+     note='Trecho longo sobre canavial. Serra de São Pedro / Itaqueri (cerca de 3400 ft) antes de PEDRAS. Concentração de pássaros perto da RWY 05 de SBAU.'),
+ 'SBBU>CERQUILHO': dict(via='DCT', alt='chegar em CERQUILHO entre 5000 e 6500 ft (faixa da REA CHARLIE no sentido leste)', freq='ATIS BAURU 127,875 e AFIS BAURU 121,300 na saída; depois o APP da área (ver ERC); antes de CERQUILHO, FCA NORTE 135,675',
+     note='Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Centro de paraquedismo de Boituva perto da rota: confira NOTAM.'),
+ 'SBDN>CERQUILHO': dict(via='DCT', alt='DCT; chegar em CERQUILHO entre 5000 e 6500 ft (faixa da REA CHARLIE no sentido leste)', freq='TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450 na saída; depois o APP da área (ver ERC); antes de CERQUILHO, FCA NORTE 135,675',
+     note='Trecho longo, sem escala; passa uns 20 NM ao sul de Bauru (SBBU) se precisar abastecer. Cuesta de Botucatu (cerca de 3000 ft, aproximado) no fim do trecho.'),
+ 'SBRP>LINDÓIA': dict(via='DCT', alt='chegar em LINDÓIA entre 5000 e 6000 ft (faixa da REA ECHO no sentido sul)', freq='TORRE RIBEIRÃO 118,000 na saída; depois o APP da área (ver ERC); antes de LINDÓIA, FCA NORTE 135,675',
+     note='Saída conforme a VAC de SBRP. Serras perto de Lindóia e Serra Negra (acima de 4000 ft em alguns morros, aproximado).'),
+ 'LINDÓIA>SERRA NEGRA': dict(via='REA ECHO', alt='máx 6000 / mín 5000 ft (AIC: 219°)', freq='FCA NORTE 135,675 (classe G)', note='Rota obrigatória para entrar na TMA-SP pelo setor: não viole as altitudes máximas (IFR acima) nem a lateral (vários SBR nas laterais).'),
+ 'SERRA NEGRA>TRAVÉS AMPARO': dict(via='REA ECHO', alt='máx 6000 / mín 5000 ft (AIC: 219°)', freq='FCA NORTE 135,675 (classe G)', note='Mesmo aviso: rota obrigatória, sem violar altitude nem lateral.'),
+ 'TRAVÉS AMPARO>MORUNGABA': dict(via='REA ECHO', alt='máx 4700 / mín 4300 ft (AIC: 220°)', freq='FCA NORTE 135,675 (classe G)', note='Vertical de Amparo, depois de Morungaba.'),
+ 'MORUNGABA>DOM PEDRO': dict(via='REA ECHO', alt='máx 4500 / mín 4300 ft (AIC: 195°)', freq='FCA NORTE 135,675; em DOM PEDRO chame o APP SÃO PAULO 129,500', note='Vertical da Rodovia Dom Pedro, em Itatiba.'),
+ 'DOM PEDRO>TRAVÉS JARINU': dict(via='REA ECHO', alt='máx 4500 / mín 4000 ft (AIC: 195°)', freq='APP SÃO PAULO 129,500 (classe D)', note='Través SW de Jarinu, través E de Jundiaí.'),
+ 'TRAVÉS JARINU>MORATO': dict(via='REA ECHO', alt='máx 4500 / mín 4000 ft (AIC: 195°)', freq='APP SÃO PAULO 129,500 (classe D)', note='A AIC desenha uma seta só para o sentido sul de DOM PEDRO a MORATO; usei a mesma faixa nos dois trechos.'),
+ 'MORATO>PEDÁGIO LEROY': dict(via='REA LIMA', alt='máx 4500 / mín 4100 ft (AIC: 248°)', freq='APP SÃO PAULO 129,500 (classe D)',
+     note='A REA ECHO não tem altitude de MORATO para PERUS no sentido sul; segui pela LIMA até o PEDÁGIO LEROY e pela DELTA até PERUS. Confirme com o APP-SP.'),
+ 'PEDÁGIO LEROY>PERUS': dict(via='REA DELTA', alt='máx 4300 / mín 4100 ft', freq='APP SÃO PAULO 129,500 (classe D)', note='Pedágio da Bandeirantes, galpão da Leroy Merlin; depois vertical do Rodoanel em Perus.'),
+ 'SDUB>ILHA ANCHIETA': dict(via='DCT', alt='suba sobre o mar; chegar em ILHA ANCHIETA entre 4400 e 7000 ft', freq='FCA UBATUBA 124,525; depois FCA LITORAL 122,925', note='Saia da ATZ de Ubatuba pelo mar, ao sul da cidade. Pista curta (940 m): confira o desempenho.'),
+ 'ILHA ANCHIETA>REPRESA PARAIBUNA': dict(via='REA ROMEO', alt='máx 7000 / mín 4400 ft (AIC: 291°)', freq='FCA LITORAL 122,925 (classe G)', note='Travessia da Serra do Mar até a represa de Paraibuna, través N de Caraguatatuba.'),
+ 'REPRESA PARAIBUNA>SALESÓPOLIS': dict(via='REA ROMEO', alt='máx 6000 / mín 4600 ft', freq='FCA SUL 126,650 (classe G)', note='Vertical de Salesópolis.'),
+ 'SALESÓPOLIS>REPRESA SUZANO': dict(via='REA ROMEO', alt='máx 5000 / mín 4100 ft (AIC: 282°)', freq='APP SÃO PAULO 129,500 (classe D)', note='Aeródromo de Irohy (SDIH) sob a REA, través W de Biritiba-Mirim. Cruzamento com a REA SIERRA.'),
+ 'REPRESA SUZANO>RODOANEL NORTE': dict(via='REA ROMEO', alt='máx 5000 / mín 3700 ft (AIC: 304°)', freq='APP SÃO PAULO 129,500 (classe D)',
+     note='Com a RWY 12 em Marte: depois de REPRESA SUZANO desça para 4100 ft e vá para RODOANEL SUL (rumo 274°), deixando-o à esquerda, e então PARQUE DO CARMO e o portão DUTRA (item 5.4.17.8.1).'),
+ 'RODOANEL NORTE>ITAQUERA': dict(via='REA ROMEO', alt='máx 4000 / mín 3700 ft (AIC: 309°)', freq='APP SÃO PAULO 129,500 (classe D)', note='Helicópteros abaixo até perto do portão COMETA.'),
+ 'ITAQUERA>COMETA': dict(via='Entrada de SBMT (RWY 30)', alt='conforme APP-SP e TORRE MARTE', freq='ATIS 127,725 antes; transferência para a TORRE MARTE 133,350 em ITAQUERA', note='Com a RWY 30 a entrada leste é pelo portão COMETA (Tabela 6 da AIC).'),
+ 'COMETA>SBMT': dict(via='Circuito de SBMT (VAC)', alt='conforme VAC e TORRE MARTE', freq='TORRE MARTE 133,350; após o pouso SOLO 121,600', note='Velocidade máxima recomendada de 160 kt nos portões de Marte.'),
+ # helicóptero
+ 'H:SDPW>PEDRAS': dict(via='Saída de SDPW (VAC)', alt='conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft', freq='FCA PIRACICABA 125,125; em PEDRAS, FCA NORTE 135,675',
+     note='Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.'),
+ 'H:ITU>CABREÚVA': dict(via='REA CHARLIE', alt='máx 5000 / mín 4800 ft (AIC: 126°)', freq='FCA NORTE 135,675 (classe G)',
+     note='Não há REH entre ITU e CABREÚVA: use a faixa obrigatória da REA CHARLIE. Em CABREÚVA desça para 3600 ft e entre na REH TIETÊ. Tráfego de SBJH entra e sai pelo portão CABREÚVA.'),
+ 'CABREÚVA>PIRAPORA': dict(via='REH TIETÊ', alt='3600 ft (AIC: 148°)', freq='FCA NORTE 135,675', note='Siga o rio Tietê; contorno da FIZ-Catarina pelo norte. REA OSCAR e CHARLIE acima.'),
+ 'PIRAPORA>BARUERI': dict(via='REH TIETÊ', alt='3600 ft (AIC: 155°)', freq='FCA NORTE 135,675', note='Viaduto da Praça Rotary, em Barueri.'),
+ 'BARUERI>RODOANEL CASTELO': dict(via='REH CASTELO', alt='3400 ft', freq='FCA NORTE 135,675; a leste do Rodoanel, ' + CN, note='Não sobrevoe a SBP-433 (Petrobras Barueri), junto ao cruzamento com o Rodoanel.'),
+ 'RODOANEL CASTELO>CEBOLÃO': dict(via='REH CASTELO', alt='3400 ft', freq=CN, note='Confluência dos rios Tietê e Pinheiros.'),
+ 'CEBOLÃO>MARCO ZERO': dict(via='REH MARTE', alt='3300 ft', freq=CN, note='Ponte Anhanguera.'),
+ 'MARCO ZERO>VD ANTÁRTICA': dict(via='REH MARTE', alt='3300 ft', freq=CN + '; ATIS 127,725 antes de entrar', note='Deixe a Arena Parque Antártica sempre ao sul da rota.'),
+ 'VD ANTÁRTICA>MEMORIAL': dict(via='REH MARTE → portão MEMORIAL', alt='3100 ft', freq='TORRE MARTE 133,350 no portão MEMORIAL', note='Entrada compulsória de helicóptero pelo setor oeste: portão MEMORIAL (REH MARTE, item 3).'),
+ 'MEMORIAL>SBMT': dict(via='VAC Marte', alt='conforme VAC e TORRE MARTE', freq='TORRE MARTE 133,350', note='Aviões na perna do vento da pista 12/30 a 3600 ft.'),
+ 'H:SBBU>ITU': dict(via='DCT', alt='DCT; abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft', freq='ATIS BAURU 127,875 e AFIS BAURU 121,300 na saída; depois o APP da área (ver ERC); ao entrar na TMA-SP, FCA NORTE 135,675',
+     note='Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Centro de paraquedismo de Boituva perto da rota: confira NOTAM.'),
+ 'H:SBAU>ITU': dict(via='DCT', alt='DCT; abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft', freq='Saída de SBAU: confira o AFIS no NOTAM; depois o APP da área (ver ERC); ao entrar na TMA-SP, FCA NORTE 135,675',
+     note='Trecho longo sobre canavial. Concentração de pássaros perto da RWY 05 de SBAU.'),
+ 'H:SBDN>SBBU': dict(via='DCT', alt='DCT', freq='TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450; em rota, APP da área (ver ERC); chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300',
+     note='Escala para abastecer em Bauru, como na ida.'),
+ 'H:SBRP>MORRO PIRIPAU': dict(via='circuito', alt='conforme TWR', freq='TORRE RIBEIRÃO 118,000', note='Saída setor E pelo Morro Piripau (VAC de SBRP).'),
+ 'H:MORRO PIRIPAU>PEDRAS': dict(via='DCT', alt='DCT; abaixo de 5000 ft ao entrar sob a TMA-SP', freq='Saindo do CTR Ribeirão: APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+     note='Rio Claro e a área da AFA (Pirassununga) perto da rota. Cuesta de Analândia e Serra de Itaqueri a oeste (até cerca de 3300 ft).'),
+ 'H:SBSR>PEDRAS': dict(via='DCT', alt='DCT; 6500 ft se o teto deixar, por causa da Serra de Itaqueri; abaixo de 5000 ft ao entrar sob a TMA-SP', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+     note='Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.'),
+ # Sorocaba pela REH RAPOSO
+ 'SDCO>CLUBE': dict(via='Saída de SDCO pela REH RAPOSO', alt='conforme TORRE SOROCABA', freq='TORRE SOROCABA 118,800', note='Saída compulsória pelo CLUBE no sentido leste. Chame a TWR em CLUBE para prosseguir.'),
+ 'CLUBE>ALUMÍNIO': dict(via='REH RAPOSO', alt='3100 ft', freq='TORRE SOROCABA 118,800 até sair da FIZ; depois FCA NORTE 135,675', note='Cidade de Alumínio, indústria siderúrgica.'),
+ 'ALUMÍNIO>MAIRINQUE': dict(via='REH RAPOSO', alt='3400 ft', freq='RÁDIO CATARINA 131,800 (FIZ-Catarina)', note='Tráfego de SBJH entra e sai por ALUMÍNIO ou MAILASQUI.'),
+ 'MAIRINQUE>SÃO ROQUE': dict(via='REH RAPOSO', alt='3600 ft', freq='RÁDIO CATARINA 131,800', note='Passe ao sul dos aeródromos de São Roque-Catarina (SBJH).'),
+ 'SÃO ROQUE>MAILASQUI': dict(via='REH RAPOSO', alt='3600 ft', freq='RÁDIO CATARINA 131,800', note=''),
+ 'MAILASQUI>VARGEM GRANDE': dict(via='REH RAPOSO', alt='4000 ft (terreno alto)', freq='FCA NORTE 135,675', note='Aviões acima no cruzamento da REA OSCAR (VARGEM GRANDE).'),
+ 'VARGEM GRANDE>EXTRA COTIA': dict(via='REH RAPOSO', alt='3600 ft', freq='FCA SUL 126,650', note='Aeródromo SDNI à margem sul da rodovia entre VARGEM GRANDE e EXTRA COTIA. Aviões acima na REA PAPA (EXTRA COTIA).'),
+ 'EXTRA COTIA>RODOANEL RAPOSO': dict(via='REH RAPOSO', alt='3600 ft (sem rótulo no sentido leste; no oeste 3600/3400)', freq='FCA SUL 126,650; no Rodoanel, ' + CN, note=''),
+ 'RODOANEL RAPOSO>RODOANEL CASTELO': dict(via='REH RODOANEL', alt='3200 ft', freq=CN, note='Não sobrevoe a SBP-433 (Petrobras Barueri), a leste junto ao cruzamento com a REH CASTELO.'),
+ # Campinas (SDYH) pela REH JUNDIAÍ e ANHANGUERA SUL
+ 'SDYH>SANTOS DUMONT': dict(via='Saída do heliponto', alt='conforme RÁDIO AMARAIS / TWR', freq='RÁDIO AMARAIS 118,125 (ou a TWR, se ela mantiver você)', note='SANTOS DUMONT é portão de Amarais. Aeromodelismo na SBR-403 (teto 2700 ft) ao sul da pista de Amarais.'),
+ 'SANTOS DUMONT>REPRESA VINHEDO': dict(via='DCT', alt='sugestão 3300 ft (não publicada)', freq='TORRE (Viracopos) 118,250 até sair da CTR-Campinas; antes de REPRESA VINHEDO, TORRE JUNDIAÍ 118,750 (contato compulsório)',
+     note='A AIC só deixa helicóptero na CTR-Campinas para pousar ou decolar em heliponto, nunca para cruzar.'),
+ 'REPRESA VINHEDO>ROTATÓRIA LOUVEIRA': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750', note='Rota dentro da CTR-JD: entre REPRESA VINHEDO e BAHIA não saia do eixo nem sobrevoe as rodovias Anhanguera e Bandeirantes sem autorização da TWR-JD.'),
+ 'ROTATÓRIA LOUVEIRA>LOUVEIRA': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750', note=''),
+ 'LOUVEIRA>ASSAÍ JUNDIAÍ': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750', note=''),
+ 'ASSAÍ JUNDIAÍ>ESTAÇÃO': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750', note='Mantenha distância de SBJD.'),
+ 'ESTAÇÃO>BAHIA': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750', note=''),
+ 'BAHIA>TREVO ANHANGUERA-BANDEIRANTES': dict(via='REH JUNDIAÍ', alt='3300 ft', freq='TORRE JUNDIAÍ 118,750; depois FCA NORTE 135,675', note=''),
+ 'TREVO ANHANGUERA-BANDEIRANTES>JARAGUÁ': dict(via='REH ANHANGUERA SUL', alt='máx 3500 / mín 3400 ft', freq='FCA NORTE 135,675', note='Aviões acima nos cruzamentos das REA DELTA, LIMA, NOVEMBER e OSCAR.'),
+ 'JARAGUÁ>PÃO DE AÇÚCAR': dict(via='REH ANHANGUERA SUL', alt='máx 3500 / mín 3400 ft', freq='FCA NORTE 135,675 até JARAGUÁ; depois ' + CN, note=''),
+ 'PÃO DE AÇÚCAR>MARCO ZERO': dict(via='REH ANHANGUERA SUL', alt='3200 ft', freq=CN + '; ATIS 127,725 antes', note='Viaduto da Anhanguera sobre a marginal do Tietê.'),
+ # leste: SJCI, SDUB, SJRX
+ 'SJCI>UNIP': dict(via='CTR-SJ', alt='conforme TWR', freq='TORRE SÃO JOSÉ 118,500', note='Saída pelo portão UNIP conforme a TWR. Para cruzar o prolongamento da pista 16/34 é preciso autorização.'),
+ 'UNIP>PEDÁGIO SENNA': dict(via='DCT', alt='sugestão 3500 ft (não publicada)', freq='TORRE SÃO JOSÉ 118,500 até UNIP; depois FCA SUL 126,650', note='Segue a Dutra e a Carvalho Pinto por Jacareí; trecho sem corredor publicado.'),
+ 'PEDÁGIO SENNA>GM': dict(via='REH SENNA', alt='máx 3500 / mín 3300 ft', freq='FCA SUL 126,650', note='Montadora GM, entroncamento da Ayrton Senna com a Mogi-Dutra.'),
+ 'GM>SUZANO': dict(via='REH CAMPOS', alt='máx 3500 / mín 3400 ft (AIC: 228°)', freq='FCA SUL 126,650', note='Aviões acima nos cruzamentos com as REA BRAVO e MIKE.'),
+ 'SUZANO>FÁBRICA FERRAZ': dict(via='REH SUZANO', alt='3400 ft (AIC: 288°)', freq='FCA SUL 126,650', note=''),
+ 'FÁBRICA FERRAZ>ITAQUERA': dict(via='REH SUZANO', alt='3300 ft', freq=CN, note='Estação do metrô Itaquera, Arena.'),
+ 'ITAQUERA>ELEVADO ARICANDUVA': dict(via='REH RADIAL', alt='3100 ft', freq=CN, note='Aviões entrando e saindo de Marte acima.'),
+ 'ELEVADO ARICANDUVA>SHOPPING TATUAPÉ': dict(via='REH RADIAL', alt='3100 ft', freq=CN, note='Prédio de 3030 ft a 0,25 NM ao sul de SHOPPING TATUAPÉ: voe sobre a linha do metrô ou ao norte dela.'),
+ 'SHOPPING TATUAPÉ>BRÁS': dict(via='REH RADIAL', alt='3100 ft', freq=CN, note=''),
+ 'BRÁS>LUZ': dict(via='REH MARTE → portão LUZ', alt='3200 ft', freq=CN + '; ATIS 127,725 antes; TORRE MARTE 133,350 no portão LUZ', note='Entrada compulsória de helicóptero pelo setor sul e leste: portão LUZ (REH MARTE, item 3).'),
+ 'LUZ>SBMT': dict(via='VAC Marte', alt='conforme VAC e TORRE MARTE', freq='TORRE MARTE 133,350', note='Aviões na perna do vento da pista 12/30 a 3600 ft.'),
+ 'H:SDUB>ILHA ANCHIETA': dict(via='DCT', alt='suba sobre o mar; chegar em ILHA ANCHIETA entre 4800 e 5300 ft', freq='FCA UBATUBA 124,525; depois FCA LITORAL 122,925', note='Saia da ATZ de Ubatuba pelo mar, ao sul da cidade.'),
+ 'ILHA ANCHIETA>REDENÇÃO': dict(via='REA UNIFORM', alt='máx 5300 / mín 4800 ft (AIC: 325°)', freq='FCA LITORAL 122,925; informação de voo APP-RJ 121,350 (123,900)',
+     note='Rota obrigatória: não viole a altitude máxima (IFR acima) nem a lateral (SBTA a leste, SBSJ a oeste). SBR militar na lateral E, teto 4000 ft.'),
+ 'REDENÇÃO>PARAIBUNA': dict(via='REA TANGO', alt='máx 4300 / mín 4100 ft (AIC: 251°)', freq='FCA SUL 126,650', note='Rota obrigatória perto da final da RWY 33 de SBSJ: não viole a altitude máxima nem a lateral norte. Desça para 4100-4300 ft em REDENÇÃO.'),
+ 'PARAIBUNA>SALESÓPOLIS': dict(via='REA TANGO', alt='máx 4300 / mín 4100 ft (AIC: 251°)', freq='FCA SUL 126,650', note='Vertical de Paraibuna, cruzamento da Tamoios.'),
+ 'SALESÓPOLIS>GUARAREMA': dict(via='REA BRAVO', alt='máx 4500 / mín 3500 ft (AIC: 325°)', freq='FCA SUL 126,650', note='Vertical de Guararema.'),
+ 'GUARAREMA>PEDÁGIO SENNA': dict(via='DCT', alt='sugestão 3500 ft (não publicada)', freq='FCA SUL 126,650', note='A AIC não publica ligação entre a REA BRAVO em GUARAREMA e a REH SENNA; siga a Carvalho Pinto/Ayrton Senna.'),
+ 'SJRX>INTERLIGAÇÃO': dict(via='DCT', alt='subida após a decolagem; sem altitude publicada', freq='RÁDIO SANTOS 118,650 (DLY 1030-2130Z)', note='Saída pelo portão INTERLIGAÇÃO. Área SBR abaixo de 2500 ft (asa-delta, parapente e paramotor) perto da orla.'),
+ 'INTERLIGAÇÃO>PEDÁGIO ANCHIETA': dict(via='DCT', alt='sem altitude publicada (DCT); chegue em PEDÁGIO ANCHIETA a 3300-3500 ft', freq='RÁDIO SANTOS 118,650 até o portão; depois FCA SUL 126,650',
+     note='Subida da Serra do Mar, onde neblina e teto baixo são comuns. A REA SIERRA passa acima, de 4000 a 4300 ft.'),
+ 'PEDÁGIO ANCHIETA>TREVO ANCHIETA': dict(via='REH ANCHIETA', alt='máx 3500 / mín 3300 ft', freq='FCA SUL 126,650', note='Braço da represa Billings.'),
+ 'TREVO ANCHIETA>MERCEDES': dict(via='REH ANCHIETA', alt='máx 3500 / mín 3300 ft', freq='FCA SUL 126,650; depois ' + CN, note=''),
+ 'MERCEDES>ESTAÇÃO SALADINO': dict(via='REH FÁBRICA', alt='3300 ft', freq=CN, note='Não sobrevoe o presídio ao sul da rota entre MERCEDES e ESTAÇÃO SALADINO.'),
+ 'ESTAÇÃO SALADINO>UTINGA': dict(via='REH ESTADO', alt='máx 3400 / mín 3200 ft', freq=CN, note=''),
+ 'UTINGA>BARTIRA': dict(via='REH ESTADO', alt='máx 3400 / mín 3200 ft', freq=CN, note='Não sobrevoe os tanques de combustível entre UTINGA e BARTIRA.'),
+ 'BARTIRA>VD GDE SÃO PAULO': dict(via='REH ESTADO', alt='máx 3400 / mín 3200 ft', freq=CN, note=''),
+ 'VD GDE SÃO PAULO>VD SÃO CARLOS': dict(via='REH ESTADO', alt='máx 3400 / mín 3200 ft', freq=CN, note=''),
+ 'VD SÃO CARLOS>ALCÂNTARA MACHADO': dict(via='REH MARTE', alt='3200 ft', freq=CN, note='Mantenha a ferrovia à esquerda e dentro dos limites da REH.'),
+ 'ALCÂNTARA MACHADO>BRÁS': dict(via='REH MARTE', alt='3200 ft', freq=CN, note=''),
+})
+WT = ['ITU', 'CABREÚVA', 'SANTANA', 'PERUS', 'ESCOLA PM', 'ABRIL', 'SBMT']          # cauda oeste, avião
+HT = ['ITU', 'CABREÚVA', 'PIRAPORA', 'BARUERI', 'RODOANEL CASTELO', 'CEBOLÃO', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT']   # cauda oeste, helicóptero
+HE = ['ITAQUERA', 'ELEVADO ARICANDUVA', 'SHOPPING TATUAPÉ', 'BRÁS', 'LUZ', 'SBMT']   # cauda leste, helicóptero
+C_RWY = 'Com a RWY 12 em Marte a entrada muda de portão (veja a nota da perna de entrada).'
+RET = [
+ # avião
+ dict(place='SDCO', mode='aviao', seq=['SDCO', 'INDUSTRIAL', 'ÉDEN', 'RONDON'] + WT, sub='Volta de avião: portão INDUSTRIAL, REA ALFA e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SDPW', mode='aviao', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBBU', mode='aviao', seq=['SBBU', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta de avião: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
+      conf=['PORTO FELIZ → RONDON não tem altitude rotulada no sentido leste; usei o teto de 5000 ft.']),
+ dict(place='SBDN', mode='aviao', seq=['SBDN', 'CERQUILHO', 'PORTO FELIZ', 'RONDON'] + WT, sub='Volta de avião sem escala: direto até CERQUILHO, REA CHARLIE, entrada oeste de Marte por PERUS.',
+      conf=['PORTO FELIZ → RONDON não tem altitude rotulada no sentido leste; usei o teto de 5000 ft.']),
+ dict(place='SBSR', mode='aviao', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBAU', mode='aviao', seq=['SBAU', 'PEDRAS', 'CAPIVARI'] + WT, sub='Volta de avião: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS.'),
+ dict(place='SBRP', mode='aviao', seq=['SBRP', 'LINDÓIA', 'SERRA NEGRA', 'TRAVÉS AMPARO', 'MORUNGABA', 'DOM PEDRO', 'TRAVÉS JARINU', 'MORATO', 'PEDÁGIO LEROY', 'PERUS', 'ESCOLA PM', 'ABRIL', 'SBMT'],
+      sub='Volta de avião: direto até LINDÓIA, REA ECHO (entrada obrigatória pelo setor norte), LIMA e DELTA até PERUS.',
+      conf=['MORATO → PERUS não tem altitude no sentido sul na REA ECHO; a rota segue pela LIMA e DELTA (confirme com o APP-SP).']),
+ dict(place='SDUB', mode='aviao', seq=['SDUB', 'ILHA ANCHIETA', 'REPRESA PARAIBUNA', 'SALESÓPOLIS', 'REPRESA SUZANO', 'RODOANEL NORTE', 'ITAQUERA', 'COMETA', 'SBMT'],
+      sub='Volta de avião pela REA ROMEO, entrada leste de Marte pelo portão COMETA.'),
+ # helicóptero
+ dict(place='SDCO', mode='heli', seq=['SDCO', 'CLUBE', 'ALUMÍNIO', 'MAIRINQUE', 'SÃO ROQUE', 'MAILASQUI', 'VARGEM GRANDE', 'EXTRA COTIA', 'RODOANEL RAPOSO', 'RODOANEL CASTELO', 'CEBOLÃO', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT'],
+      sub='Volta de helicóptero pelas REH RAPOSO, RODOANEL, CASTELO e MARTE, entrada pelo portão MEMORIAL.', conf=['EXTRA COTIA → RODOANEL RAPOSO não tem altitude rotulada no sentido leste; usei 3600 ft.']),
+ dict(place='SDYH', mode='heli', seq=['SDYH', 'SANTOS DUMONT', 'REPRESA VINHEDO', 'ROTATÓRIA LOUVEIRA', 'LOUVEIRA', 'ASSAÍ JUNDIAÍ', 'ESTAÇÃO', 'BAHIA', 'TREVO ANHANGUERA-BANDEIRANTES', 'JARAGUÁ', 'PÃO DE AÇÚCAR', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT'],
+      sub='Volta de helicóptero pelas REH JUNDIAÍ, ANHANGUERA SUL e MARTE, entrada pelo portão MEMORIAL.'),
+ dict(place='SJCI', mode='heli', seq=['SJCI', 'UNIP', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ'] + HE, sub='Volta de helicóptero pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE, entrada pelo portão LUZ.'),
+ dict(place='SJRX', mode='heli', seq=['SJRX', 'INTERLIGAÇÃO', 'PEDÁGIO ANCHIETA', 'TREVO ANCHIETA', 'MERCEDES', 'ESTAÇÃO SALADINO', 'UTINGA', 'BARTIRA', 'VD GDE SÃO PAULO', 'VD SÃO CARLOS', 'ALCÂNTARA MACHADO', 'BRÁS', 'LUZ', 'SBMT'],
+      sub='Volta de helicóptero pela Anchieta e pelas REH FÁBRICA, ESTADO e MARTE, entrada pelo portão LUZ.'),
+ dict(place='SDUB', mode='heli', seq=['SDUB', 'ILHA ANCHIETA', 'REDENÇÃO', 'PARAIBUNA', 'SALESÓPOLIS', 'GUARAREMA', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ'] + HE,
+      sub='Volta de helicóptero pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE.'),
+ dict(place='SDPW', mode='heli', seq=['SDPW', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: REA HOTEL até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBBU', mode='heli', seq=['SBBU'] + HT, sub='Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBRP', mode='heli', seq=['SBRP', 'MORRO PIRIPAU', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBSR', mode='heli', seq=['SBSR', 'PEDRAS', 'CAPIVARI'] + HT, sub='Volta de helicóptero: direto até PEDRAS, REA HOTEL e CHARLIE, REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBAU', mode='heli', seq=['SBAU'] + HT, sub='Volta de helicóptero: direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+ dict(place='SBDN', mode='heli', seq=['SBDN', 'SBBU'] + HT, sub='Volta de helicóptero com escala em Bauru, direto até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE.'),
+]
+for R in RET:
+    R['conf'] = R.get('conf', []) + ['A volta não é a ida ao contrário: as altitudes são as do sentido de volta publicadas na AIC; onde a AIC não rotula o sentido, está dito na perna.']
+
 src = open('data/routes_heli.json', encoding='utf-8').read()
 HELI = json.loads(src)
 pool = {}
@@ -166,25 +348,40 @@ for c in EXTRA: pool.setdefault(c['url'], c)
 def nmd(a, b): return leg((a['lat'], a['lon']), (b['lat'], b['lon']))[0]
 def esc(s): return html.escape(str(s), quote=False)
 
-out = []
+HP = {}
+for r in HELI:
+    for q in r['D']['pts']: HP.setdefault(q['name'], (q['lat'], q['lon'], (q.get('coord') or '').split('(')[-1].rstrip(')') or 'rota de helicóptero'))
 for R in ROUTES:
-    d = R['d']
-    heli = next(r for r in HELI if r['o'] == 'SBMT' and r['d'] == d and r['id'] == 'sbmt-' + d.lower())
+    R.update(o='SBMT', place=R['d'], mode='aviao', rid='sbmt-%s-rea' % R['d'].lower(), base='SBMT-%s-REA' % R['d'],
+             title='Marte → %s (%s) · avião (REA)' % (R['dn'], R['d']), kinds=['aviao'], var='REA (avião)')
+for R in RET:
+    pl = R['place']; hr = next(r for r in HELI if r['id'] == 'sbmt-' + pl.lower())
+    av = R['mode'] == 'aviao'
+    R.update(o=pl, d='SBMT', dn=hr['dn'], kinds=[R['mode']], var='Volta' + (' (REA)' if av else ''),
+             rid='%s-sbmt%s' % (pl.lower(), '-rea' if av else ''), base='%s-SBMT%s' % (pl, '-REA' if av else '-REH'),
+             title='%s (%s) → Marte · %s, volta' % (hr['dn'], pl, 'avião (REA)' if av else 'helicóptero'))
+out = []
+for R in ROUTES + RET:
+    d = R['d']; place = R['place']; mode = R['mode']
+    heli = next(r for r in HELI if r['o'] == 'SBMT' and r['d'] == place and r['id'] == 'sbmt-' + place.lower())
     hp = heli['D']['pts'][-1]
     pts = []
     for nm in R['seq']:
-        if nm == d: lat, lon, ref = hp['lat'], hp['lon'], (hp.get('coord') or '').split('(')[-1].rstrip(')') or 'ROTAER, ARP'
-        else: lat, lon, ref = PT[nm]
+        if nm == place: lat, lon, ref = hp['lat'], hp['lon'], (hp.get('coord') or '').split('(')[-1].rstrip(')') or 'ROTAER, ARP'
+        elif nm in PT: lat, lon, ref = PT[nm]
+        else: lat, lon, ref = HP[nm]
         pts.append(dict(name=nm, lat=lat, lon=lon, coord='%s (%s)' % (fmtc(lat, lon), ref)))
     legs = []; cum = 0
     for i in range(len(pts) - 1):
         a, b = pts[i], pts[i + 1]
         nmi, rv, rm = leg((a['lat'], a['lon']), (b['lat'], b['lon']))
         key = a['name'] + '>' + b['name']
-        if key in L: info = dict(L[key])
+        if mode == 'heli' and 'H:' + key in L: info = dict(L['H:' + key])
+        elif key in L: info = dict(L[key])
         else:
             x = DEST[b['name']]
             info = dict(via='DCT', alt=dct_alt(rm, x.get('alt', '')), freq=x['freq'], note=x['note'])
+        if info.get('alt', '').startswith('DCT'): info['alt'] = dct_alt(rm, info['alt'][3:])
         info.update(n=i + 1, a=a['name'], b=b['name'], nm=round(nmi, 1), rv=rv, rm=rm, ete=nmi / SPD * 60)
         legs.append(info)
     for i, p in enumerate(pts):
@@ -193,15 +390,14 @@ for R in ROUTES:
         p['cum'] = round(cum); cum += p['out']['nm'] if p['out'] else 0
     tot = sum(l['nm'] for l in legs); ete = tot / SPD * 60
     # câmeras: do conjunto conhecido, perto da rota (até 10 NM de um ponto) ou do destino (até 60 NM)
-    cams = [c for c in pool.values() if min(nmd(c, p) for p in pts) <= 10 or nmd(c, pts[-1]) <= 60]
-    thr = [t for t in heli['D']['thr'] if t['ad'] in ('SBMT', d)]
+    cams = [c for c in pool.values() if min(nmd(c, p) for p in pts) <= 10 or nmd(c, pts[-1]) <= 25 or nmd(c, pts[0]) <= 25]
+    thr = [t for t in heli['D']['thr'] if t['ad'] in ('SBMT', place)]
     dep = [p['n'] for p in pts if nmd(p, pts[0]) <= 12] or [1, 2]
     D = dict(pts=pts, thr=thr, cams=cams, dep=dep, arr=[len(pts)], dest=d)
-    rid = 'sbmt-%s-rea' % d.lower()
-    base = 'SBMT-%s-REA' % d
+    rid = R['rid']; base = R['base']; lab = '%s-%s %s' % (R['o'], d, 'REA' if mode == 'aviao' else 'REH')
     # GPX
     g = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">',
-         '<metadata><name>SBMT-%s avião REA</name><desc>%s Conferir NOTAM e publicações vigentes.</desc></metadata>' % (d, esc(R['sub'])), '<rte>', '<name>SBMT-%s REA</name>' % d]
+         '<metadata><name>%s</name><desc>%s Conferir NOTAM e publicações vigentes.</desc></metadata>' % (esc(lab), esc(R['sub'])), '<rte>', '<name>%s</name>' % esc(lab)]
     for i, p in enumerate(pts):
         nm = p['name'] if i in (0, len(pts) - 1) else 'P%02d %s' % (i, p['name'])
         g.append('<rtept lat="%.6f" lon="%.6f"><name>%s</name><desc>%s</desc></rtept>' % (p['lat'], p['lon'], esc(nm), esc(p['out']['alt'] if p['out'] else 'pouso')))
@@ -221,7 +417,7 @@ for R in ROUTES:
     for i, p in enumerate(pts):
         t = 'AIRPORT' if i in (0, len(pts) - 1) else 'USER WAYPOINT'; cc = 'SB' if t == 'AIRPORT' else ''
         f.append('<waypoint><identifier>%s</identifier><type>%s</type><country-code>%s</country-code><lat>%.6f</lat><lon>%.6f</lon><comment>%s</comment></waypoint>' % (ids[i], t, cc, p['lat'], p['lon'], esc(p['name'])))
-    f += ['</waypoint-table>', '<route><route-name>SBMT-%s REA</route-name><flight-plan-index>1</flight-plan-index>' % d]
+    f += ['</waypoint-table>', '<route><route-name>%s</route-name><flight-plan-index>1</flight-plan-index>' % esc(lab)]
     for i, p in enumerate(pts):
         t = 'AIRPORT' if i in (0, len(pts) - 1) else 'USER WAYPOINT'; cc = 'SB' if t == 'AIRPORT' else ''
         f.append('<route-point><waypoint-identifier>%s</waypoint-identifier><waypoint-type>%s</waypoint-type><waypoint-country-code>%s</waypoint-country-code></route-point>' % (ids[i], t, cc))
@@ -235,7 +431,8 @@ for R in ROUTES:
             '%d min' % round(l['ete']) if l['ete'] < 60 else '%d h %02d min' % divmod(round(l['ete']), 60), esc(l['freq']), '<div class=nt>%s</div>' % esc(l['note']) if l.get('note') else ''))
     conf = ['Altitudes dos trechos diretos (DCT) são sugestão pela regra de níveis VFR e pelo terreno; não são publicadas.',
             'As frequências de APP fora da TMA-SP não aparecem nas páginas do ROTAER; confira na ERC antes do voo.',
-            'Com a pista 12 em uso em Marte a saída muda de portão (veja a nota da primeira perna).']
+            'Com a pista 12 em uso em Marte a %s muda de portão (veja a nota da %s perna).' % (('saída', 'primeira') if R['o'] == 'SBMT' else ('entrada', 'penúltima'))]
+    conf += R.get('conf', [])
     if d == 'SBRP': conf.append('Na REA ECHO a AIC desenha uma seta só para o sentido norte de MORATO até DOM PEDRO e outra de TRAVÉS AMPARO até LINDÓIA; usei a mesma faixa em cada trecho.')
     if d in ('SBBU', 'SBDN'): conf.append('PORTO FELIZ → CERQUILHO não tem altitude rotulada no sentido oeste; usei o teto de 5000 ft da área não controlada.')
     if d == 'SDUB': conf.append('Pista de Ubatuba curta (940 m) e com THR 09 deslocada: confira o desempenho do seu avião e o ROTAER.')
@@ -243,9 +440,19 @@ for R in ROUTES:
             '</tbody></table><h2>Pontos a confirmar</h2><ul>' + ''.join('<li>%s</li>' % esc(c) for c in conf) + '</ul>'
             '<footer>Fontes: AIC N 29/26 (REA, portões, posições e altitudes, Anexos A e C) e ROTAER no AISWEB (frequências e pistas do destino, como nas rotas de helicóptero). '
             'Rumo magnético calculado com a declinação do modelo WMM2025 para 2027. Tempos a %d kt sem vento. Este material é preparação: não substitui a consulta às publicações vigentes, NOTAM e o plano de voo.</footer>' % SPD)
-    title = 'Marte → %s (%s) · avião (REA)' % (R['dn'], d)
+    title = R['title']
     kpi = [dict(v='%s NM' % ('%.1f' % tot).replace('.', ','), l='distância total'), dict(v='%d min' % round(ete), l='a %d kt sem vento' % SPD), dict(v=str(len(legs)), l='pernas')]
-    out.append(dict(id=rid, o='SBMT', on='Campo de Marte (SBMT)', d=d, dn=heli['dn'], kinds=['aviao'], var='REA (avião)', title=title, sub=R['sub'], kpi=kpi, dated=None,
-                    files=dict(gpx='files/%s.gpx' % base, fpl='files/%s.fpl' % base), D=D, body=body))
+    on = 'Campo de Marte (SBMT)' if R['o'] == 'SBMT' else '%s (%s)' % (heli['dn'], R['o'])
+    dn = heli['dn'] if d != 'SBMT' else 'Campo de Marte'
+    kml = ['<?xml version="1.0" encoding="UTF-8"?>', '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>%s</name>' % esc(lab),
+           '<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>',
+           '<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>' + ' '.join('%.6f,%.6f,0' % (q['lon'], q['lat']) for q in pts) + '</coordinates></LineString></Placemark>']
+    for q in pts:
+        o = q['out']; dsc = '%s | RM %03d | %s NM | %s | %s' % (o['alt'], o['rm'], o['nm'], o['freq'], o.get('note') or '') if o else 'Destino'
+        kml.append('<Placemark><name>%d. %s</name><description>%s</description><Point><coordinates>%.6f,%.6f,0</coordinates></Point></Placemark>' % (q['n'], esc(q['name']), esc(dsc), q['lon'], q['lat']))
+    kml.append('</Document></kml>')
+    open('files/%s.kml' % base, 'w', encoding='utf-8').write('\n'.join(kml) + '\n')
+    out.append(dict(id=rid, o=R['o'], on=on, d=d, dn=dn, kinds=R['kinds'], var=R['var'], title=title, sub=R['sub'], kpi=kpi, dated=None,
+                    files=dict(gpx='files/%s.gpx' % base, kml='files/%s.kml' % base, fpl='files/%s.fpl' % base), D=D, body=body))
     print(rid, round(tot, 1), 'NM', len(pts), 'pts', len(cams), 'cams', [l['rm'] for l in legs])
 json.dump(out, open('data/aviao.json', 'w', encoding='utf-8'), ensure_ascii=False)

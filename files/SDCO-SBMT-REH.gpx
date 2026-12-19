@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SDCO-SBMT REH</name><desc>Volta de helicóptero pelas REH RAPOSO, RODOANEL, CASTELO e MARTE, entrada pelo portão MEMORIAL. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SDCO-SBMT REH</name>
+<rtept lat="-23.477778" lon="-47.490000"><name>SDCO</name><desc>conforme TORRE SOROCABA</desc></rtept>
+<rtept lat="-23.515000" lon="-47.427222"><name>P01 CLUBE</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.530556" lon="-47.248056"><name>P02 ALUMÍNIO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.536389" lon="-47.188611"><name>P03 MAIRINQUE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.542778" lon="-47.136111"><name>P04 SÃO ROQUE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.566944" lon="-47.072222"><name>P05 MAILASQUI</name><desc>4000 ft (terreno alto)</desc></rtept>
+<rtept lat="-23.605556" lon="-47.016389"><name>P06 VARGEM GRANDE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.602500" lon="-46.912500"><name>P07 EXTRA COTIA</name><desc>3600 ft (sem rótulo no sentido leste; no oeste 3600/3400)</desc></rtept>
+<rtept lat="-23.592222" lon="-46.810278"><name>P08 RODOANEL RAPOSO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.508889" lon="-46.821389"><name>P09 RODOANEL CASTELO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.526111" lon="-46.750278"><name>P10 CEBOLÃO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P11 MARCO ZERO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.524722" lon="-46.670833"><name>P12 VD ANTÁRTICA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.526667" lon="-46.664444"><name>P13 MEMORIAL</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

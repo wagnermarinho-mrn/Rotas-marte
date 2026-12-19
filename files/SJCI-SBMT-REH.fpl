@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SJCI</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.194444</lat><lon>-45.874167</lon><comment>SJCI</comment></waypoint>
+<waypoint><identifier>UNIP</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.258333</lat><lon>-45.945833</lon><comment>UNIP</comment></waypoint>
+<waypoint><identifier>PEDAG</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.384167</lat><lon>-46.153889</lon><comment>PEDÁGIO SENNA</comment></waypoint>
+<waypoint><identifier>GM</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.440833</lat><lon>-46.257222</lon><comment>GM</comment></waypoint>
+<waypoint><identifier>SUZAN</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.534167</lat><lon>-46.308056</lon><comment>SUZANO</comment></waypoint>
+<waypoint><identifier>FABRI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.538611</lat><lon>-46.390000</lon><comment>FÁBRICA FERRAZ</comment></waypoint>
+<waypoint><identifier>ITAQU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.542500</lat><lon>-46.465556</lon><comment>ITAQUERA</comment></waypoint>
+<waypoint><identifier>ELEVA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.535000</lat><lon>-46.548333</lon><comment>ELEVADO ARICANDUVA</comment></waypoint>
+<waypoint><identifier>SHOPP</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.538889</lat><lon>-46.576111</lon><comment>SHOPPING TATUAPÉ</comment></waypoint>
+<waypoint><identifier>BRAS</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.545000</lat><lon>-46.616389</lon><comment>BRÁS</comment></waypoint>
+<waypoint><identifier>LUZ</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.535000</lat><lon>-46.635278</lon><comment>LUZ</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SJCI-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SJCI</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>UNIP</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDAG</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>GM</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SUZAN</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>FABRI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ITAQU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ELEVA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SHOPP</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>BRAS</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>LUZ</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

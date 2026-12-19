@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBAU-SBMT REA</name><desc>Volta de avião: direto até PEDRAS, REA HOTEL e CHARLIE, entrada oeste de Marte por PERUS. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBAU-SBMT REA</name>
+<rtept lat="-21.144167" lon="-50.426389"><name>SBAU</name><desc>sugestão 5500 ft (nível VFR para RM 144°); chegar em PEDRAS abaixo de 4500 ft</desc></rtept>
+<rtept lat="-22.824722" lon="-47.573611"><name>P01 PEDRAS</name><desc>máx 4500 / mín 3200 ft (AIC: 179°)</desc></rtept>
+<rtept lat="-22.996111" lon="-47.498889"><name>P02 CAPIVARI</name><desc>máx 4500 / mín 3200 ft (AIC: 167°)</desc></rtept>
+<rtept lat="-23.266667" lon="-47.298056"><name>P03 ITU</name><desc>máx 5000 / mín 4800 ft (AIC: 126°)</desc></rtept>
+<rtept lat="-23.306389" lon="-47.131389"><name>P04 CABREÚVA</name><desc>máx 5000 / mín 4500 ft (AIC: 147°)</desc></rtept>
+<rtept lat="-23.444722" lon="-46.918056"><name>P05 SANTANA</name><desc>máx 4300 / mín 4100 ft (AIC: 104°)</desc></rtept>
+<rtept lat="-23.426111" lon="-46.751667"><name>P06 PERUS</name><desc>conforme APP-SP e TORRE MARTE</desc></rtept>
+<rtept lat="-23.470278" lon="-46.741667"><name>P07 ESCOLA PM</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.502222" lon="-46.698611"><name>P08 ABRIL</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SDUB</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.441389</lat><lon>-45.076111</lon><comment>SDUB</comment></waypoint>
+<waypoint><identifier>ILHAA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.521944</lat><lon>-45.082222</lon><comment>ILHA ANCHIETA</comment></waypoint>
+<waypoint><identifier>REPRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526944</lat><lon>-45.487222</lon><comment>REPRESA PARAIBUNA</comment></waypoint>
+<waypoint><identifier>SALES</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.530556</lat><lon>-45.846111</lon><comment>SALESÓPOLIS</comment></waypoint>
+<waypoint><identifier>REPR1</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.594444</lat><lon>-46.263333</lon><comment>REPRESA SUZANO</comment></waypoint>
+<waypoint><identifier>RODOA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.577500</lat><lon>-46.346667</lon><comment>RODOANEL NORTE</comment></waypoint>
+<waypoint><identifier>ITAQU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.542500</lat><lon>-46.465556</lon><comment>ITAQUERA</comment></waypoint>
+<waypoint><identifier>COMET</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.517778</lat><lon>-46.577778</lon><comment>COMETA</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SDUB-SBMT REA</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SDUB</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ILHAA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>REPRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SALES</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>REPR1</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RODOA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ITAQU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>COMET</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

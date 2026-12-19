@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-19T19:15:57Z</created>
+<waypoint-table>
+<waypoint><identifier>SDYH</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.929167</lat><lon>-47.082778</lon><comment>SDYH</comment></waypoint>
+<waypoint><identifier>SANTO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-22.932778</lat><lon>-47.073889</lon><comment>SANTOS DUMONT</comment></waypoint>
+<waypoint><identifier>REPRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.031389</lat><lon>-46.952222</lon><comment>REPRESA VINHEDO</comment></waypoint>
+<waypoint><identifier>ROTAT</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.050833</lat><lon>-46.962222</lon><comment>ROTATÓRIA LOUVEIRA</comment></waypoint>
+<waypoint><identifier>LOUVE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.090000</lat><lon>-46.949444</lon><comment>LOUVEIRA</comment></waypoint>
+<waypoint><identifier>ASSAI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.174444</lat><lon>-46.893611</lon><comment>ASSAÍ JUNDIAÍ</comment></waypoint>
+<waypoint><identifier>ESTAC</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.195000</lat><lon>-46.872222</lon><comment>ESTAÇÃO</comment></waypoint>
+<waypoint><identifier>BAHIA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.235000</lat><lon>-46.864167</lon><comment>BAHIA</comment></waypoint>
+<waypoint><identifier>TREVO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.261944</lat><lon>-46.866389</lon><comment>TREVO ANHANGUERA-BANDEIRANTES</comment></waypoint>
+<waypoint><identifier>JARAG</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.451944</lat><lon>-46.786944</lon><comment>JARAGUÁ</comment></waypoint>
+<waypoint><identifier>PAODE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.485556</lat><lon>-46.769444</lon><comment>PÃO DE AÇÚCAR</comment></waypoint>
+<waypoint><identifier>MARCO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.514444</lat><lon>-46.726111</lon><comment>MARCO ZERO</comment></waypoint>
+<waypoint><identifier>VDANT</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.524722</lat><lon>-46.670833</lon><comment>VD ANTÁRTICA</comment></waypoint>
+<waypoint><identifier>MEMOR</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526667</lat><lon>-46.664444</lon><comment>MEMORIAL</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SDYH-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SDYH</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SANTO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>REPRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ROTAT</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>LOUVE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ASSAI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ESTAC</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>BAHIA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>TREVO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>JARAG</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PAODE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MARCO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VDANT</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MEMOR</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

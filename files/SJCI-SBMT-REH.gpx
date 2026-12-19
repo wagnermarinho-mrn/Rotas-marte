@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJCI-SBMT REH</name><desc>Volta de helicóptero pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE, entrada pelo portão LUZ. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJCI-SBMT REH</name>
+<rtept lat="-23.194444" lon="-45.874167"><name>SJCI</name><desc>conforme TWR</desc></rtept>
+<rtept lat="-23.258333" lon="-45.945833"><name>P01 UNIP</name><desc>sugestão 3500 ft (não publicada)</desc></rtept>
+<rtept lat="-23.384167" lon="-46.153889"><name>P02 PEDÁGIO SENNA</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.440833" lon="-46.257222"><name>P03 GM</name><desc>máx 3500 / mín 3400 ft (AIC: 228°)</desc></rtept>
+<rtept lat="-23.534167" lon="-46.308056"><name>P04 SUZANO</name><desc>3400 ft (AIC: 288°)</desc></rtept>
+<rtept lat="-23.538611" lon="-46.390000"><name>P05 FÁBRICA FERRAZ</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.542500" lon="-46.465556"><name>P06 ITAQUERA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.548333"><name>P07 ELEVADO ARICANDUVA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.538889" lon="-46.576111"><name>P08 SHOPPING TATUAPÉ</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P09 BRÁS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.635278"><name>P10 LUZ</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>
