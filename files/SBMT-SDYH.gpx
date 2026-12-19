@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SDYH</name><desc>Rota padrao sem data. Pontos de usuario pelas coordenadas das publicacoes. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SDYH</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name></rtept>
+<rtept lat="-23.512778" lon="-46.671667"><name>P01 ESTADAO</name><desc>3100 ft (VAC de Marte)</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P02 MARCO ZERO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.485556" lon="-46.769444"><name>P03 PAO DE ACUCAR</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.451944" lon="-46.786944"><name>P04 JARAGUA</name><desc>max 3500 / min 3400 ft</desc></rtept>
+<rtept lat="-23.261944" lon="-46.866389"><name>P05 TREVO ANHANGUERA-BANDEIRANTES</name><desc>max 3500 / min 3400 ft</desc></rtept>
+<rtept lat="-23.235000" lon="-46.864167"><name>P06 BAHIA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.195000" lon="-46.872222"><name>P07 ESTACAO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.174444" lon="-46.893611"><name>P08 ASSAI JUNDIAI</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.090000" lon="-46.949444"><name>P09 LOUVEIRA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.050833" lon="-46.962222"><name>P10 ROTATORIA LOUVEIRA</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.031389" lon="-46.952222"><name>P11 REPRESA VINHEDO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-22.932778" lon="-47.073889"><name>P12 SANTOS DUMONT</name><desc>sugestao: 3300 ft, descendo para 3000 ft ao chegar em SANTOS DUMONT (altitude da REH ANHANGUERA NORTE)</desc></rtept>
+<rtept lat="-22.929167" lon="-47.082778"><name>SDYH</name><desc>descida para pouso; sem altitude publicada</desc></rtept>
+</rte>
+</gpx>

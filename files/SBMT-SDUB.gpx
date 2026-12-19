@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SDUB</name><desc>Marte para Ubatuba: REH ate Guararema, REA BRAVO, TANGO e UNIFORM ate Ilha Anchieta, DCT SDUB. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SDUB</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TWR; TORRE MARTE 133,350; RM 145 1.2 NM ate PORTUGUESA</desc></rtept>
+<rtept lat="-23.520556" lon="-46.618611"><name>P01 PORTUGUESA</name><desc>3200 ft; COORDENACAO HELICOPTERO 127,350; RM 197 1.5 NM ate BRAS</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P02 BRAS</name><desc>3300 ft; COORDENACAO HELICOPTERO 127,350; RM 103 2.2 NM ate SHOPPING TATUAPE</desc></rtept>
+<rtept lat="-23.538889" lon="-46.576111"><name>P03 SHOPPING TATUAPE</name><desc>3300 ft (sem rotulo no sentido leste; repeti o do trecho anterior); COORDENACAO HELICOPTERO 127,350; RM 103 1.5 NM ate ELEVADO ARICANDUVA</desc></rtept>
+<rtept lat="-23.535000" lon="-46.548333"><name>P04 ELEVADO ARICANDUVA</name><desc>3100 ft; COORDENACAO HELICOPTERO 127,350; RM 117 4.6 NM ate ITAQUERA</desc></rtept>
+<rtept lat="-23.542222" lon="-46.465556"><name>P05 ITAQUERA</name><desc>3300 ft (AIC: 108); COORDENACAO HELICOPTERO 127,350; RM 109 4.2 NM ate FABRICA FERRAZ</desc></rtept>
+<rtept lat="-23.538611" lon="-46.390000"><name>P06 FABRICA FERRAZ</name><desc>3400 ft; FCA SUL 126,650; RM 109 4.5 NM ate SUZANO</desc></rtept>
+<rtept lat="-23.534167" lon="-46.308056"><name>P07 SUZANO</name><desc>max 3500 / min 3400 ft (AIC: 048); FCA SUL 126,650; RM 049 6.3 NM ate GM</desc></rtept>
+<rtept lat="-23.440833" lon="-46.257222"><name>P08 GM</name><desc>max 3500 / min 3300 ft; FCA SUL 126,650; RM 081 6.6 NM ate PEDAGIO SENNA</desc></rtept>
+<rtept lat="-23.384167" lon="-46.153889"><name>P09 PEDAGIO SENNA</name><desc>sugestao 3500 ft (nao publicada); FCA SUL 126,650; RM 128 6.7 NM ate GUARAREMA</desc></rtept>
+<rtept lat="-23.413889" lon="-46.037222"><name>P10 GUARAREMA</name><desc>sem rotulo no sentido leste; no sentido oeste a AIC da max 4500 / min 3500 ft (AIC: 145); FCA SUL 126,650; RM 146 12.6 NM ate SALESOPOLIS</desc></rtept>
+<rtept lat="-23.530556" lon="-45.846111"><name>P11 SALESOPOLIS</name><desc>max 4300 / min 4100 ft (AIC: 071); FCA SUL 126,650; RM 072 13.2 NM ate PARAIBUNA</desc></rtept>
+<rtept lat="-23.388333" lon="-45.662500"><name>P12 PARAIBUNA</name><desc>max 4300 / min 4100 ft (AIC: 071); FCA SUL 126,650; RM 072 11.4 NM ate REDENCAO</desc></rtept>
+<rtept lat="-23.266389" lon="-45.504722"><name>P13 REDENCAO</name><desc>max 5500 / min 4800 ft (AIC: 145); FCA LITORAL 122,925; informacao de voo APP-RJ 121,350 (123,900); RM 146 27.9 NM ate ILHA ANCHIETA</desc></rtept>
+<rtept lat="-23.521944" lon="-45.082222"><name>P14 ILHA ANCHIETA</name><desc>sugestao: desca sobre o mar ate 1400 ft (circuito de helicoptero); FCA UBATUBA 124,525 (ATZ Ubatuba); RM 026 4.8 NM ate SDUB</desc></rtept>
+<rtept lat="-23.441389" lon="-45.076111"><name>SDUB</name><desc>Destino. FCA UBATUBA 124,525; circuito heli 1400 ft</desc></rtept>
+</rte>
+</gpx>

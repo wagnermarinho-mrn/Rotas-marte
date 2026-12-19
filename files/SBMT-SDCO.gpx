@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SDCO REH RAPOSO</name><desc>Marte para Sorocaba, rota padrao sem data. Pontos de usuario pelas coordenadas da AIC N 29/26. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SDCO</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name></rtept>
+<rtept lat="-23.512778" lon="-46.671667"><name>P01 ESTADAO</name><desc>3100 ft (VAC de Marte)</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P02 MARCO ZERO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.526111" lon="-46.750278"><name>P03 CEBOLAO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.508889" lon="-46.821389"><name>P04 RODOANEL CASTELO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.592222" lon="-46.810278"><name>P05 RODOANEL RAPOSO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.602500" lon="-46.912500"><name>P06 EXTRA COTIA</name><desc>max 3600 / min 3400 ft</desc></rtept>
+<rtept lat="-23.605556" lon="-47.016389"><name>P07 VARGEM GRANDE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.566944" lon="-47.072222"><name>P08 MAILASQUI</name><desc>4000 ft (terreno alto)</desc></rtept>
+<rtept lat="-23.542778" lon="-47.136111"><name>P09 SAO ROQUE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.536389" lon="-47.188611"><name>P10 MAIRINQUE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.530556" lon="-47.248056"><name>P11 ALUMINIO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.515000" lon="-47.427222"><name>P12 CLUBE</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.477778" lon="-47.490000"><name>SDCO</name><desc>conforme TWR</desc></rtept>
+</rte>
+</gpx>

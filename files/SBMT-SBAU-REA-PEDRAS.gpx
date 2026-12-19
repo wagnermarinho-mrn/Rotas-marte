@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SBAU REA via PEDRAS</name><desc>20/12/2026 15:00 local. REA NOVEMBER, CHARLIE e HOTEL ate PEDRAS, desvio da area de balonismo F7511/26, DCT SBAU. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SBAU REA PEDRAS</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>Decolagem RWY 30, saida W pelo PENTEADO</desc></rtept>
+<rtept lat="-23.489444" lon="-46.691389"><name>P01 PENTEADO</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.461667" lon="-46.711111"><name>P02 PEDREIRA</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.499444" lon="-46.755833"><name>P03 ANHANGUERA</name><desc>conforme APP-SP; chegar em ANHANGUERA a 3600-3700 ft</desc></rtept>
+<rtept lat="-23.511389" lon="-46.801389"><name>P04 PEDAGIO CASTELO</name><desc>max 3700 / min 3600 ft</desc></rtept>
+<rtept lat="-23.444722" lon="-46.918056"><name>P05 SANTANA</name><desc>max 4500 / min 4000 ft</desc></rtept>
+<rtept lat="-23.306389" lon="-47.131389"><name>P06 CABREUVA</name><desc>max 4800 / min 4500 ft (AIC: 327)</desc></rtept>
+<rtept lat="-23.266667" lon="-47.298056"><name>P07 ITU</name><desc>max 5000 / min 4800 ft (AIC: 306)</desc></rtept>
+<rtept lat="-22.996111" lon="-47.498889"><name>P08 CAPIVARI</name><desc>max 5000 / min 3200 ft (AIC: 347)</desc></rtept>
+<rtept lat="-22.824722" lon="-47.573611"><name>P09 PEDRAS</name><desc>max 5000 / min 3200 ft (AIC: 359)</desc></rtept>
+<rtept lat="-22.717194" lon="-47.692546"><name>P10 DESVIO BALAO</name><desc>sugestao 4500 ft</desc></rtept>
+<rtept lat="-21.144167" lon="-50.426389"><name>SBAU</name><desc>sugestao 4500 ft; 6500 ft se o teto deixar (Serra de Sao Pedro/Itaqueri)</desc></rtept>
+</rte>
+</gpx>

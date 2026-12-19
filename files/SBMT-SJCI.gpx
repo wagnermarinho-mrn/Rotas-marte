@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SJCI</name><desc>Rota padrao sem data. Pontos de usuario pelas coordenadas das publicacoes. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SJCI</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name></rtept>
+<rtept lat="-23.520556" lon="-46.618611"><name>P01 PORTUGUESA</name><desc>conforme VAC e TWR</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P02 BRAS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.538889" lon="-46.576111"><name>P03 SHOPPING TATUAPE</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.535000" lon="-46.548333"><name>P04 ELEVADO ARICANDUVA</name><desc>3300 ft (sem rotulo no sentido leste; repeti o do trecho anterior)</desc></rtept>
+<rtept lat="-23.542222" lon="-46.465556"><name>P05 ITAQUERA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.538611" lon="-46.390000"><name>P06 FABRICA FERRAZ</name><desc>3300 ft (AIC: 108)</desc></rtept>
+<rtept lat="-23.534167" lon="-46.308056"><name>P07 SUZANO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.440833" lon="-46.257222"><name>P08 GM</name><desc>max 3500 / min 3400 ft (AIC: 048)</desc></rtept>
+<rtept lat="-23.384167" lon="-46.153889"><name>P09 PEDAGIO SENNA</name><desc>max 3500 / min 3300 ft</desc></rtept>
+<rtept lat="-23.258333" lon="-45.945833"><name>P10 UNIP</name><desc>sugestao 3500 ft (nao publicada)</desc></rtept>
+<rtept lat="-23.194444" lon="-45.874167"><name>SJCI</name><desc>conforme TWR</desc></rtept>
+</rte>
+</gpx>

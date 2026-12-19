@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SBBU</name><desc>Rota padrao sem data. Pontos de usuario pelas coordenadas das publicacoes. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SBBU</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name></rtept>
+<rtept lat="-23.512778" lon="-46.671667"><name>P01 ESTADAO</name><desc>3100 ft (VAC de Marte)</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P02 MARCO ZERO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.526111" lon="-46.750278"><name>P03 CEBOLAO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.508889" lon="-46.821389"><name>P04 RODOANEL CASTELO</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.505000" lon="-46.876667"><name>P05 BARUERI</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.396389" lon="-46.999444"><name>P06 PIRAPORA</name><desc>3600 ft (AIC: 335)</desc></rtept>
+<rtept lat="-23.306389" lon="-47.131389"><name>P07 CABREUVA</name><desc>3600 ft (AIC: 328)</desc></rtept>
+<rtept lat="-23.266667" lon="-47.298056"><name>P08 ITU</name><desc>max 5000 / min 4800 ft (AIC: 306)</desc></rtept>
+<rtept lat="-22.345000" lon="-49.053889"><name>SBBU</name><desc>sugestao 4500 ft: desca de 4800 ft depois de ITU (abaixo de 5000 ft enquanto sob a TMA-SP)</desc></rtept>
+</rte>
+</gpx>

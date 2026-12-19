@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SJRX</name><desc>Rota padrao sem data. Pontos de usuario pelas coordenadas das publicacoes. Conferir NOTAM e publicacoes vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SJRX</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name></rtept>
+<rtept lat="-23.520556" lon="-46.618611"><name>P01 PORTUGUESA</name><desc>conforme VAC e TWR</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P02 BRAS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.552778" lon="-46.611389"><name>P03 ALCANTARA MACHADO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.567222" lon="-46.603889"><name>P04 VD SAO CARLOS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.586667" lon="-46.598056"><name>P05 VD GDE SAO PAULO</name><desc>max 3400 / min 3200 ft</desc></rtept>
+<rtept lat="-23.610556" lon="-46.560556"><name>P06 BARTIRA</name><desc>max 3400 / min 3200 ft</desc></rtept>
+<rtept lat="-23.624167" lon="-46.541389"><name>P07 UTINGA</name><desc>max 3400 / min 3200 ft</desc></rtept>
+<rtept lat="-23.637500" lon="-46.535000"><name>P08 ESTACAO SALADINO</name><desc>max 3400 / min 3200 ft</desc></rtept>
+<rtept lat="-23.666111" lon="-46.573333"><name>P09 MERCEDES</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.763611" lon="-46.534167"><name>P10 TREVO ANCHIETA</name><desc>max 3500 / min 3300 ft</desc></rtept>
+<rtept lat="-23.789167" lon="-46.519722"><name>P11 PEDAGIO ANCHIETA</name><desc>max 3500 / min 3300 ft</desc></rtept>
+<rtept lat="-23.907222" lon="-46.485556"><name>P12 INTERLIGACAO</name><desc>sem altitude publicada (DCT); mantenha 3300 ft ate passar a borda da serra</desc></rtept>
+<rtept lat="-24.034167" lon="-46.493611"><name>SJRX</name><desc>descida para pouso; sem altitude publicada</desc></rtept>
+</rte>
+</gpx>

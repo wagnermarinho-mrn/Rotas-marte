@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotas saindo de Marte</title>
+<meta name="description" content="Rotas VFR de helicóptero e avião já traçadas saindo do Campo de Marte: mapa de satélite, pontos com altitude e frequência, câmeras ao vivo, METAR, TAF, Windy e arquivo GPX para o NexAtlas.">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Rotas saindo de Marte</h1>
+  <p class="lead">Escolha a partida, o destino e o tipo de aeronave. Só aparecem as rotas que já foram traçadas.</p>
+  <form id="pick" class="pick" onsubmit="return false">
+   <label>Partida<select id="selO"></select></label>
+   <label>Destino<select id="selD"></select></label>
+   <div class="kind" role="group" aria-label="Tipo de aeronave">
+    <button type="button" id="kHeli" aria-pressed="true">Helicóptero</button>
+    <button type="button" id="kAviao" aria-pressed="false">Avião</button>
+   </div>
+  </form>
+  <div id="vars" class="vars"></div>
+  <p id="kmsg" class="kmsg" hidden></p>
+ </div>
+</header>
+
+<main class="wrap" id="main">
+ <section id="top">
+  <h2 id="rTitle"></h2>
+  <p id="rSub" class="sub"></p>
+  <p id="rDated" class="warn" hidden></p>
+  <div class="kpi" id="kpi"></div>
+  <div class="dl" id="dl"></div>
+  <details class="how"><summary>Como importar no NexAtlas</summary>
+   <ol><li>Toque em <b>GPX para o NexAtlas</b> e baixe o arquivo.</li><li>Toque no arquivo baixado e escolha <b>Abrir com › NexAtlas</b>.</li><li>Se o NexAtlas não aparecer: no app, puxe o <b>Painel de Rotas</b>, toque nos três pontinhos, <b>Importar Rota</b> e escolha o arquivo em Downloads.</li><li>Salve a rota na sua conta para ela ficar disponível offline.</li></ol>
+   <p class="nt">Os pontos intermediários vêm numerados (P01, P02...) para o app não trocar um ponto por outro de mesmo nome na base dele. O NexAtlas não importa KML como rota, só como camada; o KML serve para o Google Earth.</p>
+  </details>
+ </section>
+
+ <nav class="jump" aria-label="Seções"><a href="#sMap">Mapa</a><a href="#sCams">Câmeras</a><a href="#sWx">METAR e TAF</a><a href="#sWindy">Windy</a><a href="#sNotam">NOTAM</a><a href="#sLegs">Pernas e detalhes</a></nav>
+
+ <section id="sMap">
+  <h2>Mapa de satélite</h2>
+  <div class="views" role="group" aria-label="Enquadramento do mapa">
+   <button type="button" data-v="all" aria-pressed="true">Rota inteira</button>
+   <button type="button" data-v="dep" aria-pressed="false">Saída</button>
+   <button type="button" data-v="arr" aria-pressed="false">Chegada e cabeceiras</button>
+  </div>
+  <div id="mapbox"><div id="lmap" aria-label="Mapa de satélite da rota"></div><span class="pos" id="pos"></span><button class="side l" id="sPrev" aria-label="Ponto anterior">‹</button><button class="side r" id="sNext" aria-label="Próximo ponto">›</button></div>
+  <p class="leg"><span><i style="background:#ffd400"></i>Rota</span><span><i style="background:#0b1f4b;border:2px solid #fff"></i>Ponto (anel rosa: troque de frequência)</span><span><i style="background:#1f8a5b"></i>Câmera</span><span><i style="background:#e0115f"></i>Cabeceira</span><span>No botão de camadas: ruas e radar de chuva.</span></p>
+  <div id="card" aria-live="polite"></div>
+  <h3>Pontos da rota</h3>
+  <ol class="pts" id="pts"></ol>
+ </section>
+
+ <section id="sCams">
+  <h2>Câmeras ao vivo</h2>
+  <p class="nt" id="camNote"></p>
+  <div id="cams"></div>
+ </section>
+
+ <section id="sWx">
+  <h2>METAR e TAF agora</h2>
+  <p class="nt"><span id="wxWhen"></span> <button type="button" id="wxRef" class="small">Atualizar</button></p>
+  <div id="wx"></div>
+  <div id="sun" class="sun"></div>
+ </section>
+
+ <section id="sWindy">
+  <h2>Windy</h2>
+  <div class="views" id="wOv" role="group" aria-label="Camada do Windy"></div>
+  <div class="windy"><iframe id="windy" title="Mapa do Windy" loading="lazy" allowfullscreen></iframe></div>
+  <p class="nt">Modelo ECMWF, vento em nós. Toque no mapa do Windy para ver a previsão hora a hora de qualquer ponto. <a id="windyLink" target="_blank" rel="noopener">Abrir no Windy</a> · <a href="https://www.redemet.aer.mil.br/?i=produtos&p=radares-meteorologicos" target="_blank" rel="noopener">Radares na REDEMET</a> · <a href="https://www.redemet.aer.mil.br/?i=produtos&p=imagens-de-satelite" target="_blank" rel="noopener">Satélite na REDEMET</a></p>
+ </section>
+
+ <section id="sNotam">
+  <h2>NOTAM, ROTAER e cartas</h2>
+  <div id="notam"></div>
+ </section>
+
+ <section id="sLegs">
+  <h2>Pernas e detalhes da rota</h2>
+  <p class="nt" id="legsNote"></p>
+  <div id="body"></div>
+ </section>
+</main>
+
+<footer class="wrap site">
+ <p><b>Material de preparação, não oficial.</b> Não substitui as publicações vigentes do DECEA (AIC, ROTAER, cartas), a consulta de NOTAM e meteorologia oficial nem o plano de voo. Câmeras e dados ao vivo são de terceiros e podem sair do ar sem aviso.</p>
+ <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. Meteorologia: aviationweather.gov (METAR/TAF) e Windy. Rotas atualizadas em <span id="upd">19/12/2026</span>.</p>
+</footer>
+
+<script src="data/routes.js"></script>
+<script src="data/cams.js"></script>
+<script src="data/stations.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
