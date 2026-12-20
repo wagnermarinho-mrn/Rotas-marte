@@ -138,5 +138,33 @@
   "lat": -23.37,
   "lon": -45.13,
   "note": "Câmera da estrada: serve para ver neblina na serra. Toque em Assistir no km 81."
+ },
+ {
+  "name": "Ubatuba sul, Pousada Kaliman, vista leste com a Ilha do Pontal (Windy)",
+  "url": "https://www.windy.com/webcams/1583623843",
+  "lat": -23.54,
+  "lon": -45.22,
+  "note": "Foto atualizada a cada poucos minutos, conferida em 20/12/2026. Posição aproximada."
+ },
+ {
+  "name": "Guarujá, Praia de Pitangueiras vista do alto (Windy)",
+  "url": "https://www.windy.com/webcams/1249392511",
+  "lat": -23.998,
+  "lon": -46.256,
+  "note": "Vista larga do céu, do mar e da orla. Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "Guarujá, Morro do Maluf, vista norte com a Serra do Mar ao fundo (Windy)",
+  "url": "https://www.windy.com/webcams/1793916660",
+  "lat": -23.993,
+  "lon": -46.252,
+  "note": "Mostra se a serra está encoberta. Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "Mongaguá, praia vista da plataforma de pesca (Windy)",
+  "url": "https://www.windy.com/webcams/1793920105",
+  "lat": -24.094,
+  "lon": -46.611,
+  "note": "Céu e horizonte abertos. Conferida ao vivo em 20/12/2026."
  }
 ]
