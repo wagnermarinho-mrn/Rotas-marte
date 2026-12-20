@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJCI-SJDO DCT</name><desc>Saída da CTR-SJ pela Rodovia dos Tamoios até Paraibuna, depois direto pela Tamoios até Ilhabela. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJCI-SJDO DCT</name>
+<rtept lat="-23.194444" lon="-45.874167"><name>SJCI</name><desc>conforme TWR até sair da CTR-SJ; chegue em PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO)</desc></rtept>
+<rtept lat="-23.388333" lon="-45.662500"><name>P01 PARAIBUNA</name><desc>sugestão 5500 ft (nível VFR para RM 171°); chegue sobre o mar abaixo das nuvens antes de cruzar o canal</desc></rtept>
+<rtept lat="-23.821944" lon="-45.371389"><name>SJDO</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

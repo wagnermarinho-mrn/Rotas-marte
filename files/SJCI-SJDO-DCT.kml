@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SJCI-SJDO DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-45.874167,-23.194444,0 -45.662500,-23.388333,0 -45.371389,-23.821944,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SJCI</name><description>conforme TWR até sair da CTR-SJ; chegue em PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO) | RM 157 | 16.5 NM | TORRE SÃO JOSÉ 118,500 até sair da CTR-SJ; depois FCA SUL 126,650 | A saída cruza a área da final da pista 33 de SBSJ, onde passa a REA TANGO: combine a saída com a TWR e mantenha a faixa da REA TANGO em PARAIBUNA.</description><Point><coordinates>-45.874167,-23.194444,0</coordinates></Point></Placemark>
+<Placemark><name>2. PARAIBUNA</name><description>sugestão 5500 ft (nível VFR para RM 171°); chegue sobre o mar abaixo das nuvens antes de cruzar o canal | RM 171 | 30.6 NM | FCA SUL 126,650 até a serra; depois FCA LITORAL 122,925 | Siga a Rodovia dos Tamoios na descida da Serra do Mar (cerca de 3000 ft, aproximado) até Caraguatatuba e cruze o canal de São Sebastião. Heliponto privado em Ilhabela.</description><Point><coordinates>-45.662500,-23.388333,0</coordinates></Point></Placemark>
+<Placemark><name>3. SJDO</name><description>Destino</description><Point><coordinates>-45.371389,-23.821944,0</coordinates></Point></Placemark>
+</Document></kml>

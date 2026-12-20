@@ -76,6 +76,26 @@ if key:
             except Exception as e:
                 out['log'].append(f'REDEMET API {kind}: {type(e).__name__} {str(e)[:120]}')
 
+# diagnóstico da chave (sem expor a chave): compara as respostas da REDEMET para outras formas de enviar
+if key and not any(v['src'] == 'REDEMET' for v in out['metar'].values()):
+    def _probe(label, url, hdr):
+        try:
+            rq = urllib.request.Request(url, headers=dict({'User-Agent': 'Mozilla/5.0 (rotas-marte; site estatico)'}, **hdr))
+            with urllib.request.urlopen(rq, timeout=30) as f: b = f.read().decode('utf-8', 'replace'); c = f.status
+        except urllib.error.HTTPError as e:
+            c = e.code
+            try: b = e.read().decode('utf-8', 'replace')
+            except Exception: b = ''
+        except Exception as e:
+            c, b = type(e).__name__, str(e)
+        b = ' '.join(b.replace(key, '***').split())[:110]
+        out['log'].append(f'REDEMET teste {label}: {c} {b!r}')
+    base = 'https://api-redemet.decea.mil.br/mensagens/metar/SBMT'
+    _probe('sem chave', base, {})
+    _probe('chave falsa no cabeçalho', base, {'X-Api-Key': 'x' * len(key)})
+    _probe('chave no endereço (api_key)', base + '?' + urllib.parse.urlencode({'api_key': key}), {})
+    _probe('chave no cabeçalho apikey', base, {'apikey': key})
+
 # 2. AISWEB (precisa de chave e senha)
 ak, ap = os.environ.get('AISWEB_API_KEY', '').strip(), os.environ.get('AISWEB_API_PASS', '').strip()
 if ak and ap:

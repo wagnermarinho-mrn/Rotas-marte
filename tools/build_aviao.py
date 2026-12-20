@@ -435,6 +435,37 @@ for dd in ('SBDN', 'SBAU', 'SBSR', 'SBRP'):
     NEW.append(dict(rid='%s-sbbu' % dd.lower(), base='%s-SBBU-DCT' % dd, o=dd, d='SBBU', mode='dct', kinds=['dct'], var='Direta',
                     seq=[dd, 'SBBU'], sub='Rota direta (DCT) de volta a Bauru: não há REH nem REA neste trecho.'))
 
+# ROTAS NOVAS (20/12, 2ª leva): SJCI-SDUB e SJCI-SJDO, nos dois sentidos. Só helicóptero (SJCI é heliponto).
+_SJ = 'ATIS SÃO JOSÉ 127,925 antes; TORRE SÃO JOSÉ 118,500 (chamada compulsória)'
+L.update({
+ 'SJCI>REDENÇÃO': dict(via='Saída da CTR-SJ, depois DCT', alt='conforme TWR até sair da CTR-SJ; depois suba para chegar em REDENÇÃO entre 4800 e 5500 ft (faixa da REA UNIFORM)',
+     freq='TORRE SÃO JOSÉ 118,500 até sair da CTR-SJ; depois FCA LITORAL 122,925 e informação de voo APP-RJ 121,350 (123,900)',
+     note='Combine com a TWR a saída para o setor leste. Para cruzar o prolongamento da pista de SBSJ é preciso autorização. SBTA (Taubaté) fica a nordeste: não entre na zona dela sem autorização.'),
+ 'H:ILHA ANCHIETA>SDUB': dict(via='DCT', alt='sugestão: desça sobre o mar até 1400 ft (circuito de helicóptero)', freq='FCA UBATUBA 124,525 (ATZ Ubatuba)',
+     note='Desça sobre a baía, ao sul da cidade. Coordene na FCA de Ubatuba antes de entrar na ATZ.'),
+ 'REDENÇÃO>SJCI': dict(via='DCT, depois CTR-SJ', alt='desça para entrar na CTR-SJ conforme a TWR', freq=_SJ,
+     note='Combine com a TWR a entrada pelo setor leste. Para cruzar o prolongamento da pista de SBSJ é preciso autorização. SBTA (Taubaté) fica a nordeste.'),
+ 'SJCI>PARAIBUNA': dict(via='Saída da CTR-SJ, depois DCT pela Rodovia dos Tamoios', alt='conforme TWR até sair da CTR-SJ; chegue em PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO)',
+     freq='TORRE SÃO JOSÉ 118,500 até sair da CTR-SJ; depois FCA SUL 126,650',
+     note='A saída cruza a área da final da pista 33 de SBSJ, onde passa a REA TANGO: combine a saída com a TWR e mantenha a faixa da REA TANGO em PARAIBUNA.'),
+ 'PARAIBUNA>SJCI': dict(via='DCT pela Rodovia dos Tamoios, depois CTR-SJ', alt='saia de PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO); desça para entrar na CTR-SJ conforme a TWR', freq='FCA SUL 126,650; ' + _SJ,
+     note='A chegada passa pela final da pista 33 de SBSJ: combine a entrada com a TWR.'),
+})
+for _o, _d, _seq, _sub, _conf in [
+ ('SJCI', 'SDUB', ['SJCI', 'REDENÇÃO', 'ILHA ANCHIETA', 'SDUB'], 'Saída da CTR-SJ para REDENÇÃO, REA UNIFORM até a Ilha Anchieta e descida sobre o mar até Ubatuba.',
+  ['De SJCI a REDENÇÃO não há REH nem REA: o trecho é direto, e o portão de saída para o leste é o que a TWR de São José der.',
+   'Pista de Ubatuba curta (940 m): confira o ROTAER do SDUB.']),
+ ('SDUB', 'SJCI', ['SDUB', 'ILHA ANCHIETA', 'REDENÇÃO', 'SJCI'], 'Subida sobre o mar até a Ilha Anchieta, REA UNIFORM até REDENÇÃO e entrada na CTR-SJ.',
+  ['De REDENÇÃO a SJCI não há REH nem REA: o trecho é direto, e o portão de entrada é o que a TWR de São José der.']),
+ ('SJCI', 'SJDO', ['SJCI', 'PARAIBUNA', 'SJDO'], 'Saída da CTR-SJ pela Rodovia dos Tamoios até Paraibuna, depois direto pela Tamoios até Ilhabela.',
+  ['Não há REH nem REA de São José até Ilhabela: os dois trechos são diretos, sem altitude publicada fora da faixa da REA TANGO em PARAIBUNA.']),
+ ('SJDO', 'SJCI', ['SJDO', 'PARAIBUNA', 'SJCI'], 'Volta direta pela Rodovia dos Tamoios até Paraibuna e entrada na CTR-SJ.',
+  ['Não há REH nem REA de Ilhabela até São José: os dois trechos são diretos, sem altitude publicada fora da faixa da REA TANGO em PARAIBUNA.'])]:
+    _dct = 'SJDO' in (_o, _d)   # sem REH nem REA no caminho: aparece como rota direta, como as de Bauru
+    NEW.append(dict(rid='%s-%s' % (_o.lower(), _d.lower()), base='%s-%s-%s' % (_o, _d, 'DCT' if _dct else 'REH-REA'), o=_o, d=_d, mode='heli',
+                    kinds=['dct'] if _dct else ['heli'], var='Direta' if _dct else 'REH + REA',
+                    seq=_seq, sub=_sub, conf=_conf + ['Serra do Mar no caminho: neblina e teto baixo são comuns na descida para o litoral.']))
+
 src = open('data/routes_heli.json', encoding='utf-8').read()
 HELI = json.loads(src)
 pool = {}
@@ -505,7 +536,7 @@ for R in ROUTES + RET + NEW:
     D = dict(pts=pts, thr=thr, cams=cams, dep=dep, arr=[len(pts)], dest=d)
     rid = R['rid']; base = R['base']; lab = '%s-%s %s' % (R['o'], d, base.split('-', 2)[2].replace('-', ' + ') if base.count('-') >= 2 else '')
     # GPX
-    g = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">',
+    g = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">',
          '<metadata><name>%s</name><desc>%s Conferir NOTAM e publicações vigentes.</desc></metadata>' % (esc(lab), esc(R['sub'])), '<rte>', '<name>%s</name>' % esc(lab)]
     for i, p in enumerate(pts):
         nm = p['name'] if i in (0, len(pts) - 1) else 'P%02d %s' % (i, p['name'])

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-20T11:12:26Z</created>
+<created>2026-12-20T11:55:39Z</created>
 <waypoint-table>
 <waypoint><identifier>SJRX</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-24.034167</lat><lon>-46.493611</lon><comment>SJRX</comment></waypoint>
 <waypoint><identifier>INTER</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.907222</lat><lon>-46.485556</lon><comment>INTERLIGAÇÃO</comment></waypoint>

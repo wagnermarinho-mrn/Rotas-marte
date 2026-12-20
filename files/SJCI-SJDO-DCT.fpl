@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-20T11:55:39Z</created>
+<waypoint-table>
+<waypoint><identifier>SJCI</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.194444</lat><lon>-45.874167</lon><comment>SJCI</comment></waypoint>
+<waypoint><identifier>PARAI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.388333</lat><lon>-45.662500</lon><comment>PARAIBUNA</comment></waypoint>
+<waypoint><identifier>SJDO</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.821944</lat><lon>-45.371389</lon><comment>SJDO</comment></waypoint>
+</waypoint-table>
+<route><route-name>SJCI-SJDO DCT</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SJCI</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PARAI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SJDO</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-20T11:12:25Z</created>
+<created>2026-12-20T11:55:38Z</created>
 <waypoint-table>
 <waypoint><identifier>SBDN</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.175000</lat><lon>-51.424444</lon><comment>SBDN</comment></waypoint>
 <waypoint><identifier>CERQU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.155833</lat><lon>-47.753611</lon><comment>CERQUILHO</comment></waypoint>

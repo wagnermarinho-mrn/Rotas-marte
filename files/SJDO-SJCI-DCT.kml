@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SJDO-SJCI DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-45.371389,-23.821944,0 -45.662500,-23.388333,0 -45.874167,-23.194444,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SJDO</name><description>sugestão 4500 ft (nível VFR para RM 351°); chegue em PARAIBUNA a 4100-4300 ft (faixa da REA TANGO) | RM 351 | 30.6 NM | FCA LITORAL 122,925; na serra, FCA SUL 126,650 | Cruze o canal e suba pela Rodovia dos Tamoios (Serra do Mar, cerca de 3000 ft, aproximado).</description><Point><coordinates>-45.371389,-23.821944,0</coordinates></Point></Placemark>
+<Placemark><name>2. PARAIBUNA</name><description>saia de PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO); desça para entrar na CTR-SJ conforme a TWR | RM 337 | 16.5 NM | FCA SUL 126,650; ATIS SÃO JOSÉ 127,925 antes; TORRE SÃO JOSÉ 118,500 (chamada compulsória) | A chegada passa pela final da pista 33 de SBSJ: combine a entrada com a TWR.</description><Point><coordinates>-45.662500,-23.388333,0</coordinates></Point></Placemark>
+<Placemark><name>3. SJCI</name><description>Destino</description><Point><coordinates>-45.874167,-23.194444,0</coordinates></Point></Placemark>
+</Document></kml>

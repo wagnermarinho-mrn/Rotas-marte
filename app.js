@@ -333,7 +333,7 @@ function render(r) {
   const tot = P.reduce((s, p) => s + (p.out ? p.out.nm : 0), 0);
   const ete = P.reduce((s, p) => s + (p.out ? p.out.ete : 0), 0);
   spd = Math.round(tot / ete * 60 / 5) * 5 || 110;
-  document.title = r.title + ' · Rotas saindo de Marte';
+  document.title = r.title + ' · Briefing de Rotas SP';
   $('rTitle').textContent = r.title + (r.kinds.includes('aviao') && kind === 'aviao' ? '' : '');
   $('rSub').textContent = r.sub;
   $('rDated').hidden = !r.dated;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJCI-SDUB REH + REA</name><desc>Saída da CTR-SJ para REDENÇÃO, REA UNIFORM até a Ilha Anchieta e descida sobre o mar até Ubatuba. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJCI-SDUB REH + REA</name>
+<rtept lat="-23.194444" lon="-45.874167"><name>SJCI</name><desc>conforme TWR até sair da CTR-SJ; depois suba para chegar em REDENÇÃO entre 4800 e 5500 ft (faixa da REA UNIFORM)</desc></rtept>
+<rtept lat="-23.266389" lon="-45.504722"><name>P01 REDENÇÃO</name><desc>máx 5500 / mín 4800 ft (AIC: 145°)</desc></rtept>
+<rtept lat="-23.521944" lon="-45.082222"><name>P02 ILHA ANCHIETA</name><desc>sugestão: desça sobre o mar até 1400 ft (circuito de helicóptero)</desc></rtept>
+<rtept lat="-23.441389" lon="-45.076111"><name>SDUB</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

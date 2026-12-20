@@ -56,24 +56,10 @@
   "note": "Perto do SJRX. Posição aproximada."
  },
  {
-  "name": "São Sebastião, Barra do Una (CamSurf)",
-  "url": "https://www.camsurf.com.br/praia/praia-da-barra-do-una-sao-sebastiao-sp",
-  "lat": -23.76,
-  "lon": -45.76,
-  "note": "Costa sul de São Sebastião. Posição aproximada."
- },
- {
   "name": "Ubatuba, Praia das Toninhas, com a serra ao fundo (CamSurf)",
   "url": "https://www.camsurf.com.br/praia/praia-das-toninhas-ubatuba-sp",
   "lat": -23.49,
   "lon": -45.07,
-  "note": "Posição aproximada."
- },
- {
-  "name": "Ubatuba, Perequê-Açu (CamSurf)",
-  "url": "https://www.camsurf.com.br/praia/praia-do-pereque-acu-ubatuba-sp",
-  "lat": -23.42,
-  "lon": -45.065,
   "note": "Posição aproximada."
  },
  {
@@ -88,14 +74,7 @@
   "url": "https://www.youtube.com/watch?v=xCiluW07o28",
   "lat": -23.87,
   "lon": -46.45,
-  "note": "Transmissão do Parquetur. Posição aproximada."
- },
- {
-  "name": "SP-125 Oswaldo Cruz, km 88 (Costa Norte)",
-  "url": "https://costanorte.com.br/estradas/sp-125-oswaldo-cruz",
-  "lat": -23.37,
-  "lon": -45.13,
-  "note": "Descida da serra para Ubatuba; no menu do site aparece como km 81. Posição aproximada."
+  "note": "Base da serra em Cubatão: mostra a encosta e pouco céu."
  },
  {
   "name": "Congonhas, câmeras ao vivo do aeroporto (YouTube, Golf Oscar Romeo)",
@@ -116,6 +95,48 @@
   "url": "https://www.youtube.com/@CaraguaUrgente/streams",
   "lat": -23.805,
   "lon": -45.4,
-  "note": "Transmissões em alguns horários do dia, não 24 h; a última foi na noite de 19/12/2026. Mostra o canal de São Sebastião, perto do SJDO. Abra a transmissão mais recente."
+  "note": "Não é 24 h: só há imagem quando o canal está transmitindo."
+ },
+ {
+  "name": "Peruíbe, Marina Municipal (Portinho), com o morro ao fundo (YouTube, Lente Livre)",
+  "url": "https://www.youtube.com/watch?v=6225Vi8mHKM",
+  "lat": -24.317,
+  "lon": -46.995,
+  "note": "Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "Peruíbe, Guaraú, com a serra da Juréia ao fundo (Lente Livre)",
+  "url": "https://lentelivre.net/guarau",
+  "lat": -24.376,
+  "lon": -47.017,
+  "note": "Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "Itanhaém, orla perto da Boca da Barra (CamSurf)",
+  "url": "https://www.camsurf.com.br/praia/boca-da-barra-itanhaem-sp",
+  "lat": -24.187,
+  "lon": -46.788,
+  "note": "Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "Mongaguá, orla (CamSurf)",
+  "url": "https://www.camsurf.com.br/praia/praia-de-mongagua-sp",
+  "lat": -24.093,
+  "lon": -46.62,
+  "note": "Coqueiros e guarda-sóis tapam parte do céu; o mar e o horizonte aparecem à direita."
+ },
+ {
+  "name": "Ubatuba, Praia Grande, visão sudeste (Clima ao Vivo)",
+  "url": "https://www.climaaovivo.com.br/sp/ubatuba-praia-grande-hotel",
+  "lat": -23.466,
+  "lon": -45.067,
+  "note": "Conferida ao vivo em 20/12/2026."
+ },
+ {
+  "name": "SP-125 Oswaldo Cruz, km 81, serra de Ubatuba, e câmeras da Tamoios (UbatubaOn, imagens do DER)",
+  "url": "https://ubatubaon.com.br/informacoes-de-ubatuba/cameras-das-estradas-de-ubatuba",
+  "lat": -23.37,
+  "lon": -45.13,
+  "note": "Câmera da estrada: serve para ver neblina na serra. Toque em Assistir no km 81."
  }
 ]

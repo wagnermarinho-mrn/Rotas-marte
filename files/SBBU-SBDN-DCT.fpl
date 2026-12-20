@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-20T11:12:26Z</created>
+<created>2026-12-20T11:55:39Z</created>
 <waypoint-table>
 <waypoint><identifier>SBBU</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.345000</lat><lon>-49.053889</lon><comment>SBBU</comment></waypoint>
 <waypoint><identifier>SBDN</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.175000</lat><lon>-51.424444</lon><comment>SBDN</comment></waypoint>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-20T11:12:26Z</created>
+<created>2026-12-20T11:55:39Z</created>
 <waypoint-table>
 <waypoint><identifier>SBRP</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-21.136389</lat><lon>-47.776667</lon><comment>SBRP</comment></waypoint>
 <waypoint><identifier>MORRO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-21.128611</lat><lon>-47.679722</lon><comment>MORRO PIRIPAU</comment></waypoint>

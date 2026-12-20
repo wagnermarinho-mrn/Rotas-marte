@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJDO-SJCI DCT</name><desc>Volta direta pela Rodovia dos Tamoios até Paraibuna e entrada na CTR-SJ. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJDO-SJCI DCT</name>
+<rtept lat="-23.821944" lon="-45.371389"><name>SJDO</name><desc>sugestão 4500 ft (nível VFR para RM 351°); chegue em PARAIBUNA a 4100-4300 ft (faixa da REA TANGO)</desc></rtept>
+<rtept lat="-23.388333" lon="-45.662500"><name>P01 PARAIBUNA</name><desc>saia de PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO); desça para entrar na CTR-SJ conforme a TWR</desc></rtept>
+<rtept lat="-23.194444" lon="-45.874167"><name>SJCI</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

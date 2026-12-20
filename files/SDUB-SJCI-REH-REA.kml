@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SDUB-SJCI REH + REA</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-45.076111,-23.441389,0 -45.082222,-23.521944,0 -45.504722,-23.266389,0 -45.874167,-23.194444,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SDUB</name><description>suba sobre o mar; chegar em ILHA ANCHIETA entre 4800 e 5300 ft | RM 206 | 4.8 NM | FCA UBATUBA 124,525; depois FCA LITORAL 122,925 | Saia da ATZ de Ubatuba pelo mar, ao sul da cidade.</description><Point><coordinates>-45.076111,-23.441389,0</coordinates></Point></Placemark>
+<Placemark><name>2. ILHA ANCHIETA</name><description>máx 5300 / mín 4800 ft (AIC: 325°) | RM 326 | 27.9 NM | FCA LITORAL 122,925; informação de voo APP-RJ 121,350 (123,900) | Rota obrigatória: não viole a altitude máxima (IFR acima) nem a lateral (SBTA a leste, SBSJ a oeste). SBR militar na lateral E, teto 4000 ft.</description><Point><coordinates>-45.082222,-23.521944,0</coordinates></Point></Placemark>
+<Placemark><name>3. REDENÇÃO</name><description>desça para entrar na CTR-SJ conforme a TWR | RM 304 | 20.8 NM | ATIS SÃO JOSÉ 127,925 antes; TORRE SÃO JOSÉ 118,500 (chamada compulsória) | Combine com a TWR a entrada pelo setor leste. Para cruzar o prolongamento da pista de SBSJ é preciso autorização. SBTA (Taubaté) fica a nordeste.</description><Point><coordinates>-45.504722,-23.266389,0</coordinates></Point></Placemark>
+<Placemark><name>4. SJCI</name><description>Destino</description><Point><coordinates>-45.874167,-23.194444,0</coordinates></Point></Placemark>
+</Document></kml>

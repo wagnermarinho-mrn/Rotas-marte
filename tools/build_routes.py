@@ -123,6 +123,11 @@ for c in _pool.values():
         if c['url'] not in [x['url'] for x in r['D']['cams']] and min(_nm(c, q) for q in P) <= 15:
             r['D']['cams'].append(c)
 
+# câmeras reprovadas na auditoria de 20/12/2026 (local errado, sem imagem ao vivo ou sem céu)
+BAD_CAMS = ['praia-da-barra-do-una-sao-sebastiao-sp',   # mostrava Balneário Camboriú (SC)
+            'praia-do-pereque-acu-ubatuba-sp',          # programa que alterna praias, não é câmera fixa
+            'costanorte.com.br/estradas/sp-125',        # página de notícias com foto do dia, não é câmera ao vivo
+            'PuN7IS7gKf4']                              # Parquetur CAV: aponta para o piso
 # câmeras: só as que ficam no corredor da rota (até 8 NM da linha) ou perto da partida e do destino (até 15 NM)
 def _seg(c, a, b):
     k = math.cos(math.radians(c['lat']))
@@ -137,7 +142,7 @@ for r in out:
         lim = 3 if _nm(c, {'lat': -23.509, 'lon': -46.638}) <= 15 else 8
         far = 5 if _nm(P[-1], {'lat': -23.509, 'lon': -46.638}) <= 15 else 15
         return d <= lim or _nm(c, P[-1]) <= far or _nm(c, P[0]) <= 4
-    r['D']['cams'] = [c for c in r['D']['cams'] if _keep(c)]
+    r['D']['cams'] = [c for c in r['D']['cams'] if _keep(c) and not any(b in c['url'] for b in BAD_CAMS)]
 
 # nomes padronizados: código ICAO primeiro, depois o nome por extenso
 NAMES = {'SBMT': 'Campo de Marte', 'SDCO': 'Sorocaba', 'SDPW': 'Piracicaba', 'SBBU': 'Bauru', 'SBDN': 'Presidente Prudente',
