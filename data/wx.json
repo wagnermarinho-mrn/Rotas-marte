@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T19:00:31Z",
+"updated": "2026-12-20T19:10:22Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -39,8 +39,8 @@
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawOb": "METAR SBSP 201800Z 31012KT 9999 SCT040 31/18 Q1017",
-"obsTime": 1797789600,
+"rawOb": "METAR SBSP 201900Z 28010KT 220V330 9999 SCT040 31/17 Q1017",
+"obsTime": 1797793200,
 "src": "REDEMET"
 },
 "SDCO": {
@@ -216,7 +216,8 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"AWC metar: HTTPError HTTP Error 502: Bad Gateway"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
