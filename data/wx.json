@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T15:00:31Z",
+"updated": "2026-12-20T15:10:23Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -15,8 +15,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 201400Z 30005KT 9999 SCT030 27/21 Q1018",
-"obsTime": 1797775200,
+"rawOb": "METAR SBJH 201500Z 30006KT 9999 SCT030 28/21 Q1013",
+"obsTime": 1797778800,
 "src": "REDEMET"
 },
 "SBKP": {
