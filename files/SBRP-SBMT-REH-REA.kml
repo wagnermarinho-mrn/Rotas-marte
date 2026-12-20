@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBRP-SBMT REH</name>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBRP-SBMT REH + REA</name>
 <Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
 <Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-47.776667,-21.136389,0 -47.679722,-21.128611,0 -47.573611,-22.824722,0 -47.498889,-22.996111,0 -47.298056,-23.266667,0 -47.131389,-23.306389,0 -46.999444,-23.396389,0 -46.876667,-23.505000,0 -46.821389,-23.508889,0 -46.750278,-23.526111,0 -46.726111,-23.514444,0 -46.670833,-23.524722,0 -46.664444,-23.526667,0 -46.637500,-23.509167,0</coordinates></LineString></Placemark>
 <Placemark><name>1. SBRP</name><description>conforme TWR | RM 107 | 5.4 NM | TORRE RIBEIRÃO 118,000 | Saída setor E pelo Morro Piripau (VAC de SBRP).</description><Point><coordinates>-47.776667,-21.136389,0</coordinates></Point></Placemark>

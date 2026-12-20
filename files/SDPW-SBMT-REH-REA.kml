@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SDPW-SBMT REH</name>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SDPW-SBMT REH + REA</name>
 <Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
 <Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-47.619444,-22.710556,0 -47.573611,-22.824722,0 -47.498889,-22.996111,0 -47.298056,-23.266667,0 -47.131389,-23.306389,0 -46.999444,-23.396389,0 -46.876667,-23.505000,0 -46.821389,-23.508889,0 -46.750278,-23.526111,0 -46.726111,-23.514444,0 -46.670833,-23.524722,0 -46.664444,-23.526667,0 -46.637500,-23.509167,0</coordinates></LineString></Placemark>
 <Placemark><name>1. SDPW</name><description>conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft | RM 181 | 7.3 NM | FCA PIRACICABA 125,125; em PEDRAS, FCA NORTE 135,675 | Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.</description><Point><coordinates>-47.619444,-22.710556,0</coordinates></Point></Placemark>

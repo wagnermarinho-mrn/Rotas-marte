@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SDZB REH</name><desc>REH MARTE, ESTADO, FÁBRICA e ANCHIETA até o alto da serra, depois direto ao heliponto de Guarujá. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SDZB REH</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TWR</desc></rtept>
+<rtept lat="-23.520556" lon="-46.618611"><name>P01 PORTUGUESA</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P02 BRÁS</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.552778" lon="-46.611389"><name>P03 ALCÂNTARA MACHADO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.567222" lon="-46.603889"><name>P04 VD SÃO CARLOS</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.586667" lon="-46.598056"><name>P05 VD GDE SÃO PAULO</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.610556" lon="-46.560556"><name>P06 BARTIRA</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.624167" lon="-46.541389"><name>P07 UTINGA</name><desc>máx 3400 / mín 3200 ft</desc></rtept>
+<rtept lat="-23.637500" lon="-46.535000"><name>P08 ESTAÇÃO SALADINO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.666111" lon="-46.573333"><name>P09 MERCEDES</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.763611" lon="-46.534167"><name>P10 TREVO ANCHIETA</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.789167" lon="-46.519722"><name>P11 PEDÁGIO ANCHIETA</name><desc>sem altitude publicada: mantenha 3300 ft até passar a borda da serra, depois desça sobre o estuário</desc></rtept>
+<rtept lat="-23.985556" lon="-46.284444"><name>SDZB</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

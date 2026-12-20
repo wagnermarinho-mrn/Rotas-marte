@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBBU-SBMT REH</name>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBBU-SBMT REH + REA</name>
 <Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
 <Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-49.053889,-22.345000,0 -47.298056,-23.266667,0 -47.131389,-23.306389,0 -46.999444,-23.396389,0 -46.876667,-23.505000,0 -46.821389,-23.508889,0 -46.750278,-23.526111,0 -46.726111,-23.514444,0 -46.670833,-23.524722,0 -46.664444,-23.526667,0 -46.637500,-23.509167,0</coordinates></LineString></Placemark>
 <Placemark><name>1. SBBU</name><description>sugestão 5500 ft (nível VFR para RM 141°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft | RM 141 | 111.8 NM | ATIS BAURU 127,875 e AFIS BAURU 121,300 na saída; depois o APP da área (ver ERC); ao entrar na TMA-SP, FCA NORTE 135,675 | Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Centro de paraquedismo de Boituva perto da rota: confira NOTAM.</description><Point><coordinates>-49.053889,-22.345000,0</coordinates></Point></Placemark>

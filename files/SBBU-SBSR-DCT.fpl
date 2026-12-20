@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-20T11:12:26Z</created>
+<waypoint-table>
+<waypoint><identifier>SBBU</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.345000</lat><lon>-49.053889</lon><comment>SBBU</comment></waypoint>
+<waypoint><identifier>SBSR</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-20.817222</lat><lon>-49.406944</lon><comment>SBSR</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBBU-SBSR DCT</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBBU</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBSR</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

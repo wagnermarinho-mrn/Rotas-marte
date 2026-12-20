@@ -18,28 +18,30 @@ const origins = [...new Map(R.map(r => [r.o, r.on])).entries()];
 $('selO').innerHTML = origins.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
 function fillDest(o, keep) {
   const seen = new Map();
-  R.filter(r => r.o === o).forEach(r => { if (!seen.has(r.d)) seen.set(r.d, r.dn + ' (' + r.d + ')'); });
+  R.filter(r => r.o === o).forEach(r => { if (!seen.has(r.d)) seen.set(r.d, r.d + ' – ' + r.dn); });
   $('selD').innerHTML = [...seen.entries()].map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
   if (keep && seen.has(keep)) $('selD').value = keep;
 }
 function pick(o, d, k, id) {
   const all = byPair(o, d);
-  const hasH = all.some(r => r.kinds.includes('heli')), hasA = all.some(r => r.kinds.includes('aviao'));
+  const hasH = all.some(r => r.kinds.includes('heli')), hasA = all.some(r => r.kinds.includes('aviao')), hasD = all.some(r => r.kinds.includes('dct'));
   if (k === 'aviao' && !hasA) k = 'heli';
-  if (k === 'heli' && !hasH) k = 'aviao';
+  if (k === 'heli' && !hasH) k = hasA ? 'aviao' : 'dct';
+  if (k === 'dct' && !hasD) k = hasH ? 'heli' : 'aviao';
   kind = k;
   $('kHeli').disabled = !hasH; $('kAviao').disabled = !hasA;
   $('kHeli').setAttribute('aria-pressed', k === 'heli'); $('kAviao').setAttribute('aria-pressed', k === 'aviao');
   const msg = $('kmsg');
-  if (!hasA) { msg.hidden = false; msg.textContent = /heliponto/i.test(all[0].dn + ' ' + all[0].on) ? 'Heliponto: só pela opção REH + REA.' : 'Este trecho ainda não tem rota só pelas REA. Só aparecem as rotas já traçadas.'; }
+  if (hasD && !hasH && !hasA) { msg.hidden = false; msg.textContent = 'Não há REH nem REA neste trecho: a rota é direta (DCT).'; }
+  else if (!hasA) { msg.hidden = false; msg.textContent = /heliponto|Palácio/i.test(all[0].dn + ' ' + all[0].on) ? 'Heliponto: só pela opção de REH.' : 'Este trecho ainda não tem rota só pelas REA. Só aparecem as rotas já traçadas.'; }
   else if (!hasH) { msg.hidden = false; msg.textContent = 'Este trecho só tem rota pelas REA.'; }
   else msg.hidden = true;
   const list = all.filter(r => r.kinds.includes(k));
   const r = list.find(x => x.id === id) || list[0];
   $('vars').innerHTML = list.length > 1 ? list.map(x => `<button type="button" data-id="${esc(x.id)}" aria-pressed="${x === r}">${esc(x.var)}</button>`).join('') : '';
-  if (r !== cur) render(r);
+  if (r !== cur) { if (cur) { if (map) map.closePopup(); resetWindy(); } render(r); }
   const h = '#' + r.id;
-  if (location.hash !== h) history.replaceState(null, '', h);
+  if (location.hash !== h && location.hash !== '#litoral') history.replaceState(null, '', h);
 }
 $('selO').addEventListener('change', () => { fillDest($('selO').value); pick($('selO').value, $('selD').value, kind); });
 $('selD').addEventListener('change', () => pick($('selO').value, $('selD').value, kind));
@@ -48,12 +50,28 @@ $('kAviao').addEventListener('click', () => pick($('selO').value, $('selD').valu
 $('vars').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick($('selO').value, $('selD').value, kind, b.dataset.id); });
 function fromHash() {
   let h = location.hash.slice(1), k = null;
+  if (h === 'litoral') { showTab('litoral'); if (cur) return; h = ''; } else showTab('rotas');
   const m = h.match(/^(.*)-(aviao|heli)$/); if (m && R.some(r => r.id === m[1])) { h = m[1]; k = m[2]; }
-  const r = R.find(x => x.id === h) || R[0];
+  let r = R.find(x => x.id === h);
+  if (!r) { if (cur) return; r = R[0]; }
   $('selO').value = r.o; fillDest(r.o, r.d);
   pick(r.o, r.d, k || r.kinds[0], r.id);
 }
 addEventListener('hashchange', fromHash);
+// os atalhos de seção só rolam a página: não mexem na rota escolhida
+document.querySelectorAll('nav.jump a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+function showTab(t) {
+  const lit = t === 'litoral';
+  $('main').hidden = lit; $('litoral').hidden = !lit; $('pick').hidden = lit; $('vars').hidden = lit; $('kmsg').hidden = lit || !$('kmsg').textContent;
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', (a.dataset.t === t) ? 'page' : 'false'));
+  if (lit) renderLitoral();
+}
+document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  if (a.dataset.t === 'litoral') { history.replaceState(null, '', '#litoral'); showTab('litoral'); }
+  else { history.replaceState(null, '', cur ? '#' + cur.id : location.pathname); showTab('rotas'); if (!cur) fromHash(); else if (map) setTimeout(() => { map.invalidateSize(); setView(view); }, 50); }
+  window.scrollTo(0, 0);
+}));
 
 // ---------- mapa ----------
 let map = null, rl = null, mk = [], camLayer = null;
@@ -63,7 +81,8 @@ function initMap() {
   const sat = L.tileLayer(E + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagens: Esri, Vantor, Earthstar Geographics e comunidade GIS' });
   const nomes = L.layerGroup([L.tileLayer(E + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18 }), L.tileLayer(E + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18 })]);
   const ruas = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© colaboradores do OpenStreetMap' });
-  map = L.map('lmap', { layers: [sat, nomes], zoomControl: true });
+  map = L.map('lmap', { layers: [sat, nomes], zoomControl: true, scrollWheelZoom: false });
+  map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable());
   const ctl = L.control.layers({ 'Satélite': sat, 'Ruas': ruas }, { 'Nomes e estradas': nomes }, { collapsed: true }).addTo(map);
   L.control.scale({ metric: true, imperial: false }).addTo(map);
   rl = L.layerGroup().addTo(map);
@@ -92,14 +111,20 @@ function drawRoute(r) {
   r.D.thr.forEach(t => L.circleMarker([t.lat, t.lon], { radius: 5, color: '#fff', weight: 1, fillColor: '#e0115f', fillOpacity: 1 }).addTo(rl).bindTooltip(`${esc(t.ad)} ${esc(t.name)}${t.note ? ' (' + esc(t.note) + ')' : ''}`));
   setView('all');
 }
-function fit(a) { if (map && a.length) map.fitBounds(L.latLngBounds(a.map(p => [p.lat, p.lon])), { padding: [50, 50], maxZoom: 15 }); }
+function fit(a, mz = 14) {
+  if (!map || !a.length) return;
+  map.invalidateSize();
+  map.fitBounds(L.latLngBounds(a.map(p => [p.lat, p.lon])), { padding: [30, 30], maxZoom: mz, animate: false });
+}
 function setView(v) {
   view = v; const D = cur.D, P = D.pts;
   document.querySelectorAll('#sMap .views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   const firstAd = D.thr.length ? D.thr[0].ad : null;
-  if (v === 'dep') fit(D.dep.map(n => P[n - 1]).concat(D.thr.filter(t => t.ad === firstAd)));
-  else if (v === 'arr') fit(D.arr.map(n => P[n - 1]).concat(D.thr.filter(t => t.ad === D.dest)));
-  else fit(P.concat(D.cams));
+  const A = P[0], B = P[P.length - 1];
+  const near = (q, n) => { const x = P.filter(p => dist(p, q) <= 4); return x.length >= 2 ? x : n; };
+  if (v === 'dep') fit(near(A, P.slice(0, 2)).concat(D.thr.filter(t => t.ad === cur.o)), 15);
+  else if (v === 'arr') fit(near(B, P.slice(-2)).concat(D.thr.filter(t => t.ad === cur.d)), 15);
+  else fit(P, 13);
 }
 document.querySelectorAll('#sMap .views button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
 
@@ -139,17 +164,25 @@ function renderCams(r) {
 }
 
 // ---------- METAR e TAF ----------
-function fcat(raw) {
-  if (!raw) return null;
+const MIN = window.MINIMA || {};
+function parseWx(raw) {
   let vis = 9999, ceil = 99999;
-  if (/\bCAVOK\b/.test(raw)) return 'VFR';
+  if (/\bCAVOK\b/.test(raw)) return { vis, ceil };
   const v = raw.match(/\s(\d{4})(?:NDV)?\s/); if (v) vis = +v[1];
   const re = /\b(BKN|OVC|VV)(\d{3})/g; let m; while ((m = re.exec(raw))) ceil = Math.min(ceil, +m[2] * 100);
-  if (ceil < 500 || vis < 1600) return 'LIFR';
-  if (ceil < 1000 || vis < 5000) return 'IFR';
-  if (ceil <= 3000 || vis <= 8000) return 'MVFR';
-  return 'VFR';
+  return { vis, ceil };
 }
+// verde: dentro do mínimo VFR; amarelo: abaixo do VFR mas acima do mínimo IFR; vermelho: abaixo do mínimo IFR (ou do VFR, onde não há IFR)
+function wxState(id, raw) {
+  const m = MIN[id] || { vfr: { c: 1500, v: 5000, src: 'ICA 100-12 (padrão)' }, ifr: null };
+  const { vis, ceil } = parseWx(raw);
+  const ok = (x) => x && ceil >= x.c && vis >= x.v;
+  if (ok(m.vfr)) return { cls: 'ok', txt: 'VFR', m };
+  if (m.ifr && ok(m.ifr)) return { cls: 'ifr', txt: 'Só IFR', m };
+  return { cls: 'closed', txt: m.ifr ? 'Fechado (abaixo do mínimo IFR)' : 'Fechado (abaixo do mínimo VFR; sem procedimento IFR)', m };
+}
+const minTxt = m => `Mínimo VFR: teto ${m.vfr.c} ft e visibilidade ${m.vfr.v >= 1000 ? (m.vfr.v / 1000).toString().replace('.', ',') + ' km' : m.vfr.v + ' m'} (${m.vfr.src})` +
+  (m.ifr ? `. Mínimo IFR usado: ${m.ifr.c} ft e ${m.ifr.v} m (${m.ifr.src}, categoria A)` : '. Sem procedimento IFR para uso civil') + (m.note ? '. ' + m.note : '');
 let wxIds = [];
 function stationsFor(r) {
   const P = r.D.pts, ids = [];
@@ -160,29 +193,50 @@ function stationsFor(r) {
   return ids.slice(0, 8);
 }
 const stName = id => (ST.find(s => s[0] === id) || [id, ''])[1];
-function loadWx() {
+const hm = d => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+let W = null, live = { metar: {}, taf: {}, at: null, ok: null };
+function fetchLive(ids) {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 9000);
+  const q = encodeURIComponent(ids.join(','));
+  return Promise.all([
+    fetch(`https://aviationweather.gov/api/data/metar?ids=${q}&format=json&hours=3`, { signal: ctl.signal }).then(r => r.ok ? r.json() : []),
+    fetch(`https://aviationweather.gov/api/data/taf?ids=${q}&format=json`, { signal: ctl.signal }).then(r => r.ok ? r.json() : [])
+  ]).then(([m, t]) => {
+    live = { metar: {}, taf: {}, at: new Date(), ok: true };
+    (m || []).forEach(x => { if (!live.metar[x.icaoId] || x.obsTime > live.metar[x.icaoId].obsTime) live.metar[x.icaoId] = { icaoId: x.icaoId, rawOb: x.rawOb, obsTime: x.obsTime, src: 'aviationweather.gov (busca direta)' }; });
+    (t || []).forEach(x => { if (!live.taf[x.icaoId]) live.taf[x.icaoId] = { icaoId: x.icaoId, rawTAF: x.rawTAF, src: 'aviationweather.gov (busca direta)' }; });
+  }).catch(() => { live.ok = false; live.at = new Date(); });
+}
+function loadWx(user) {
   if (!wxIds.length) { $('wx').innerHTML = '<p class="nt">Nenhuma estação com METAR perto desta rota.</p>'; return; }
   $('wxWhen').textContent = 'Buscando...';
-  fetch('data/wx.json?_=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(W => {
-    const M = W.metar || {}, T = W.taf || {};
-    if (!Object.keys(M).length && !Object.keys(T).length) throw 'vazio';
-    const now = Date.now() / 1000;
-    $('wx').innerHTML = `<table class="stack wx"><thead><tr><th>Estação</th><th>METAR</th><th>TAF</th></tr></thead><tbody>${wxIds.map(id => {
-      const a = M[id], b = T[id];
-      const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
-      const fc = a ? (a.fltCat || fcat(a.rawOb)) : null;
-      return `<tr><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${age != null ? 'observado há ' + fm(age) : ''}${fc ? ` <span class="fc ${esc(fc)}">${esc(fc)}</span>` : ''}${a.src ? ` <span class="src">${esc(a.src)}</span>` : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>${b.src ? `<span class="via"><span class="src">${esc(b.src)}</span></span>` : ''}` : '<span class="nt">sem TAF</span>'}</td></tr>`;
-    }).join('')}</tbody></table><p class="nt">${esc(W.note || '')} <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Abrir a REDEMET</a></p>`;
-    const up = W.updated ? new Date(W.updated) : null;
-    $('wxWhen').textContent = 'Fonte: ' + (W.source || 'REDEMET') + ', copiado pelo site a cada 20 minutos' + (up ? '; última cópia às ' + up.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' (hora local)' : '') + '. Confira a hora de cada METAR.';
-  }).catch(wxFail);
+  const a = fetch('data/wx.json?_=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { W = x; });
+  Promise.all([a, fetchLive(wxIds)]).then(() => drawWx(user));
+}
+function drawWx(user) {
+  const M = Object.assign({}, (W && W.metar) || {}), T = Object.assign({}, (W && W.taf) || {});
+  Object.values(live.metar).forEach(x => { if (!M[x.icaoId] || (x.obsTime || 0) > (M[x.icaoId].obsTime || 0)) M[x.icaoId] = x; });
+  Object.values(live.taf).forEach(x => { if (!T[x.icaoId]) T[x.icaoId] = x; });
+  if (!Object.keys(M).length && !Object.keys(T).length) return wxFail();
+  const now = Date.now() / 1000;
+  $('wx').innerHTML = `<table class="stack wx"><thead><tr><th>Estação</th><th>METAR</th><th>TAF</th></tr></thead><tbody>${wxIds.map(id => {
+    const a = M[id], b = T[id];
+    const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
+    const st = a ? wxState(id, a.rawOb) : null;
+    const old = age != null && age > 60;
+    return `<tr class="${st ? 'w-' + st.cls : ''}"><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${st ? `<span class="fc ${st.cls}">${esc(st.txt)}</span> ` : ''}${age != null ? `<span class="${old ? 'stale' : ''}">${old ? 'Atenção: METAR com ' + fm(age) + ' de idade' : 'observado há ' + fm(age)}</span>` : ''}${a.src ? ` <span class="src">${esc(a.src)}</span>` : ''}</span><span class="mins">${st ? esc(minTxt(st.m)) : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>${b.src ? `<span class="via"><span class="src">${esc(b.src)}</span></span>` : ''}` : '<span class="nt">sem TAF</span>'}</td></tr>`;
+  }).join('')}</tbody></table><p class="nt">Verde: dentro do mínimo VFR. Amarelo: só IFR. Vermelho: abaixo do mínimo IFR, ou abaixo do VFR onde não há procedimento IFR. A conta usa o teto (BKN, OVC ou VV mais baixo) e a visibilidade do METAR, comparados com os mínimos mostrados em cada linha, tirados das cartas do AISWEB em 20/12/2026. Confira a carta em vigor antes do voo; a cor não substitui a análise do piloto. <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Abrir a REDEMET</a></p>`;
+  const up = W && W.updated ? new Date(W.updated) : null;
+  const srcs = [...new Set(Object.values(M).filter(x => wxIds.includes(x.icaoId)).map(x => x.src))];
+  $('wxWhen').textContent = (user ? 'Atualizado agora, às ' + new Date().toLocaleTimeString('pt-BR') + '. ' : '') +
+    'Fonte: ' + (srcs.join(' e ') || 'REDEMET') + '.' + (up ? ' Cópia do site às ' + hm(up) + '.' : '') + (live.ok ? ' Busca direta às ' + hm(live.at) + '.' : live.ok === false ? ' A busca direta não respondeu; mostrando a cópia do site.' : '');
 }
 function wxFail() {
   $('wxWhen').textContent = 'Não consegui buscar METAR e TAF agora.';
   $('wx').innerHTML = `<p>Abra direto nas fontes oficiais: <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a> ou <a href="https://aviationweather.gov/data/metar/?ids=${esc(wxIds.join(','))}&taf=on" target="_blank" rel="noopener">aviationweather.gov (${esc(wxIds.join(', '))})</a>.</p>`;
 }
-$('wxRef').addEventListener('click', loadWx);
-setInterval(() => { if (document.visibilityState === 'visible') loadWx(); }, 10 * 60000);
+$('wxRef').addEventListener('click', () => loadWx(true));
+setInterval(() => { if (document.visibilityState === 'visible' && !$('main').hidden) loadWx(); }, 10 * 60000);
 
 // nascer e pôr do sol (NOAA simplificado), hora de Brasília (UTC-3)
 function sunTimes(lat, lon, d) {
@@ -198,6 +252,8 @@ function sunTimes(lat, lon, d) {
 // ---------- Windy ----------
 const OV = [['wind', 'Vento'], ['gust', 'Rajadas'], ['rain', 'Chuva'], ['radar', 'Radar'], ['satellite', 'Satélite'], ['clouds', 'Nuvens'], ['lclouds', 'Nuvens baixas'], ['cbase', 'Base das nuvens'], ['visibility', 'Visibilidade'], ['thunder', 'Trovoadas']];
 let ov = 'wind';
+const CAP = { wind: 'Vento em nós, modelo ECMWF.', gust: 'Rajadas em nós, modelo ECMWF.', rain: 'Chuva e trovoada previstas, modelo ECMWF.', radar: 'Radar de chuva observado.', satellite: 'Imagem de satélite observada.', clouds: 'Cobertura de nuvens prevista, modelo ECMWF.', lclouds: 'Nuvens baixas previstas, modelo ECMWF.', cbase: 'Base das nuvens prevista (altura), modelo ECMWF.', visibility: 'Visibilidade prevista, modelo ECMWF.', thunder: 'Trovoadas previstas, modelo ECMWF.' };
+function resetWindy() { ov = 'wind'; $('wOv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === ov)); }
 $('wOv').innerHTML = OV.map(([k, n]) => `<button type="button" data-o="${k}" aria-pressed="${k === ov}">${n}</button>`).join('');
 $('wOv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ov = b.dataset.o; $('wOv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); windy(); });
 function windy() {
@@ -206,6 +262,7 @@ function windy() {
   const len = dist(A, B), z = len < 40 ? 9 : len < 110 ? 8 : 7;
   const u = `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=kt&zoom=${z}&overlay=${ov}&product=ecmwf&level=surface&lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}&detail=&marker=&calendar=now&pressure=&message=true`;
   $('windy').src = u;
+  if ($('wCap')) $('wCap').textContent = CAP[ov] || '';
   $('windyLink').href = `https://www.windy.com/-${ov}?${ov},${lat.toFixed(3)},${lon.toFixed(3)},${z}`;
 }
 
@@ -217,38 +274,57 @@ function renderNotam(r) {
   P.forEach(p => { const m = p.name.match(/\b(S[A-Z]{3})\b/); if (m) add(m[1], stName(m[1]) || p.name); });
   add(r.d, r.dn);
   wxIds.forEach(id => add(id, stName(id)));
-  $('notam').innerHTML = `<div class="ads">${ads.map(([c, n]) => `<div class="ad"><b>${esc(c)}</b><span class="nt">${esc(n)}</span><br><a href="https://aisweb.decea.mil.br/?i=aerodromos&codigo=${esc(c)}" target="_blank" rel="noopener">ROTAER, cartas e NOTAM no AISWEB</a></div>`).join('')}</div>
+  const N = window.NOTAM || { ads: {}, none: [] };
+  const perm = c => { const L = (N.ads || {})[c]; if (L && L.length) return `<ul class="perm">${L.map(x => `<li><b>${esc(x.n)}</b> (PERM desde ${esc(x.d)}): ${esc(x.t)}</li>`).join('')}</ul>`; return (N.none || []).includes(c) ? '<span class="nt">Nenhum NOTAM permanente.</span>' : '<span class="nt">NOTAM permanente não conferido para este aeródromo.</span>'; };
+  $('notam').innerHTML = `<div class="ads">${ads.map(([c, n]) => `<div class="ad"><b>${esc(c)}</b><span class="nt">${esc(n)}</span>${perm(c)}<a href="https://aisweb.decea.mil.br/?i=aerodromos&codigo=${esc(c)}#notam" target="_blank" rel="noopener">Todos os NOTAM no AISWEB</a></div>`).join('')}</div>
+  <p class="nt">Aqui aparecem só os NOTAM permanentes, conferidos no AISWEB em ${esc(N.checked || '')}. Os temporários mudam todo dia: abra o AISWEB antes de cada voo.</p>
   <p class="nt">No AISWEB, a página de cada aeródromo mostra ROTAER, cartas, NOTAM, nascer e pôr do sol. Rotas de helicóptero e REA: <a href="https://aisweb.decea.mil.br/?i=publicacoes&p=aic" target="_blank" rel="noopener">AIC no AISWEB</a> (AIC N 29/26).</p>`;
 }
 
 // ---------- página da rota ----------
 
-// ---------- plano de voo semipreenchido ----------
+// ---------- plano de voo semipreenchido (ICA 100-11, Anexo II) ----------
 const hhmm = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0'); };
-function fplText(f) {
+function fplParts(f) {
   const v = 'N' + String(spd).padStart(4, '0');
-  return `(FPL-_______-V_\n-__/_-_/_\n-${f.dep}____\n-${v}VFR ${f.route}\n-${f.dest}${hhmm(f.nm / spd)}\n-${f.rmk})`;
+  const route = f.toks.length ? f.toks.map(t => t.c + (t.lvl ? '/' + v + t.lvl : '')).join(' ') : 'DCT';
+  const a = $('fAlt') ? $('fAlt').value : 'MAX', seg = $('fSegp') && $('fSegp').checked;
+  const rmk = [seg ? 'SEGP' : '', f.corr, f.alt.map(k => 'ALT ' + a + ' ' + k).join(' ')].filter(Boolean).join(' ');
+  const i18 = [seg ? 'STS/HUM' : '', rmk ? 'RMK/' + rmk : ''].filter(Boolean).join(' ');
+  return { v, route, lvl: f.start, eet: hhmm(f.nm / spd), i18 };
+}
+function fplText(f) {
+  const p = fplParts(f);
+  return `(FPL-_______-V_\n-__/_-_/_\n-${f.dep}____\n-${p.v}${p.lvl} ${p.route}\n-${f.dest}${p.eet}\n-${p.i18 || '0'})`;
 }
 function renderFpl(r) {
-  const F = r.fpl || [], v = 'N' + String(spd).padStart(4, '0');
-  const row = (l, val) => `<div class="fr"><span>${esc(l)}</span><code>${esc(val)}</code><button type="button" class="cp" data-v="${esc(val)}">Copiar</button></div>`;
-  $('fpl').innerHTML = F.map((f, i) => `<div class="fplc">${F.length > 1 ? `<h3>Plano ${i + 1} de ${F.length}: ${esc(f.dep)} → ${esc(f.dest)}</h3>` : ''}
-    ${row('Regras de voo (item 8)', 'V')}${row('Aeródromo de partida (item 13)', f.dep)}${row('Velocidade de cruzeiro (item 15)', v)}${row('Nível (item 15)', 'VFR')}${row('Rota (item 15)', f.route)}${row('Aeródromo de destino (item 16)', f.dest)}${row('EET total (item 16)', hhmm(f.nm / spd))}${row('Observações (item 18)', f.rmk)}
-    <details><summary>Mensagem completa no formato OACI</summary><pre>${esc(fplText(f))}</pre><button type="button" class="cp" data-v="${esc(fplText(f))}">Copiar a mensagem</button></details></div>`).join('') +
-    `<p class="nt">Em branco, para você preencher: indicativo, tipo de voo, aeronave, esteira, equipamentos, hora (EOBT), data (DOF), alternativa, autonomia, pessoas a bordo, cores, comandante e telefone. A rota vai em coordenadas com DCT, porque os pontos das REH e REA não estão no cadastro do SIGMA; os nomes das REH e REA e a altitude prevista vão nas observações, que o SIGMA pede no voo VFR. Confira tudo antes de enviar.</p>` +
+  const F = r.fpl || [];
+  const row = (l, val, ref) => `<div class="fr"><span>${esc(l)}<small>${esc(ref)}</small></span><code>${esc(val || '(nada)')}</code><button type="button" class="cp" data-v="${esc(val)}">Copiar</button></div>`;
+  $('fpl').innerHTML = F.map((f, i) => { const p = fplParts(f); return `<div class="fplc">${F.length > 1 ? `<h3>Plano ${i + 1} de ${F.length}: ${esc(f.dep)} → ${esc(f.dest)}</h3>` : ''}
+    ${row('Regras de voo (item 8)', 'V', '')}${row('Aeródromo de partida (item 13)', f.dep, '')}${row('Velocidade de cruzeiro (item 15)', p.v, '1.2.6.1')}${row('Nível (item 15)', p.lvl, p.lvl === 'VFR' ? '1.2.6.2.6: altitudes das REH/REA, não a tabela de níveis' : '1.2.6.2.4: nível de voo da tabela VFR')}${row('Rota (item 15)', p.route, '1.2.6.3.2 e 1.2.6.3.3.2 b: coordenadas sem DCT entre elas; 1.2.6.3.4: mudança de nível')}${row('Aeródromo de destino (item 16)', f.dest, '1.2.7.1')}${row('EET total (item 16)', p.eet, '1.2.7.1')}${row('Outros dados (item 18)', p.i18, '1.2.8.1.21 e NOTAs de 1.2.6.2.6 e 1.2.6.3.1')}
+    <details><summary>Mensagem completa no formato OACI</summary><pre>${esc(fplText(f))}</pre><button type="button" class="cp" data-v="${esc(fplText(f))}">Copiar a mensagem</button></details></div>`; }).join('') +
+    `<p class="nt">Em branco, para você preencher: indicativo, tipo de voo, aeronave, esteira, equipamentos, hora (EOBT), data (DOF), alternativa, autonomia, pessoas a bordo, cores, comandante e telefone. A rota vai em coordenadas de 11 caracteres porque os pontos das REH e REA não estão no cadastro do SIGMA; os nomes dos corredores e a intenção de altitude vão no RMK, como pede a ICA 100-11. Confira tudo antes de enviar.</p>` +
     `<div class="dl"><a class="alt" href="#" id="fplDl">Baixar plano em texto</a></div>`;
   $('fplDl').addEventListener('click', e => {
     e.preventDefault();
-    const t = F.map(f => `${f.dep} → ${f.dest}\nRegras de voo: V\nPartida: ${f.dep}\nVelocidade: ${'N' + String(spd).padStart(4, '0')}\nNível: VFR\nRota: ${f.route}\nDestino: ${f.dest}\nEET total: ${hhmm(f.nm / spd)}\nObservações: ${f.rmk}\n\n${fplText(f)}`).join('\n\n----------\n\n');
+    const t = F.map(f => { const p = fplParts(f); return `${f.dep} → ${f.dest}\nItem 8, regras de voo: V\nItem 13, partida: ${f.dep}\nItem 15, velocidade: ${p.v}\nItem 15, nível: ${p.lvl}\nItem 15, rota: ${p.route}\nItem 16, destino: ${f.dest}\nItem 16, EET total: ${p.eet}\nItem 18: ${p.i18 || '(nada)'}\n\n${fplText(f)}`; }).join('\n\n----------\n\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = r.id.toUpperCase() + '-plano-de-voo.txt'; document.body.appendChild(a); a.click(); a.remove();
   });
 }
+['fAlt', 'fSegp'].forEach(id => { if ($(id)) $(id).addEventListener('change', () => cur && renderFpl(cur)); });
 document.addEventListener('click', e => {
   const b = e.target.closest('button.cp'); if (!b) return;
   const done = () => { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1500); };
   const fb = () => { const x = document.createElement('textarea'); x.value = b.dataset.v; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); done(); } catch (_) {} x.remove(); };
   if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.v).then(done, fb); else fb();
 });
+
+// ---------- aba Câmeras Litoral ----------
+function renderLitoral() {
+  const L = window.LITORAL || [];
+  $('litList').innerHTML = L.map(g => `<div class="camgrp"><h3>${esc(g.g)}</h3>${g.cams.length ? `<ul class="camlist">${g.cams.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)}</b><span>${esc(c.note || '')}</span></a></li>`).join('')}</ul>` : '<p class="nt">' + esc(g.none || 'Nenhuma câmera encontrada.') + '</p>'}</div>`).join('');
+}
+
 function render(r) {
   cur = r; sel = 1;
   const P = r.D.pts;
@@ -262,7 +338,7 @@ function render(r) {
   if (r.dated) $('rDated').textContent = `Esta rota foi preparada para um voo em ${r.dated}. O que o texto da rota diz de meteorologia e NOTAM era daquele dia; para hoje, use as câmeras, o METAR, o TAF e o Windy desta página.`;
   const kp = `<div><b>${nm1(tot)} NM</b><span>distância total</span></div><div><b id="kT">${fm(tot / spd * 60)}</b><span>sem vento</span></div><div><b>${P.length - 1}</b><span>pernas</span></div><div><label><input id="kS" type="number" inputmode="numeric" min="40" max="300" step="5" value="${spd}"> <span>kt de velocidade</span></label></div>`;
   $('kpi').innerHTML = kp;
-  $('kS').addEventListener('input', () => { const v = +$('kS').value; if (v >= 40 && v <= 300) { spd = v; $('kT').textContent = fm(tot / spd * 60); show(sel, false); drawPopups(); renderFpl(r); } });
+  $('kS').addEventListener('input', () => { const v = +$('kS').value; if (v >= 40 && v <= 300) { spd = v; $('kT').textContent = fm(tot / spd * 60); show(sel, false); drawPopups(); renderFpl(r); retime(); } });
   const f = r.files;
   $('dl').innerHTML = `<a href="${esc(f.gpx)}" download>GPX para o NexAtlas</a>${f.kml ? `<a class="alt" href="${esc(f.kml)}" download>KML (Google Earth)</a>` : ''}${f.fpl ? `<a class="alt" href="${esc(f.fpl)}" download>FPL (Garmin)</a>` : ''}`;
   $('pts').innerHTML = P.map(p => `<li tabindex="0" data-n="${p.n}"><span class="n${p.chg ? ' c' : ''}">${p.n}</span><div><b>${esc(p.name)}</b><small>${esc(p.out ? p.out.alt : 'pouso')}</small></div></li>`).join('');
@@ -276,11 +352,26 @@ function render(r) {
   $('sun').innerHTML = `<span>Hoje em ${esc(A.name)}: nascer ${sa[0]}, pôr do sol ${sa[1]}</span><span>Em ${esc(r.d)}: nascer ${sb[0]}, pôr do sol ${sb[1]}</span><span class="nt">Hora de Brasília, cálculo aproximado (±2 min).</span>`;
   windy();
   renderNotam(r);
-  $('legsNote').textContent = `Tabela e textos como foram preparados para esta rota, com tempos a ${spd} kt sem vento.`;
   $('body').innerHTML = r.body;
+  retime();
+}
+// recalcula a coluna de tempo da tabela de pernas com a velocidade escolhida
+function retime() {
+  $('legsNote').textContent = `Tempos a ${spd} kt sem vento (mude a velocidade no topo).`;
+  $('body').querySelectorAll('table').forEach(t => {
+    const h = [...(t.rows[0] ? t.rows[0].cells : [])].map(c => c.textContent.trim());
+    const iD = h.findIndex(x => /^Dist/.test(x)), iT = h.findIndex(x => /^Tempo/.test(x));
+    if (iD < 0 || iT < 0) return;
+    [...t.rows].slice(1).forEach(row => {
+      const c = row.cells; if (!c[iD] || !c[iT]) return;
+      const n = parseFloat(c[iD].textContent.replace(',', '.')); if (!isNaN(n)) c[iT].textContent = fm(n / spd * 60);
+    });
+  });
 }
 function drawPopups() { if (!map) return; drawRoute(cur); }
 
 initMap();
 fromHash();
+addEventListener('resize', () => { if (map) map.invalidateSize(); });
+if (window.ResizeObserver && $('lmap')) new ResizeObserver(() => { if (map) map.invalidateSize(); }).observe($('lmap'));
 }

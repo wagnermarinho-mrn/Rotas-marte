@@ -337,6 +337,104 @@ RET = [
 for R in RET:
     R['conf'] = R.get('conf', []) + ['A volta não é a ida ao contrário: as altitudes são as do sentido de volta publicadas na AIC; onde a AIC não rotula o sentido, está dito na perna.']
 
+
+# ---------------------------------------------------------------------------
+# ROTAS NOVAS (20/12): SDPM, SDZB, SJDO e saindo de Bauru. Coordenadas: AIC N 29/26 (REH PINHEIROS e MORUMBI) e AISWEB/ROTAER.
+PT.update({
+ 'PONTE JAGUARÉ': ('23°32\'45"S', '046°44\'05"W', 'AIC, REH PINHEIROS'),
+ 'PONTE ESTAIADA': ('23°36\'46"S', '046°41\'58"W', 'AIC, REH PINHEIROS/MORUMBI'),
+ 'AVENIDA MORUMBI': ('23°36\'42"S', '046°42\'46"W', 'AIC, REH MORUMBI'),
+ 'SDPM': ('23°36\'02"S', '046°42\'47"W', 'AISWEB, heliponto'),
+ 'SDZB': ('23°59\'08"S', '046°17\'04"W', 'AISWEB, heliponto'),
+ 'SJDO': ('23°49\'19"S', '045°22\'17"W', 'AISWEB, heliponto'),
+})
+for k, v in list(PT.items()):
+    if isinstance(v[0], str): PT[k] = (dms(v[0]), dms(v[1]), v[2])
+CT = 'CONTROLE HELICÓPTERO 118,350 (classe D)'
+L.update({
+ 'CEBOLÃO>PONTE JAGUARÉ': dict(via='REH PINHEIROS', alt='3300 ft', freq=CN + ' até PONTE JAGUARÉ; depois ' + CT,
+     note='Deixe a Raia Olímpica da USP à direita. Área proibida SBP-436 (Cidade Universitária) a 1.300 m do eixo.'),
+ 'PONTE JAGUARÉ>PONTE ESTAIADA': dict(via='REH PINHEIROS', alt='3300 ft', freq=CT,
+     note='Mantenha a calha do Rio Pinheiros; proibido sobrevoar o Jóquei Clube. Tráfego IFR para a pista 17 de Congonhas tem prioridade. Proibido fazer espera depois da Raia da USP.'),
+ 'PONTE ESTAIADA>AVENIDA MORUMBI': dict(via='REH MORUMBI', alt='máx 3500 / mín 3400 ft', freq=CT, note='É proibido sobrevoar o Palácio dos Bandeirantes.'),
+ 'AVENIDA MORUMBI>SDPM': dict(via='Aproximação ao heliponto', alt='conforme CONTROLE HELICÓPTERO; até 3100 ft num raio de 5 km do heliponto (ROTAER)', freq=CT,
+     note='Heliponto privado: operação civil só com autorização prévia do Governo do Estado. Só opera com Congonhas em VFR (ROTAER). Proibido sobrevoar o Palácio.'),
+ 'SDPM>AVENIDA MORUMBI': dict(via='Saída do heliponto', alt='até 3100 ft num raio de 5 km do heliponto (ROTAER); depois conforme CONTROLE HELICÓPTERO', freq=CT,
+     note='Só opera com Congonhas em VFR (ROTAER). Proibido sobrevoar o Palácio.'),
+ 'AVENIDA MORUMBI>PONTE ESTAIADA': dict(via='REH MORUMBI', alt='máx 3500 / mín 3400 ft', freq=CT, note='Ponte Estaiada sobre o Rio Pinheiros.'),
+ 'PONTE ESTAIADA>PONTE JAGUARÉ': dict(via='REH PINHEIROS', alt='3300 ft', freq=CT,
+     note='Mantenha a calha do Rio Pinheiros; proibido sobrevoar o Jóquei Clube. A rota pode virar sentido único a critério do Controle Helicóptero.'),
+ 'PONTE JAGUARÉ>CEBOLÃO': dict(via='REH PINHEIROS', alt='3300 ft', freq=CT + ' até PONTE JAGUARÉ; depois ' + CN, note='Área proibida SBP-436 (USP) a 1.300 m do eixo.'),
+ 'PEDÁGIO ANCHIETA>SDZB': dict(via='DCT', alt='sem altitude publicada: mantenha 3300 ft até passar a borda da serra, depois desça sobre o estuário', freq='RÁDIO SANTOS 118,650 antes de descer a serra (DLY 1030-2130Z)',
+     note='Passa a leste de Cubatão e sobre o porto de Santos. A Base Aérea de Santos (SBST) fica uns 4 NM ao norte do heliponto: chame a Rádio Santos antes. Fora do horário da Rádio Santos, coordene na frequência que o ROTAER do SDZB indica.'),
+ 'SDZB>PEDÁGIO ANCHIETA': dict(via='DCT', alt='sem altitude publicada: suba sobre o estuário e chegue em PEDÁGIO ANCHIETA a 3300-3500 ft', freq='RÁDIO SANTOS 118,650 na saída (DLY 1030-2130Z); depois FCA SUL 126,650',
+     note='Base Aérea de Santos (SBST) uns 4 NM ao norte: informe a Rádio Santos. Serra do Mar na subida (cerca de 2600 ft, aproximado).'),
+ 'PARAIBUNA>SJDO': dict(via='DCT', alt='DCT; chegue sobre o mar abaixo das nuvens antes de cruzar o canal', freq='FCA SUL 126,650 até a serra; depois FCA LITORAL 122,925',
+     note='Siga a Rodovia dos Tamoios na descida da Serra do Mar (cerca de 3000 ft, aproximado) até Caraguatatuba e cruze o canal de São Sebastião. Heliponto privado em Ilhabela.'),
+ 'USINA CARAGUÁ>SJDO': dict(via='DCT', alt='DCT; desça sobre Caraguatatuba e o canal de São Sebastião', freq='FCA LITORAL 122,925 (classe G)',
+     note='Cruze o canal de São Sebastião. Heliponto privado em Ilhabela.'),
+ 'SJDO>PARAIBUNA': dict(via='DCT', alt='DCT; chegue em PARAIBUNA a 4100-4300 ft (faixa da REA TANGO)', freq='FCA LITORAL 122,925; na serra, FCA SUL 126,650',
+     note='Cruze o canal e suba pela Rodovia dos Tamoios (Serra do Mar, cerca de 3000 ft, aproximado).'),
+ 'SJDO>REPRESA PARAIBUNA': dict(via='DCT', alt='DCT; chegue na REPRESA PARAIBUNA entre 4600 e 6000 ft (faixa da REA ROMEO)', freq='FCA LITORAL 122,925; depois FCA SUL 126,650',
+     note='Cruze o canal e suba sobre a Serra do Mar (cerca de 3000 ft, aproximado) até a represa.'),
+ 'SBBU>SBAU': dict(via='DCT', alt='DCT', freq='Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO ARAÇATUBA 130,600',
+     note='Trecho sobre canavial e pasto. Concentração de pássaros perto da RWY 05 de SBAU.'),
+ 'SBBU>SBSR': dict(via='DCT', alt='DCT', freq='Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO RIO PRETO 130,850',
+     note='Entrada no circuito pelo portão da VAC de SBSR.'),
+ 'SBBU>SBRP': dict(via='DCT', alt='DCT', freq='Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: ATIS RIBEIRÃO 127,425 e TORRE RIBEIRÃO 118,000; após o pouso SOLO 121,600',
+     note='Cuesta de Analândia e Serra de Itaqueri perto da rota (até cerca de 3300 ft, aproximado). Entrada conforme a VAC de SBRP.'),
+ 'SBAU>SBBU': dict(via='DCT', alt='DCT', freq='Saída: RÁDIO ARAÇATUBA 130,600; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300',
+     note='Concentração de pássaros perto da RWY 05 de SBAU. Entrada no circuito conforme a VAC de SBBU.'),
+ 'SBSR>SBBU': dict(via='DCT', alt='DCT', freq='Saída: RÁDIO RIO PRETO 130,850; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300',
+     note='Saída conforme a VAC de SBSR. Entrada no circuito conforme a VAC de SBBU.'),
+ 'SBRP>SBBU': dict(via='DCT', alt='DCT', freq='Saída: TORRE RIBEIRÃO 118,000; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300',
+     note='Saída conforme a VAC de SBRP. Cuesta de Analândia perto da rota (cerca de 3300 ft, aproximado).'),
+ 'SBDN>SBBU': dict(via='DCT', alt='DCT', freq='Saída: TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300',
+     note='Entrada no circuito conforme a VAC de SBBU.'),
+})
+WP = ['SBMT', 'PORTUGUESA', 'BRÁS', 'ALCÂNTARA MACHADO', 'VD SÃO CARLOS', 'VD GDE SÃO PAULO', 'BARTIRA', 'UTINGA', 'ESTAÇÃO SALADINO', 'MERCEDES', 'TREVO ANCHIETA', 'PEDÁGIO ANCHIETA']
+WU = ['SBMT', 'PORTUGUESA', 'BRÁS', 'SHOPPING TATUAPÉ', 'ELEVADO ARICANDUVA', 'ITAQUERA', 'FÁBRICA FERRAZ', 'SUZANO', 'GM', 'PEDÁGIO SENNA', 'GUARAREMA', 'SALESÓPOLIS', 'PARAIBUNA']
+WR = ['SBMT', 'DUTRA', 'PARQUE DO CARMO', 'RODOANEL SUL', 'PALMEIRAS', 'MOGI BERTIOGA', 'REPRESA RIBEIRÃO', 'USINA CARAGUÁ']
+RB = ['PEDÁGIO ANCHIETA', 'TREVO ANCHIETA', 'MERCEDES', 'ESTAÇÃO SALADINO', 'UTINGA', 'BARTIRA', 'VD GDE SÃO PAULO', 'VD SÃO CARLOS', 'ALCÂNTARA MACHADO', 'BRÁS', 'LUZ', 'SBMT']
+NEW = [
+ dict(rid='sbmt-sdpm', base='SBMT-SDPM-REH', o='SBMT', d='SDPM', mode='heli', kinds=['heli'], var='REH',
+      seq=['SBMT', 'ESTADÃO', 'MARCO ZERO', 'CEBOLÃO', 'PONTE JAGUARÉ', 'PONTE ESTAIADA', 'AVENIDA MORUMBI', 'SDPM'],
+      sub='REH MARTE, PINHEIROS e MORUMBI, saída pelo portão ESTADÃO.',
+      conf=['O ROTAER do SDPM limita a 3100 ft os voos num raio de 5 km do heliponto, e a REH MORUMBI publica 3400-3500 ft: confirme com o Controle Helicóptero onde descer.',
+            'A AIC não desenha a ligação do portão ESTADÃO até a REH MARTE.']),
+ dict(rid='sdpm-sbmt', base='SDPM-SBMT-REH', o='SDPM', d='SBMT', mode='heli', kinds=['heli'], var='Volta',
+      seq=['SDPM', 'AVENIDA MORUMBI', 'PONTE ESTAIADA', 'PONTE JAGUARÉ', 'CEBOLÃO', 'MARCO ZERO', 'VD ANTÁRTICA', 'MEMORIAL', 'SBMT'],
+      sub='Volta pelas REH MORUMBI, PINHEIROS e MARTE, entrada pelo portão MEMORIAL.',
+      conf=['O ROTAER do SDPM limita a 3100 ft os voos num raio de 5 km do heliponto: confirme a subida com o Controle Helicóptero.']),
+ dict(rid='sbmt-sdzb', base='SBMT-SDZB-REH', o='SBMT', d='SDZB', mode='heli', kinds=['heli'], var='REH',
+      seq=WP + ['SDZB'], sub='REH MARTE, ESTADO, FÁBRICA e ANCHIETA até o alto da serra, depois direto ao heliponto de Guarujá.',
+      conf=['Não há REH nem REA publicada do alto da serra até Guarujá: o último trecho é direto (DCT), sem altitude publicada.',
+            'O SDZB fica em Guarujá (ICS - Guarujá, AISWEB), não na cidade de Santos.']),
+ dict(rid='sdzb-sbmt', base='SDZB-SBMT-REH', o='SDZB', d='SBMT', mode='heli', kinds=['heli'], var='Volta',
+      seq=['SDZB'] + RB, sub='Volta direta até o alto da serra e pelas REH ANCHIETA, FÁBRICA, ESTADO e MARTE, entrada pelo portão LUZ.',
+      conf=['O primeiro trecho (Guarujá até o alto da serra) é direto, sem altitude publicada.']),
+ dict(rid='sbmt-sjdo', base='SBMT-SJDO-REH-REA', o='SBMT', d='SJDO', mode='heli', kinds=['heli'], var='REH + REA',
+      seq=WU + ['SJDO'], sub='REH até Guararema, REA BRAVO e TANGO até Paraibuna, depois direto pela Tamoios até Ilhabela.',
+      conf=['De PARAIBUNA a Ilhabela não há REH nem REA: o trecho é direto, pela Rodovia dos Tamoios, sem altitude publicada.',
+            'GUARAREMA → SALESÓPOLIS não tem rótulo no sentido leste na REA BRAVO, como na rota de Ubatuba.']),
+ dict(rid='sbmt-sjdo-rea', base='SBMT-SJDO-REA', o='SBMT', d='SJDO', mode='aviao', kinds=['aviao'], var='REA',
+      seq=WR + ['SJDO'], sub='REA QUEBEC, saída leste de Marte pelo portão DUTRA, até USINA CARAGUÁ, depois direto até Ilhabela.',
+      conf=['De USINA CARAGUÁ a Ilhabela não há REA: o trecho é direto.']),
+ dict(rid='sjdo-sbmt', base='SJDO-SBMT-REH-REA', o='SJDO', d='SBMT', mode='heli', kinds=['heli'], var='Volta',
+      seq=['SJDO', 'PARAIBUNA', 'SALESÓPOLIS', 'GUARAREMA', 'PEDÁGIO SENNA', 'GM', 'SUZANO', 'FÁBRICA FERRAZ', 'ITAQUERA', 'ELEVADO ARICANDUVA', 'SHOPPING TATUAPÉ', 'BRÁS', 'LUZ', 'SBMT'],
+      sub='Volta direta pela Tamoios até Paraibuna, REA TANGO e BRAVO, REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE.',
+      conf=['O primeiro trecho (Ilhabela até PARAIBUNA) é direto, sem altitude publicada.']),
+ dict(rid='sjdo-sbmt-rea', base='SJDO-SBMT-REA', o='SJDO', d='SBMT', mode='aviao', kinds=['aviao'], var='Volta',
+      seq=['SJDO', 'REPRESA PARAIBUNA', 'SALESÓPOLIS', 'REPRESA SUZANO', 'RODOANEL NORTE', 'ITAQUERA', 'COMETA', 'SBMT'],
+      sub='Volta direta até a REPRESA PARAIBUNA e pela REA ROMEO, entrada leste de Marte pelo portão COMETA.',
+      conf=['O primeiro trecho (Ilhabela até a REPRESA PARAIBUNA) é direto, sem altitude publicada.']),
+]
+for dd in ('SBDN', 'SBAU', 'SBSR', 'SBRP'):
+    NEW.append(dict(rid='sbbu-%s' % dd.lower(), base='SBBU-%s-DCT' % dd, o='SBBU', d=dd, mode='dct', kinds=['dct'], var='Direta',
+                    seq=['SBBU', dd], sub='Rota direta (DCT): não há REH nem REA neste trecho.'))
+    NEW.append(dict(rid='%s-sbbu' % dd.lower(), base='%s-SBBU-DCT' % dd, o=dd, d='SBBU', mode='dct', kinds=['dct'], var='Direta',
+                    seq=[dd, 'SBBU'], sub='Rota direta (DCT) de volta a Bauru: não há REH nem REA neste trecho.'))
+
 src = open('data/routes_heli.json', encoding='utf-8').read()
 HELI = json.loads(src)
 pool = {}
@@ -351,6 +449,13 @@ def esc(s): return html.escape(str(s), quote=False)
 HP = {}
 for r in HELI:
     for q in r['D']['pts']: HP.setdefault(q['name'], (q['lat'], q['lon'], (q.get('coord') or '').split('(')[-1].rstrip(')') or 'rota de helicóptero'))
+FROM_HELI = {}
+for r in HELI:
+    for q in r['D']['pts']:
+        if q.get('out'): FROM_HELI.setdefault(q['out']['a'] + '>' + q['out']['b'], {k: q['out'][k] for k in ('via', 'alt', 'freq', 'note') if k in q['out']})
+ALLTHR = {}
+for r in HELI:
+    for t in r['D']['thr']: ALLTHR.setdefault(t['ad'], {})[t['name']] = t
 for R in ROUTES:
     R.update(o='SBMT', place=R['d'], mode='aviao', rid='sbmt-%s-rea' % R['d'].lower(), base='SBMT-%s-REA' % R['d'],
              title='Marte → %s (%s) · REA' % (R['dn'], R['d']), kinds=['aviao'], var='REA')
@@ -361,14 +466,16 @@ for R in RET:
     R.update(o=pl, d='SBMT', dn=hr['dn'], kinds=[R['mode']], var='Volta',
              rid='%s-sbmt%s' % (pl.lower(), '-rea' if av else ''), base='%s-SBMT%s' % (pl, '-REA' if av else ('-REH' if pl in REH_ONLY else '-REH-REA')),
              title='%s (%s) → Marte · %s, volta' % (hr['dn'], pl, 'REA' if av else ('REH' if pl in REH_ONLY else 'REH + REA')))
+for R in NEW:
+    R.update(place=R['d'] if R['o'] == 'SBMT' else R['o'], title=R.get('title', ''))
 out = []
-for R in ROUTES + RET:
+for R in ROUTES + RET + NEW:
     d = R['d']; place = R['place']; mode = R['mode']
-    heli = next(r for r in HELI if r['o'] == 'SBMT' and r['d'] == place and r['id'] == 'sbmt-' + place.lower())
-    hp = heli['D']['pts'][-1]
+    heli = next((r for r in HELI if r['o'] == 'SBMT' and r['d'] == place and r['id'] == 'sbmt-' + place.lower()), None)
+    hp = heli['D']['pts'][-1] if heli else None
     pts = []
     for nm in R['seq']:
-        if nm == place: lat, lon, ref = hp['lat'], hp['lon'], (hp.get('coord') or '').split('(')[-1].rstrip(')') or 'ROTAER, ARP'
+        if hp and nm == place: lat, lon, ref = hp['lat'], hp['lon'], (hp.get('coord') or '').split('(')[-1].rstrip(')') or 'ROTAER, ARP'
         elif nm in PT: lat, lon, ref = PT[nm]
         else: lat, lon, ref = HP[nm]
         pts.append(dict(name=nm, lat=lat, lon=lon, coord='%s (%s)' % (fmtc(lat, lon), ref)))
@@ -379,6 +486,7 @@ for R in ROUTES + RET:
         key = a['name'] + '>' + b['name']
         if mode == 'heli' and 'H:' + key in L: info = dict(L['H:' + key])
         elif key in L: info = dict(L[key])
+        elif key in FROM_HELI and R in NEW: info = dict(FROM_HELI[key])
         else:
             x = DEST[b['name']]
             info = dict(via='DCT', alt=dct_alt(rm, x.get('alt', '')), freq=x['freq'], note=x['note'])
@@ -392,10 +500,10 @@ for R in ROUTES + RET:
     tot = sum(l['nm'] for l in legs); ete = tot / SPD * 60
     # câmeras: do conjunto conhecido, perto da rota (até 10 NM de um ponto) ou do destino (até 60 NM)
     cams = [c for c in pool.values() if min(nmd(c, p) for p in pts) <= 10 or nmd(c, pts[-1]) <= 25 or nmd(c, pts[0]) <= 25]
-    thr = [t for t in heli['D']['thr'] if t['ad'] in ('SBMT', place)]
+    thr = [t for ad in (R['o'], d) for t in ALLTHR.get(ad, {}).values()]
     dep = [p['n'] for p in pts if nmd(p, pts[0]) <= 12] or [1, 2]
     D = dict(pts=pts, thr=thr, cams=cams, dep=dep, arr=[len(pts)], dest=d)
-    rid = R['rid']; base = R['base']; lab = '%s-%s %s' % (R['o'], d, 'REA' if mode == 'aviao' else 'REH')
+    rid = R['rid']; base = R['base']; lab = '%s-%s %s' % (R['o'], d, base.split('-', 2)[2].replace('-', ' + ') if base.count('-') >= 2 else '')
     # GPX
     g = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">',
          '<metadata><name>%s</name><desc>%s Conferir NOTAM e publicações vigentes.</desc></metadata>' % (esc(lab), esc(R['sub'])), '<rte>', '<name>%s</name>' % esc(lab)]
@@ -431,8 +539,8 @@ for R in ROUTES + RET:
             l['n'], esc(l['a']), esc(l['b']), esc(l['via']), esc(l['alt']), l['rm'], ('%.1f' % l['nm']).replace('.', ','),
             '%d min' % round(l['ete']) if l['ete'] < 60 else '%d h %02d min' % divmod(round(l['ete']), 60), esc(l['freq']), '<div class=nt>%s</div>' % esc(l['note']) if l.get('note') else ''))
     conf = ['Altitudes dos trechos diretos (DCT) são sugestão pela regra de níveis VFR e pelo terreno; não são publicadas.',
-            'As frequências de APP fora da TMA-SP não aparecem nas páginas do ROTAER; confira na ERC antes do voo.',
-            'Com a pista 12 em uso em Marte a %s muda de portão (veja a nota da %s perna).' % (('saída', 'primeira') if R['o'] == 'SBMT' else ('entrada', 'penúltima'))]
+            'As frequências de APP fora da TMA-SP não aparecem nas páginas do ROTAER; confira na ERC antes do voo.']
+    if mode == 'aviao' and 'SBMT' in (R['o'], d): conf.append('Com a pista 12 em uso em Marte a %s muda de portão (veja a nota da %s perna).' % (('saída', 'primeira') if R['o'] == 'SBMT' else ('entrada', 'penúltima')))
     conf += R.get('conf', [])
     if d == 'SBRP': conf.append('Na REA ECHO a AIC desenha uma seta só para o sentido norte de MORATO até DOM PEDRO e outra de TRAVÉS AMPARO até LINDÓIA; usei a mesma faixa em cada trecho.')
     if d in ('SBBU', 'SBDN'): conf.append('PORTO FELIZ → CERQUILHO não tem altitude rotulada no sentido oeste; usei o teto de 5000 ft da área não controlada.')
@@ -443,8 +551,7 @@ for R in ROUTES + RET:
             'Rumo magnético calculado com a declinação do modelo WMM2025 para 2027. Tempos a %d kt sem vento. Este material é preparação: não substitui a consulta às publicações vigentes, NOTAM e o plano de voo.</footer>' % SPD)
     title = R['title']
     kpi = [dict(v='%s NM' % ('%.1f' % tot).replace('.', ','), l='distância total'), dict(v='%d min' % round(ete), l='a %d kt sem vento' % SPD), dict(v=str(len(legs)), l='pernas')]
-    on = 'Campo de Marte (SBMT)' if R['o'] == 'SBMT' else '%s (%s)' % (heli['dn'], R['o'])
-    dn = heli['dn'] if d != 'SBMT' else 'Campo de Marte'
+    on = R['o']; dn = d
     kml = ['<?xml version="1.0" encoding="UTF-8"?>', '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>%s</name>' % esc(lab),
            '<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>',
            '<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>' + ' '.join('%.6f,%.6f,0' % (q['lon'], q['lat']) for q in pts) + '</coordinates></LineString></Placemark>']

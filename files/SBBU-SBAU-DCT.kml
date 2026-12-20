@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBBU-SBAU DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-49.053889,-22.345000,0 -50.426389,-21.144167,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SBBU</name><description>sugestão 4500 ft (nível VFR para RM 334°) | RM 334 | 105.1 NM | Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO ARAÇATUBA 130,600 | Trecho sobre canavial e pasto. Concentração de pássaros perto da RWY 05 de SBAU.</description><Point><coordinates>-49.053889,-22.345000,0</coordinates></Point></Placemark>
+<Placemark><name>2. SBAU</name><description>Destino</description><Point><coordinates>-50.426389,-21.144167,0</coordinates></Point></Placemark>
+</Document></kml>

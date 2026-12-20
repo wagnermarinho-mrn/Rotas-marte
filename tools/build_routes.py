@@ -19,7 +19,6 @@ ROUTES = [
   dict(id='sbmt-sbau', src='Marte para Araçatuba (SBAU).html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['heli'], var='REH + REA CHARLIE (padrão)', gpx='nexatlas/SBMT-SBAU.gpx'),
   dict(id='sbmt-sbau-rea', src='aracatuba-rea/Marte para Araçatuba REA via PEDRAS 20-12.html', o='SBMT', d='SBAU', dn='Araçatuba', kinds=['aviao'], var='REA via PEDRAS', gpx='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.gpx', kml='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.kml', fpl='aracatuba-rea/SBMT-SBAU-REA-PEDRAS.fpl', dated='20/12/2026'),
   dict(id='sbmt-sbdn', src='Marte para Presidente Prudente (SBDN).html', o='SBMT', d='SBDN', dn='Presidente Prudente', kinds=['heli'], var='REH + REA, escala em Bauru', gpx='nexatlas/SBMT-SBDN.gpx'),
-  dict(id='siav-sdam', src='amarais/Briefing-Amarais-RNP16-REA.html', o='SIAV', d='SDAM', dn='Campinas, Amarais (RNP 16)', kinds=['aviao'], var='REA + RNP 16', gpx='amarais/HPARK-SDAM-REA-RNP16.gpx', kml='amarais/HPARK-SDAM-REA-RNP16.kml', fpl='amarais/HPARK-SDAM-REA-RNP16.fpl', dated='18/12/2026'),
 ]
 ORIGINS = {'SBMT': 'Campo de Marte (SBMT)', 'SIAV': 'Helipark, Carapicuíba (SIAV)'}
 
@@ -112,8 +111,56 @@ if os.path.exists('data/cams_extra.json'):
 json.dump(out, open('data/routes_heli.json', 'w', encoding='utf-8'), ensure_ascii=False)
 subprocess.run([sys.executable, '-I', 'tools/build_aviao.py'], check=True)
 out += json.load(open('data/aviao.json', encoding='utf-8'))
+_pool = {}
+for r in out:
+    for c in r['D']['cams']:
+        if c.get('lat') is not None: _pool.setdefault(c['url'], c)
+for c in (json.load(open('data/cams_extra.json', encoding='utf-8')) if os.path.exists('data/cams_extra.json') else []):
+    _pool[c['url']] = c
+for c in _pool.values():
+    for r in out:
+        P = r['D']['pts']
+        if c['url'] not in [x['url'] for x in r['D']['cams']] and min(_nm(c, q) for q in P) <= 15:
+            r['D']['cams'].append(c)
 
-# plano de voo semipreenchido (FPL BR / SIGMA): só os campos que não mudam; dados de aeronave e pessoas ficam em branco
+# câmeras: só as que ficam no corredor da rota (até 8 NM da linha) ou perto da partida e do destino (até 15 NM)
+def _seg(c, a, b):
+    k = math.cos(math.radians(c['lat']))
+    ax, ay, bx, by, cx, cy = a['lon'] * k, a['lat'], b['lon'] * k, b['lat'], c['lon'] * k, c['lat']
+    dx, dy = bx - ax, by - ay; t = 0 if dx == dy == 0 else max(0, min(1, ((cx - ax) * dx + (cy - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(cx - (ax + t * dx), cy - (ay + t * dy)) * 60
+for r in out:
+    P = r['D']['pts']
+    def _keep(c):
+        d = min(_seg(c, P[i], P[i + 1]) for i in range(len(P) - 1))
+        # dentro de São Paulo há câmeras demais: perto de Marte, só as que ficam a até 3 NM da linha da rota
+        lim = 3 if _nm(c, {'lat': -23.509, 'lon': -46.638}) <= 15 else 8
+        far = 5 if _nm(P[-1], {'lat': -23.509, 'lon': -46.638}) <= 15 else 15
+        return d <= lim or _nm(c, P[-1]) <= far or _nm(c, P[0]) <= 4
+    r['D']['cams'] = [c for c in r['D']['cams'] if _keep(c)]
+
+# nomes padronizados: código ICAO primeiro, depois o nome por extenso
+NAMES = {'SBMT': 'Campo de Marte', 'SDCO': 'Sorocaba', 'SDPW': 'Piracicaba', 'SBBU': 'Bauru', 'SBDN': 'Presidente Prudente',
+         'SBSR': 'São José do Rio Preto', 'SBAU': 'Araçatuba', 'SBRP': 'Ribeirão Preto', 'SDUB': 'Ubatuba',
+         'SDYH': 'Heliponto da PM, Campinas', 'SJCI': 'Heliponto da PM, São José dos Campos', 'SJRX': 'Heliponto da PM, Praia Grande',
+         'SDPM': 'Palácio dos Bandeirantes', 'SDZB': 'ICS Guarujá (heliponto)', 'SJDO': 'Maroum, Ilhabela (heliponto)'}
+def nm_(c): return '%s – %s' % (c, NAMES.get(c, c))
+def opt(r):
+    if r['kinds'] == ['dct']: return 'Direta (DCT)'
+    if r['kinds'] == ['aviao']: return 'REA'
+    vias = [(q.get('out') or {}).get('via', '') for q in r['D']['pts']]
+    return 'REH + REA' if any(v.startswith('REA') for v in vias) else 'REH'
+for r in out:
+    r['on'] = nm_(r['o']); r['dn'] = NAMES.get(r['d'], r['dn'])
+    r['title'] = '%s → %s · %s' % (nm_(r['o']), nm_(r['d']), opt(r))
+    r['opt'] = opt(r)
+    r['var'] = r['opt'] if r['id'] not in ('sbmt-sbau-rea',) else 'REA via PEDRAS'
+
+# plano de voo semipreenchido (ICA 100-11, edição em vigor desde 26/11/2026, Anexo II):
+# item 15: pontos fora de rota ATS por coordenadas de 11 caracteres, sem DCT entre duas coordenadas (1.2.6.3.2 e 1.2.6.3.3.2 b);
+#          nível VFR quando o voo segue as altitudes das REH/REA e não a tabela de níveis (1.2.6.2.6);
+#          mudança de nível num ponto: coordenada/velocidade+nível (1.2.6.3.4), quando o trecho direto segue a tabela de níveis;
+# item 18: RMK/ com os nomes dos corredores visuais (NOTA de 1.2.6.3.1 a) e a intenção de altitude ALT MAX ou ALT MIN REH/REA (NOTA de 1.2.6.2.6).
 import re, unicodedata
 def _up(t):
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().upper()
@@ -123,17 +170,34 @@ def _co(q):
     d1, m1 = divmod(round(la * 60), 60); d2, m2 = divmod(round(lo * 60), 60)
     return '%02d%02d%s%03d%02d%s' % (d1, m1, 'S' if q['lat'] < 0 else 'N', d2, m2, 'W' if q['lon'] < 0 else 'E')
 def _fpl(P):
-    vias, alts = [], []
-    for q in P[:-1]:
+    groups = []  # [['REH', ['MARTE', 'CASTELO']], ['REA', ['CHARLIE']]]
+    lv = []
+    for i, q in enumerate(P[:-1]):
         o = q.get('out') or {}
         v = re.split(r'  +', _up(o.get('via', '')))[0].strip()
-        if re.match(r'^(REH|REA) ', v) and (not vias or vias[-1] != v): vias.append(v)
-        if 'conforme' not in o.get('alt', ''): alts += [int(x) for x in re.findall(r'(\d{4,5}) ?ft', o.get('alt', ''))]
-    mid = P[1:-1]
-    rota = ' '.join('DCT ' + _co(q) for q in mid) + (' DCT' if mid else 'DCT')
-    rmk = 'RMK/VFR' + (' SAIDA ' + _up(P[1]['name']) if P[0]['name'] == 'SBMT' and len(P) > 2 else '') + (' VIA ' + ' '.join(vias) if vias else ' DCT') + (' ENTRADA ' + _up(P[-2]['name']) if P[-1]['name'] == 'SBMT' and len(P) > 2 else '')
-    if alts: rmk += ' ALT PREVISTA ' + ('%dFT' % min(alts) if min(alts) == max(alts) else '%dFT A %dFT' % (min(alts), max(alts)))
-    return dict(dep=P[0]['name'], dest=P[-1]['name'], route=rota, rmk=rmk, nm=round(sum((q.get('out') or {}).get('nm', 0) for q in P[:-1]), 1))
+        m = re.match(r'^(REH|REA) ([A-Z]+(?: SUL| NORTE)?)', v)
+        if m:
+            nm = m.group(2)
+            if groups and groups[-1][0] == m.group(1):
+                if nm not in groups[-1][1]: groups[-1][1].append(nm)
+            else: groups.append([m.group(1), [nm]])
+            lv.append('VFR')
+        else:
+            a = re.search(r'sugest[aã]o (\d{4,5}) ft', o.get('alt', ''))
+            lv.append('F%03d' % (int(a.group(1)) // 100) if o.get('via') == 'DCT' and a and o.get('nm', 0) >= 20 else None)
+    # trechos sem nível próprio (portões, circuito, DCT curto) herdam o nível do trecho vizinho
+    cur = next((x for x in lv if x), 'VFR')
+    for i in range(len(lv)):
+        if lv[i]: cur = lv[i]
+        else: lv[i] = cur
+    start = lv[0]; toks = []; last = start
+    for i in range(1, len(P) - 1):
+        c = _co(P[i]); ch = lv[i] if lv[i] != last else None; last = lv[i]
+        if toks and toks[-1]['c'] == c and not ch: continue
+        toks.append(dict(c=c, lvl=ch))
+    corr = ' '.join(g[0] + ' ' + ' '.join(g[1]) for g in groups)
+    return dict(dep=P[0]['name'], dest=P[-1]['name'], toks=toks, start=start, corr=corr, alt=sorted({g[0] for g in groups}),
+                nm=round(sum((q.get('out') or {}).get('nm', 0) for q in P[:-1]), 1))
 for r in out:
     P = r['D']['pts']; cut = [i for i, q in enumerate(P) if 0 < i < len(P) - 1 and re.match(r'^S[A-Z]{3}$', q['name'])]
     segs, a = [], 0

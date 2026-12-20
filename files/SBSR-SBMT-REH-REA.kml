@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBSR-SBMT REH</name>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBSR-SBMT REH + REA</name>
 <Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
 <Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-49.406944,-20.817222,0 -47.573611,-22.824722,0 -47.498889,-22.996111,0 -47.298056,-23.266667,0 -47.131389,-23.306389,0 -46.999444,-23.396389,0 -46.876667,-23.505000,0 -46.821389,-23.508889,0 -46.750278,-23.526111,0 -46.726111,-23.514444,0 -46.670833,-23.524722,0 -46.664444,-23.526667,0 -46.637500,-23.509167,0</coordinates></LineString></Placemark>
 <Placemark><name>1. SBSR</name><description>sugestão 5500 ft (nível VFR para RM 162°); 6500 ft se o teto deixar, por causa da Serra de Itaqueri; abaixo de 5000 ft ao entrar sob a TMA-SP | RM 162 | 158.0 NM | RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400 | Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.</description><Point><coordinates>-49.406944,-20.817222,0</coordinates></Point></Placemark>

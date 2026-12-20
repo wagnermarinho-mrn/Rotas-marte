@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612191950">
+<link rel="stylesheet" href="style.css?v=202612201200">
 </head>
 <body>
 <header>
  <div class="wrap">
   <h1>Rotas saindo de Marte</h1>
+  <nav class="tabs" aria-label="Abas"><a href="#" data-t="rotas" aria-current="page">Rotas</a><a href="#litoral" data-t="litoral" aria-current="false">Câmeras Litoral</a></nav>
   <p class="lead">Escolha a partida, o destino e o tipo de rota. Só aparecem as rotas que já foram traçadas.</p>
   <form id="pick" class="pick" onsubmit="return false">
    <label>Partida<select id="selO"></select></label>
@@ -70,7 +71,7 @@
   <h2>Windy</h2>
   <div class="views" id="wOv" role="group" aria-label="Camada do Windy"></div>
   <div class="windy"><iframe id="windy" title="Mapa do Windy" loading="lazy" allowfullscreen></iframe></div>
-  <p class="nt">Modelo ECMWF, vento em nós. Toque no mapa do Windy para ver a previsão hora a hora de qualquer ponto. <a id="windyLink" target="_blank" rel="noopener">Abrir no Windy</a> · <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Radar e satélite na REDEMET</a></p>
+  <p class="nt"><span id="wCap">Vento em nós, modelo ECMWF.</span> O Windy não deixa desenhar a rota dentro do mapa dele: use o mapa de satélite acima para ver o traçado. Toque no mapa do Windy para ver a previsão hora a hora de qualquer ponto. <a id="windyLink" target="_blank" rel="noopener">Abrir no Windy</a> · <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Radar e satélite na REDEMET</a></p>
  </section>
 
  <section id="sNotam">
@@ -85,24 +86,37 @@
  </section>
  <section id="sCams">
   <h2>Câmeras ao vivo</h2>
-  <p class="nt">Câmeras de terceiros, na ordem da rota. Toque no nome para abrir a câmera no site dela.</p>
+  <p class="nt">Câmeras de terceiros, na ordem da rota, só as que ficam perto do trajeto. Toque no nome para abrir a câmera no site dela e confira lá a hora da imagem: a câmera mostra o céu, não mede o teto.</p>
   <div id="cams"></div>
  </section>
  <section id="sFpl">
   <h2>Plano de voo semipreenchido</h2>
-  <p class="nt">Campos que não mudam nesta rota, prontos para copiar no FPL BR (SIGMA). A velocidade e o EET seguem a velocidade escolhida no topo.</p>
+  <p class="nt">Campos que não mudam nesta rota, no formato da ICA 100-11 (em vigor desde 26/11/2026), prontos para copiar no FPL BR (SIGMA). A velocidade e o EET seguem a velocidade escolhida no topo.</p>
+  <div class="fplopt"><label>Intenção de altitude nas REH e REA <select id="fAlt"><option value="MAX">ALT MAX</option><option value="MIN">ALT MIN</option></select></label>
+   <label class="chk"><input type="checkbox" id="fSegp"> Operação de segurança pública (STS/HUM e RMK/SEGP)</label></div>
   <div id="fpl"></div>
+ </section>
+</main>
+
+<main class="wrap" id="litoral" hidden>
+ <section>
+  <h2>Câmeras do Litoral e da Serra</h2>
+  <p class="nt">Câmeras ao vivo de terceiros, do litoral norte ao sul de São Paulo e da Serra do Mar. Servem para ver o tempo; não medem teto. Confira a hora da imagem no site de cada câmera.</p>
+  <div id="litList"></div>
  </section>
 </main>
 
 <footer class="wrap site">
  <p><b>Material de preparação, não oficial.</b> Não substitui as publicações vigentes do DECEA (AIC, ROTAER, cartas), a consulta de NOTAM e meteorologia oficial nem o plano de voo. Câmeras e dados ao vivo são de terceiros e podem sair do ar sem aviso.</p>
- <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. Meteorologia: REDEMET/DECEA (METAR e TAF) e Windy. Rotas atualizadas em <span id="upd">19/12/2026</span>.</p>
+ <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. METAR e TAF: a fonte de cada mensagem aparece ao lado dela (REDEMET/DECEA ou aviationweather.gov). Previsão: Windy. Rotas atualizadas em <span id="upd">20/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612191950"></script>
-<script src="data/stations.js?v=202612191950"></script>
+<script src="data/routes.js?v=202612201200"></script>
+<script src="data/litoral.js?v=202612201200"></script>
+<script src="data/minima.js?v=202612201200"></script>
+<script src="data/notam.js?v=202612201200"></script>
+<script src="data/stations.js?v=202612201200"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612191950"></script>
+<script src="app.js?v=202612201200"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBBU-SBDN DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-49.053889,-22.345000,0 -51.424444,-22.175000,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SBBU</name><description>sugestão 4500 ft | RM 295 | 132.1 NM | Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450 | Abastecimento em SBBU antes deste trecho.</description><Point><coordinates>-49.053889,-22.345000,0</coordinates></Point></Placemark>
+<Placemark><name>2. SBDN</name><description>Destino</description><Point><coordinates>-51.424444,-22.175000,0</coordinates></Point></Placemark>
+</Document></kml>

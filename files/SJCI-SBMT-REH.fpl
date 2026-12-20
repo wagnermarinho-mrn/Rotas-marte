@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-19T19:28:22Z</created>
+<created>2026-12-20T11:12:26Z</created>
 <waypoint-table>
 <waypoint><identifier>SJCI</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.194444</lat><lon>-45.874167</lon><comment>SJCI</comment></waypoint>
 <waypoint><identifier>UNIP</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.258333</lat><lon>-45.945833</lon><comment>UNIP</comment></waypoint>

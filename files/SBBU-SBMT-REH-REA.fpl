@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
-<created>2026-12-19T19:28:22Z</created>
+<created>2026-12-20T11:12:26Z</created>
 <waypoint-table>
 <waypoint><identifier>SBBU</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-22.345000</lat><lon>-49.053889</lon><comment>SBBU</comment></waypoint>
 <waypoint><identifier>ITU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.266667</lat><lon>-47.298056</lon><comment>ITU</comment></waypoint>
@@ -14,7 +14,7 @@
 <waypoint><identifier>MEMOR</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526667</lat><lon>-46.664444</lon><comment>MEMORIAL</comment></waypoint>
 <waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
 </waypoint-table>
-<route><route-name>SBBU-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route><route-name>SBBU-SBMT REH + REA</route-name><flight-plan-index>1</flight-plan-index>
 <route-point><waypoint-identifier>SBBU</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
 <route-point><waypoint-identifier>ITU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
 <route-point><waypoint-identifier>CABRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>

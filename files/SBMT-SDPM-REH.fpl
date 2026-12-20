@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-20T11:12:26Z</created>
+<waypoint-table>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+<waypoint><identifier>ESTAD</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.512778</lat><lon>-46.671667</lon><comment>ESTADÃO</comment></waypoint>
+<waypoint><identifier>MARCO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.514444</lat><lon>-46.726111</lon><comment>MARCO ZERO</comment></waypoint>
+<waypoint><identifier>CEBOL</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.526111</lat><lon>-46.750278</lon><comment>CEBOLÃO</comment></waypoint>
+<waypoint><identifier>PONTE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.545833</lat><lon>-46.734722</lon><comment>PONTE JAGUARÉ</comment></waypoint>
+<waypoint><identifier>PONT1</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.612778</lat><lon>-46.699444</lon><comment>PONTE ESTAIADA</comment></waypoint>
+<waypoint><identifier>AVENI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.611667</lat><lon>-46.712778</lon><comment>AVENIDA MORUMBI</comment></waypoint>
+<waypoint><identifier>SDPM</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.600556</lat><lon>-46.713056</lon><comment>SDPM</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBMT-SDPM REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ESTAD</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MARCO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>CEBOL</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PONTE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PONT1</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>AVENI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SDPM</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

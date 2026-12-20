@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-20T11:12:26Z</created>
+<waypoint-table>
+<waypoint><identifier>SDZB</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.985556</lat><lon>-46.284444</lon><comment>SDZB</comment></waypoint>
+<waypoint><identifier>PEDAG</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.789167</lat><lon>-46.519722</lon><comment>PEDÁGIO ANCHIETA</comment></waypoint>
+<waypoint><identifier>TREVO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.763611</lat><lon>-46.534167</lon><comment>TREVO ANCHIETA</comment></waypoint>
+<waypoint><identifier>MERCE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.666111</lat><lon>-46.573333</lon><comment>MERCEDES</comment></waypoint>
+<waypoint><identifier>ESTAC</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.637500</lat><lon>-46.535000</lon><comment>ESTAÇÃO SALADINO</comment></waypoint>
+<waypoint><identifier>UTING</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.624167</lat><lon>-46.541389</lon><comment>UTINGA</comment></waypoint>
+<waypoint><identifier>BARTI</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.610556</lat><lon>-46.560556</lon><comment>BARTIRA</comment></waypoint>
+<waypoint><identifier>VDGDE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.586667</lat><lon>-46.598056</lon><comment>VD GDE SÃO PAULO</comment></waypoint>
+<waypoint><identifier>VDSAO</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.567222</lat><lon>-46.603889</lon><comment>VD SÃO CARLOS</comment></waypoint>
+<waypoint><identifier>ALCAN</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.552778</lat><lon>-46.611389</lon><comment>ALCÂNTARA MACHADO</comment></waypoint>
+<waypoint><identifier>BRAS</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.545000</lat><lon>-46.616389</lon><comment>BRÁS</comment></waypoint>
+<waypoint><identifier>LUZ</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.535000</lat><lon>-46.635278</lon><comment>LUZ</comment></waypoint>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+</waypoint-table>
+<route><route-name>SDZB-SBMT REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SDZB</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PEDAG</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>TREVO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MERCE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ESTAC</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>UTING</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>BARTI</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VDGDE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VDSAO</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>ALCAN</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>BRAS</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>LUZ</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

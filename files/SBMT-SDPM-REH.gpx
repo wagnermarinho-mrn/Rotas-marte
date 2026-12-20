@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SDPM REH</name><desc>REH MARTE, PINHEIROS e MORUMBI, saída pelo portão ESTADÃO. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SDPM REH</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>3100 ft (VAC de Marte)</desc></rtept>
+<rtept lat="-23.512778" lon="-46.671667"><name>P01 ESTADÃO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.514444" lon="-46.726111"><name>P02 MARCO ZERO</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.526111" lon="-46.750278"><name>P03 CEBOLÃO</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.545833" lon="-46.734722"><name>P04 PONTE JAGUARÉ</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.612778" lon="-46.699444"><name>P05 PONTE ESTAIADA</name><desc>máx 3500 / mín 3400 ft</desc></rtept>
+<rtept lat="-23.611667" lon="-46.712778"><name>P06 AVENIDA MORUMBI</name><desc>conforme CONTROLE HELICÓPTERO; até 3100 ft num raio de 5 km do heliponto (ROTAER)</desc></rtept>
+<rtept lat="-23.600556" lon="-46.713056"><name>SDPM</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

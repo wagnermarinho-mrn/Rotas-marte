@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SDPW-SBMT REH</name><desc>Volta: REA HOTEL até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SDPW-SBMT REH + REA</name><desc>Volta: REA HOTEL até ITU, REA CHARLIE até CABREÚVA e REH TIETÊ, CASTELO e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
-<name>SDPW-SBMT REH</name>
+<name>SDPW-SBMT REH + REA</name>
 <rtept lat="-22.710556" lon="-47.619444"><name>SDPW</name><desc>conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft</desc></rtept>
 <rtept lat="-22.824722" lon="-47.573611"><name>P01 PEDRAS</name><desc>máx 4500 / mín 3200 ft (AIC: 179°)</desc></rtept>
 <rtept lat="-22.996111" lon="-47.498889"><name>P02 CAPIVARI</name><desc>máx 4500 / mín 3200 ft (AIC: 167°)</desc></rtept>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SJDO-SBMT REA</name><desc>Volta direta até a REPRESA PARAIBUNA e pela REA ROMEO, entrada leste de Marte pelo portão COMETA. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SJDO-SBMT REA</name>
+<rtept lat="-23.821944" lon="-45.371389"><name>SJDO</name><desc>sugestão 5500 ft (nível VFR para RM 002°); chegue na REPRESA PARAIBUNA entre 4600 e 6000 ft (faixa da REA ROMEO)</desc></rtept>
+<rtept lat="-23.526944" lon="-45.487222"><name>P01 REPRESA PARAIBUNA</name><desc>máx 6000 / mín 4600 ft</desc></rtept>
+<rtept lat="-23.530556" lon="-45.846111"><name>P02 SALESÓPOLIS</name><desc>máx 5000 / mín 4100 ft (AIC: 282°)</desc></rtept>
+<rtept lat="-23.594444" lon="-46.263333"><name>P03 REPRESA SUZANO</name><desc>máx 5000 / mín 3700 ft (AIC: 304°)</desc></rtept>
+<rtept lat="-23.577500" lon="-46.346667"><name>P04 RODOANEL NORTE</name><desc>máx 4000 / mín 3700 ft (AIC: 309°)</desc></rtept>
+<rtept lat="-23.542500" lon="-46.465556"><name>P05 ITAQUERA</name><desc>conforme APP-SP e TORRE MARTE</desc></rtept>
+<rtept lat="-23.517778" lon="-46.577778"><name>P06 COMETA</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

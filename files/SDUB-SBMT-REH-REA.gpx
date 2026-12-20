@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
-<metadata><name>SDUB-SBMT REH</name><desc>Volta pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<metadata><name>SDUB-SBMT REH + REA</name><desc>Volta pelas REA UNIFORM, TANGO e BRAVO e pelas REH SENNA, CAMPOS, SUZANO, RADIAL e MARTE. Conferir NOTAM e publicações vigentes.</desc></metadata>
 <rte>
-<name>SDUB-SBMT REH</name>
+<name>SDUB-SBMT REH + REA</name>
 <rtept lat="-23.441389" lon="-45.076111"><name>SDUB</name><desc>suba sobre o mar; chegar em ILHA ANCHIETA entre 4800 e 5300 ft</desc></rtept>
 <rtept lat="-23.521944" lon="-45.082222"><name>P01 ILHA ANCHIETA</name><desc>máx 5300 / mín 4800 ft (AIC: 325°)</desc></rtept>
 <rtept lat="-23.266389" lon="-45.504722"><name>P02 REDENÇÃO</name><desc>máx 4300 / mín 4100 ft (AIC: 251°)</desc></rtept>

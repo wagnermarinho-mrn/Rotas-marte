@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBBU-SBSR DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-49.053889,-22.345000,0 -49.406944,-20.817222,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SBBU</name><description>sugestão 5500 ft (nível VFR para RM 009°) | RM 009 | 93.8 NM | Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO RIO PRETO 130,850 | Entrada no circuito pelo portão da VAC de SBSR.</description><Point><coordinates>-49.053889,-22.345000,0</coordinates></Point></Placemark>
+<Placemark><name>2. SBSR</name><description>Destino</description><Point><coordinates>-49.406944,-20.817222,0</coordinates></Point></Placemark>
+</Document></kml>

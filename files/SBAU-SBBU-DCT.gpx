@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBAU-SBBU DCT</name><desc>Rota direta (DCT) de volta a Bauru: não há REH nem REA neste trecho. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBAU-SBBU DCT</name>
+<rtept lat="-21.144167" lon="-50.426389"><name>SBAU</name><desc>sugestão 5500 ft (nível VFR para RM 155°)</desc></rtept>
+<rtept lat="-22.345000" lon="-49.053889"><name>SBBU</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

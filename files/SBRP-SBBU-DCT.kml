@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBRP-SBBU DCT</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-47.776667,-21.136389,0 -49.053889,-22.345000,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SBRP</name><description>sugestão 4500 ft (nível VFR para RM 246°) | RM 246 | 101.7 NM | Saída: TORRE RIBEIRÃO 118,000; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300 | Saída conforme a VAC de SBRP. Cuesta de Analândia perto da rota (cerca de 3300 ft, aproximado).</description><Point><coordinates>-47.776667,-21.136389,0</coordinates></Point></Placemark>
+<Placemark><name>2. SBBU</name><description>Destino</description><Point><coordinates>-49.053889,-22.345000,0</coordinates></Point></Placemark>
+</Document></kml>

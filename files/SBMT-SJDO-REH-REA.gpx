@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SJDO REH + REA</name><desc>REH até Guararema, REA BRAVO e TANGO até Paraibuna, depois direto pela Tamoios até Ilhabela. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SJDO REH + REA</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TWR</desc></rtept>
+<rtept lat="-23.520556" lon="-46.618611"><name>P01 PORTUGUESA</name><desc>3200 ft</desc></rtept>
+<rtept lat="-23.545000" lon="-46.616389"><name>P02 BRÁS</name><desc>3300 ft</desc></rtept>
+<rtept lat="-23.538889" lon="-46.576111"><name>P03 SHOPPING TATUAPÉ</name><desc>3300 ft (sem rótulo no sentido leste; repeti o do trecho anterior)</desc></rtept>
+<rtept lat="-23.535000" lon="-46.548333"><name>P04 ELEVADO ARICANDUVA</name><desc>3100 ft</desc></rtept>
+<rtept lat="-23.542500" lon="-46.465556"><name>P05 ITAQUERA</name><desc>3300 ft (AIC: 108°)</desc></rtept>
+<rtept lat="-23.538611" lon="-46.390000"><name>P06 FÁBRICA FERRAZ</name><desc>3400 ft</desc></rtept>
+<rtept lat="-23.534167" lon="-46.308056"><name>P07 SUZANO</name><desc>máx 3500 / mín 3400 ft (AIC: 048°)</desc></rtept>
+<rtept lat="-23.440833" lon="-46.257222"><name>P08 GM</name><desc>máx 3500 / mín 3300 ft</desc></rtept>
+<rtept lat="-23.384167" lon="-46.153889"><name>P09 PEDÁGIO SENNA</name><desc>sugestão 3500 ft (não publicada)</desc></rtept>
+<rtept lat="-23.413889" lon="-46.037222"><name>P10 GUARAREMA</name><desc>sem rótulo no sentido leste; no sentido oeste a AIC dá máx 4500 / mín 3500 ft (AIC: 145°)</desc></rtept>
+<rtept lat="-23.530556" lon="-45.846111"><name>P11 SALESÓPOLIS</name><desc>máx 4300 / mín 4100 ft (AIC: 071°)</desc></rtept>
+<rtept lat="-23.388333" lon="-45.662500"><name>P12 PARAIBUNA</name><desc>sugestão 5500 ft (nível VFR para RM 171°); chegue sobre o mar abaixo das nuvens antes de cruzar o canal</desc></rtept>
+<rtept lat="-23.821944" lon="-45.371389"><name>SJDO</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

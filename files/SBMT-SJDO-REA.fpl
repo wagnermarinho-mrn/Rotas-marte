@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-20T11:12:26Z</created>
+<waypoint-table>
+<waypoint><identifier>SBMT</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.509167</lat><lon>-46.637500</lon><comment>SBMT</comment></waypoint>
+<waypoint><identifier>DUTRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.529167</lat><lon>-46.590833</lon><comment>DUTRA</comment></waypoint>
+<waypoint><identifier>PARQU</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.587778</lat><lon>-46.489722</lon><comment>PARQUE DO CARMO</comment></waypoint>
+<waypoint><identifier>RODOA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.622500</lat><lon>-46.367500</lon><comment>RODOANEL SUL</comment></waypoint>
+<waypoint><identifier>PALME</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.643056</lat><lon>-46.310833</lon><comment>PALMEIRAS</comment></waypoint>
+<waypoint><identifier>MOGIB</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.647778</lat><lon>-46.117222</lon><comment>MOGI BERTIOGA</comment></waypoint>
+<waypoint><identifier>REPRE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.654167</lat><lon>-45.823333</lon><comment>REPRESA RIBEIRÃO</comment></waypoint>
+<waypoint><identifier>USINA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.660833</lat><lon>-45.491667</lon><comment>USINA CARAGUÁ</comment></waypoint>
+<waypoint><identifier>SJDO</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.821944</lat><lon>-45.371389</lon><comment>SJDO</comment></waypoint>
+</waypoint-table>
+<route><route-name>SBMT-SJDO REA</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>SBMT</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>DUTRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PARQU</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RODOA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>PALME</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MOGIB</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>REPRE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>USINA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SJDO</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

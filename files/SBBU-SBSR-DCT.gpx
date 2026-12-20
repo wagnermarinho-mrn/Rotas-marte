@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBBU-SBSR DCT</name><desc>Rota direta (DCT): não há REH nem REA neste trecho. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBBU-SBSR DCT</name>
+<rtept lat="-22.345000" lon="-49.053889"><name>SBBU</name><desc>sugestão 5500 ft (nível VFR para RM 009°)</desc></rtept>
+<rtept lat="-20.817222" lon="-49.406944"><name>SBSR</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Rotas Marte" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBMT-SJDO REA</name><desc>REA QUEBEC, saída leste de Marte pelo portão DUTRA, até USINA CARAGUÁ, depois direto até Ilhabela. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBMT-SJDO REA</name>
+<rtept lat="-23.509167" lon="-46.637500"><name>SBMT</name><desc>conforme VAC e TORRE MARTE</desc></rtept>
+<rtept lat="-23.529167" lon="-46.590833"><name>P01 DUTRA</name><desc>conforme TORRE MARTE e APP-SP</desc></rtept>
+<rtept lat="-23.587778" lon="-46.489722"><name>P02 PARQUE DO CARMO</name><desc>máx 5000 / mín 4100 ft (AIC: 130°)</desc></rtept>
+<rtept lat="-23.622500" lon="-46.367500"><name>P03 RODOANEL SUL</name><desc>máx 5000 / mín 4100 ft</desc></rtept>
+<rtept lat="-23.643056" lon="-46.310833"><name>P04 PALMEIRAS</name><desc>máx 5000 / mín 4100 ft (AIC: 113°)</desc></rtept>
+<rtept lat="-23.647778" lon="-46.117222"><name>P05 MOGI BERTIOGA</name><desc>máx 5000 / mín 4700 ft</desc></rtept>
+<rtept lat="-23.654167" lon="-45.823333"><name>P06 REPRESA RIBEIRÃO</name><desc>máx 7500 / mín 4700 ft</desc></rtept>
+<rtept lat="-23.660833" lon="-45.491667"><name>P07 USINA CARAGUÁ</name><desc>sugestão 5500 ft (nível VFR para RM 168°); desça sobre Caraguatatuba e o canal de São Sebastião</desc></rtept>
+<rtept lat="-23.821944" lon="-45.371389"><name>SJDO</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>
