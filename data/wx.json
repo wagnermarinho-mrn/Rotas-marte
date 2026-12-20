@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T21:40:23Z",
+"updated": "2026-12-20T21:50:21Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -93,8 +93,8 @@
 },
 "SBML": {
 "icaoId": "SBML",
-"rawOb": "METAR SBML 202100Z 30012KT 8000 -TSRA FEW020CB BKN030 BKN100 24/21 Q1016",
-"obsTime": 1797800400,
+"rawOb": "SPECI SBML 202145Z 24008KT 9999 SCT030 BKN100 26/21 Q1015 RETS",
+"obsTime": 1797803100,
 "src": "REDEMET"
 }
 },
