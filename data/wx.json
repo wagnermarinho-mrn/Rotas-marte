@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T19:10:22Z",
+"updated": "2026-12-20T19:20:33Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -216,8 +216,7 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
-"AWC metar: HTTPError HTTP Error 502: Bad Gateway"
+"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
