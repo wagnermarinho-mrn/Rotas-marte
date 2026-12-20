@@ -2,7 +2,7 @@
 const R = window.ROUTES || [], CAMS = window.CAMS || {}, ST = window.STATIONS || [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fm = m => { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+const fm = m => { if (m > 0 && m < 0.5) return 'menos de 1 min'; m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
 const nm1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
 const rad = d => d * Math.PI / 180;
 const dist = (a, b) => { const la1 = rad(a.lat), la2 = rad(b.lat), dl = rad(b.lon - a.lon), dp = la2 - la1; const h = Math.sin(dp / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dl / 2) ** 2; return 2 * 3440.065 * Math.asin(Math.sqrt(h)); };
@@ -155,7 +155,9 @@ $('mapbox').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.pr
 function renderCams(r) {
   const P = r.D.pts, A = P[0], B = P[P.length - 1];
   const g = { o: [], t: [], d: [] };
-  r.D.cams.forEach(c => { const da = dist(c, A), db = dist(c, B); (da <= 12 ? g.o : db <= 15 ? g.d : g.t).push(c); });
+  let T = 0; for (let i = 1; i < P.length; i++) T += dist(P[i - 1], P[i]);
+  const ro = Math.min(12, T * 0.35), rd = Math.min(15, T * 0.35);
+  r.D.cams.forEach(c => { const da = dist(c, A), db = dist(c, B); (da <= ro && da <= db ? g.o : db <= rd ? g.d : g.t).push(c); });
   const along = c => { let best = 0, bd = 1e9; P.forEach((p, j) => { const d = dist(c, p); if (d < bd) { bd = d; best = j; } }); return best; };
   g.t.sort((a, b) => along(a) - along(b));
   const names = { o: 'Origem: ' + P[0].name, t: 'Trajeto', d: 'Destino: ' + r.d };
