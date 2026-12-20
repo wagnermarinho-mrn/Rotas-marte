@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T16:00:30Z",
+"updated": "2026-12-20T16:10:21Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -15,8 +15,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 201500Z 30006KT 9999 SCT030 28/21 Q1013",
-"obsTime": 1797778800,
+"rawOb": "METAR SBJH 201600Z 30009KT 9999 SCT035 29/20 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBKP": {
@@ -63,8 +63,8 @@
 },
 "SBBU": {
 "icaoId": "SBBU",
-"rawOb": "METAR SBBU 201500Z 30010KT 9999 FEW030 31/24 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBBU 201600Z 29009KT 9999 SCT040 32/23 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBDN": {
@@ -75,8 +75,8 @@
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawOb": "METAR SBRP 201500Z 34007KT CAVOK 31/20 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBRP 201600Z 33010KT 9999 FEW030 31/22 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBSR": {
@@ -216,8 +216,7 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
-"AWC metar: HTTPError HTTP Error 502: Bad Gateway"
+"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
