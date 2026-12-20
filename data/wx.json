@@ -1,15 +1,9 @@
 {
-"updated": "2026-12-20T11:13:47Z",
+"updated": "2026-12-20T11:56:56Z",
 "metar": {
-"SBGR": {
-"icaoId": "SBGR",
-"rawOb": "METAR SBGR 201100Z 32005KT CAVOK 24/19 Q1019",
-"obsTime": 1797764400,
-"src": "aviationweather.gov"
-},
-"SBRP": {
-"icaoId": "SBRP",
-"rawOb": "METAR SBRP 201100Z 12003KT CAVOK 24/21 Q1018",
+"SBKP": {
+"icaoId": "SBKP",
+"rawOb": "METAR SBKP 201100Z 01007KT CAVOK 24/20 Q1018",
 "obsTime": 1797764400,
 "src": "aviationweather.gov"
 },
@@ -61,9 +55,15 @@
 "obsTime": 1797764400,
 "src": "aviationweather.gov"
 },
-"SBKP": {
-"icaoId": "SBKP",
-"rawOb": "METAR SBKP 201100Z 01007KT CAVOK 24/20 Q1018",
+"SBRP": {
+"icaoId": "SBRP",
+"rawOb": "METAR SBRP 201100Z 12003KT CAVOK 24/21 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBGR": {
+"icaoId": "SBGR",
+"rawOb": "METAR SBGR 201100Z 32005KT CAVOK 24/19 Q1019",
 "obsTime": 1797764400,
 "src": "aviationweather.gov"
 }
@@ -114,12 +114,16 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"ac563f6cb97cc924a2e9972f283b2543\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"34d4e3462995ce5faa8acd5fd9cbd555\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"03bb2476c6860675688ca81d88960b68\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c99ea250533d6c6450434a3d32a5bb38\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"ce4d0358934b333cf203c4633afefc4e\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"a203ef44083c3679ae5edf2c8121ee50\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"f9a185093830533a2cf0ce06ca82aa0b\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"b5d165243ca63c174bd4b06ce7f6d225\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"181d11074d8e787f9dd90a035bde4063\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"dbd1b0104fc20b408469e037ce8c2876\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"afb7c476d700572a31197c462ab85577\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"25dc1078da14557c7e369d55fb8cab48\"\\n}'",
+"REDEMET teste sem chave: 401 '{ \"message\":\"No API key found in request\", \"request_id\":\"737c72596eb0a12aea3dcb58ba850803\" }'",
+"REDEMET teste chave falsa no cabeçalho: 401 '{ \"message\":\"Invalid authentication credentials\", \"request_id\":\"08b2dc74b46fae35d570c23d67a48b43\" }'",
+"REDEMET teste chave no endereço (api_key): 401 '{ \"message\":\"Invalid authentication credentials\", \"request_id\":\"309ccd5890761e28396d2b2a2b56087f\" }'",
+"REDEMET teste chave no cabeçalho apikey: 401 '{ \"message\":\"Invalid authentication credentials\", \"request_id\":\"48d1c12fd276b747980aa51433317b34\" }'",
 "REDEMET consulta metar SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBAQ,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
