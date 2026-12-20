@@ -98,13 +98,6 @@
   "note": "Descida da serra para Ubatuba; no menu do site aparece como km 81. Posição aproximada."
  },
  {
-  "name": "Ilhabela, Praia do Curral (Baltic Live Cam)",
-  "url": "https://balticlivecam.com/cameras/brazil/ilhabela/praia-do-curral",
-  "lat": -23.862,
-  "lon": -45.428,
-  "note": "Cerca de 4 NM ao sul do SJDO. Não consegui confirmar se a transmissão estava no ar em 20/12/2026. Posição aproximada."
- },
- {
   "name": "Congonhas, câmeras ao vivo do aeroporto (YouTube, Golf Oscar Romeo)",
   "url": "https://www.youtube.com/channel/UCbpmfj2g2tYuBezI2kEDhsg/streams",
   "lat": -23.626,
@@ -117,5 +110,12 @@
   "lat": -23.525,
   "lon": -46.667,
   "note": "Olha para Pinheiros e o Morumbi, na direção do SDPM e da REH PINHEIROS. No ar em 20/12/2026. Posição aproximada."
+ },
+ {
+  "name": "Litoral Norte, câmeras de Ilhabela, São Sebastião e da balsa (YouTube, Caraguá Urgente)",
+  "url": "https://www.youtube.com/@CaraguaUrgente/streams",
+  "lat": -23.805,
+  "lon": -45.4,
+  "note": "Transmissões em alguns horários do dia, não 24 h; a última foi na noite de 19/12/2026. Mostra o canal de São Sebastião, perto do SJDO. Abra a transmissão mais recente."
  }
 ]
