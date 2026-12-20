@@ -1,16 +1,16 @@
 {
-"updated": "2026-12-20T15:50:33Z",
+"updated": "2026-12-20T16:00:30Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
-"rawOb": "METAR SBGR 201500Z 30015KT 9999 SCT040 31/21 Q1018",
-"obsTime": 1797778800,
+"rawOb": "METAR SBGR 201600Z 28015KT 9999 SCT040 31/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBJD": {
 "icaoId": "SBJD",
-"rawOb": "METAR SBJD 201500Z 32005KT 180V350 9999 BKN037 29/22 Q1018",
-"obsTime": 1797778800,
+"rawOb": "METAR SBJD 201600Z 32010KT 240V340 9999 BKN043 30/22 Q1018",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBJH": {
@@ -21,38 +21,38 @@
 },
 "SBKP": {
 "icaoId": "SBKP",
-"rawOb": "METAR SBKP 201500Z 32008KT 290V350 9999 SCT036 29/21 Q1018",
-"obsTime": 1797778800,
+"rawOb": "METAR SBKP 201600Z 31012KT 260V340 9999 SCT043 31/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBMT": {
 "icaoId": "SBMT",
-"rawOb": "METAR SBMT 201500Z 27011KT 240V320 9999 SCT036 28/19 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBMT 201600Z 30010KT 250V350 9999 BKN036 29/19 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawOb": "METAR SBSJ 201500Z 30004KT CAVOK 30/23 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBSJ 201600Z 25007KT 210V020 9999 SCT045 31/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawOb": "METAR SBSP 201500Z 31018G28KT 9999 SCT035 29/19 Q1018",
-"obsTime": 1797778800,
+"rawOb": "METAR SBSP 201600Z 29015KT 9999 SCT035 30/19 Q1018",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SDCO": {
 "icaoId": "SDCO",
-"rawOb": "METAR SDCO 201500Z 33012KT 300V010 9999 SCT027 29/21 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SDCO 201600Z 33007KT 300V030 9999 BKN027 30/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBAE": {
 "icaoId": "SBAE",
-"rawOb": "METAR SBAE 201500Z 32008KT 9999 FEW025 30/23 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBAE 201600Z 34010KT 9999 FEW030 30/23 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBAU": {
@@ -69,8 +69,8 @@
 },
 "SBDN": {
 "icaoId": "SBDN",
-"rawOb": "METAR SBDN 201500Z 31016KT CAVOK 32/21 Q1016",
-"obsTime": 1797778800,
+"rawOb": "METAR SBDN 201600Z 31007G17KT CAVOK 32/22 Q1015",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBRP": {
@@ -81,26 +81,26 @@
 },
 "SBSR": {
 "icaoId": "SBSR",
-"rawOb": "METAR SBSR 201500Z 01005KT CAVOK 30/24 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBSR 201600Z 32005KT CAVOK 32/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBST": {
 "icaoId": "SBST",
-"rawOb": "METAR SBST 201500Z 20006KT 9999 FEW035 30/24 Q1013",
-"obsTime": 1797778800,
+"rawOb": "METAR SBST 201600Z 28006KT 240V310 9999 FEW035 31/24 Q1013",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBTA": {
 "icaoId": "SBTA",
-"rawOb": "METAR SBTA 201500Z 24002KT 9999 FEW030 SCT100 29/22 Q1016",
-"obsTime": 1797778800,
+"rawOb": "METAR SBTA 201600Z VRB03KT 9999 SCT030 SCT100 31/21 Q1016",
+"obsTime": 1797782400,
 "src": "REDEMET"
 },
 "SBML": {
 "icaoId": "SBML",
-"rawOb": "METAR SBML 201500Z 33003KT 9999 SCT030 30/21 Q1017",
-"obsTime": 1797778800,
+"rawOb": "METAR SBML 201600Z 30008KT 9999 SCT040 31/21 Q1017",
+"obsTime": 1797782400,
 "src": "REDEMET"
 }
 },
@@ -216,7 +216,8 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"AWC metar: HTTPError HTTP Error 502: Bad Gateway"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
