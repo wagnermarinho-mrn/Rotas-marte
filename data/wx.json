@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T20:30:26Z",
+"updated": "2026-12-20T20:40:20Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -216,7 +216,8 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta metar SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"AWC metar: HTTPError HTTP Error 504: Gateway Time-out"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
