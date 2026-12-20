@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T17:00:31Z",
+"updated": "2026-12-20T17:10:24Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -15,8 +15,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 201600Z 30009KT 9999 SCT035 29/20 Q1017",
-"obsTime": 1797782400,
+"rawOb": "METAR SBJH 201700Z 31005KT 9999 SCT035 29/21 Q1017",
+"obsTime": 1797786000,
 "src": "REDEMET"
 },
 "SBKP": {
@@ -39,8 +39,8 @@
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawOb": "METAR SBSP 201600Z 29015KT 9999 SCT035 30/19 Q1018",
-"obsTime": 1797782400,
+"rawOb": "METAR SBSP 201700Z 31015KT 9999 SCT040 30/18 Q1018",
+"obsTime": 1797786000,
 "src": "REDEMET"
 },
 "SDCO": {
@@ -51,8 +51,8 @@
 },
 "SBAE": {
 "icaoId": "SBAE",
-"rawOb": "METAR SBAE 201600Z 34010KT 9999 FEW030 30/23 Q1017",
-"obsTime": 1797782400,
+"rawOb": "METAR SBAE 201700Z 32009KT 9999 SCT040 31/23 Q1016",
+"obsTime": 1797786000,
 "src": "REDEMET"
 },
 "SBAU": {
@@ -63,8 +63,8 @@
 },
 "SBBU": {
 "icaoId": "SBBU",
-"rawOb": "METAR SBBU 201600Z 29009KT 9999 SCT040 32/23 Q1017",
-"obsTime": 1797782400,
+"rawOb": "METAR SBBU 201700Z 28005KT 9999 SCT040 33/23 Q1016",
+"obsTime": 1797786000,
 "src": "REDEMET"
 },
 "SBDN": {
@@ -75,8 +75,8 @@
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawOb": "METAR SBRP 201600Z 33010KT 9999 FEW030 31/22 Q1017",
-"obsTime": 1797782400,
+"rawOb": "METAR SBRP 201700Z 30006KT 9999 FEW030 32/21 Q1016",
+"obsTime": 1797786000,
 "src": "REDEMET"
 },
 "SBSR": {
