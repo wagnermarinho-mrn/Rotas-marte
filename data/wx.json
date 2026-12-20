@@ -1,107 +1,131 @@
 {
-"updated": "2026-12-20T05:27:51Z",
+"updated": "2026-12-20T11:13:47Z",
 "metar": {
-"SBKP": {
-"icaoId": "SBKP",
-"rawOb": "METAR SBKP 200500Z 09003KT 9999 FEW046 SCT070 23/20 Q1016",
-"obsTime": 1797742800,
-"src": "aviationweather.gov"
-},
-"SBSP": {
-"icaoId": "SBSP",
-"rawOb": "METAR SBSP 200500Z AUTO VRB01KT CAVOK 21/19 Q1016",
-"obsTime": 1797742800,
-"src": "aviationweather.gov"
-},
 "SBGR": {
 "icaoId": "SBGR",
-"rawOb": "METAR SBGR 200500Z 06004KT CAVOK 21/19 Q1015",
-"obsTime": 1797742800,
-"src": "aviationweather.gov"
-},
-"SBDN": {
-"icaoId": "SBDN",
-"rawOb": "METAR SBDN 200500Z 11004KT CAVOK 21/19 Q1012",
-"obsTime": 1797742800,
-"src": "aviationweather.gov"
-},
-"SBSR": {
-"icaoId": "SBSR",
-"rawOb": "METAR SBSR 200500Z 03005KT 9999 SCT025 BKN070 23/21 Q1014",
-"obsTime": 1797742800,
+"rawOb": "METAR SBGR 201100Z 32005KT CAVOK 24/19 Q1019",
+"obsTime": 1797764400,
 "src": "aviationweather.gov"
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawOb": "METAR SBRP 200500Z 09003KT 060V120 9999 -RA FEW035 BKN080 23/19 Q1015",
-"obsTime": 1797742800,
+"rawOb": "METAR SBRP 201100Z 12003KT CAVOK 24/21 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBBU": {
+"icaoId": "SBBU",
+"rawOb": "METAR SBBU 201100Z 35004KT CAVOK 24/22 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBDN": {
+"icaoId": "SBDN",
+"rawOb": "METAR SBDN 201100Z 02004KT CAVOK 25/21 Q1016",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBMT": {
+"icaoId": "SBMT",
+"rawOb": "METAR SBMT 201100Z 29004KT 240V340 CAVOK 24/18 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBSR": {
+"icaoId": "SBSR",
+"rawOb": "METAR SBSR 201100Z 03004KT 9999 FEW040 BKN070 23/22 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBST": {
+"icaoId": "SBST",
+"rawOb": "METAR SBST 201100Z VRB02KT 9999 FEW010 BKN070 30/22 Q1012",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBTA": {
+"icaoId": "SBTA",
+"rawOb": "METAR SBTA 201100Z 07003KT 040V120 9999 FEW007 BKN100 24/23 Q1017",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBSP": {
+"icaoId": "SBSP",
+"rawOb": "METAR SBSP 201100Z 33010KT 9999 FEW020 SCT100 23/20 Q1019",
+"obsTime": 1797764400,
 "src": "aviationweather.gov"
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawOb": "SPECI SBSJ 200230Z 35001KT CAVOK 22/21 Q1017",
-"obsTime": 1797733800,
+"rawOb": "METAR SBSJ 201100Z VRB01KT 9999 FEW006 BKN100 22/21 Q1018",
+"obsTime": 1797764400,
+"src": "aviationweather.gov"
+},
+"SBKP": {
+"icaoId": "SBKP",
+"rawOb": "METAR SBKP 201100Z 01007KT CAVOK 24/20 Q1018",
+"obsTime": 1797764400,
 "src": "aviationweather.gov"
 }
 },
 "taf": {
 "SBGR": {
 "icaoId": "SBGR",
-"rawTAF": "TAF SBGR 200430Z 2006/2112 00000KT 8000 NSC TN20/2006Z TX32/2017Z PROB30 2008/2010 07006KT 4000 BR BKN005 BECMG 2010/2012 29008KT CAVOK BECMG 2013/2015 SCT035 FEW045TCU PROB40 2017/2021 7000 TSRA BKN035 FEW045CB BECMG 2021/2023 36004KT CAVOK BECMG 2103/2105 00000KT PROB40 2106/2109 5000 BR BKN006 RMK PGE",
-"issue": 1797741000,
+"rawTAF": "TAF SBGR 200830Z 2012/2118 30008KT CAVOK TX32/2017Z TN22/2109Z BECMG 2013/2015 SCT035 FEW045TCU PROB40 2017/2021 7000 TSRA BKN035 FEW045CB BECMG 2021/2023 36004KT CAVOK BECMG 2103/2105 00000KT PROB40 2106/2109 5000 BR BKN006 BECMG 2111/2113 27004KT BECMG 2114/2116 SCT040 PROB40 2117/2118 6000 TSRA FEW040CB RMK PGE",
+"issue": 1797755400,
 "src": "aviationweather.gov"
 },
 "SBKP": {
 "icaoId": "SBKP",
-"rawTAF": "TAF SBKP 200430Z 2006/2106 05005KT CAVOK TN21/2006Z TX30/2017Z PROB30 2007/2010 7000 NSC BECMG 2012/2014 30008KT BKN030 BECMG 2015/2017 VCSH FEW030TCU SCT040 PROB40 2018/2021 6000 TSRA BKN030 FEW040CB BECMG 2101/2103 05005KT FEW040 PROB30 2103/2105 SCT009 RMK PGE",
-"issue": 1797741000,
+"rawTAF": "TAF SBKP 200830Z 2012/2112 05005KT CAVOK TX30/2017Z TN22/2106Z BECMG 2012/2014 30008KT BKN030 BECMG 2015/2017 VCSH FEW030TCU SCT040 PROB40 2018/2021 6000 TSRA BKN030 FEW040CB BECMG 2101/2103 05005KT 9999 NSW FEW040 PROB30 2103/2105 SCT009 BECMG 2105/2107 FEW020 RMK PGE",
+"issue": 1797755400,
 "src": "aviationweather.gov"
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawTAF": "TAF SBSP 200430Z 2006/2018 33007KT CAVOK TN21/2009Z TX30/2015Z BECMG 2010/2012 29008KT BECMG 2013/2015 SCT030 FEW040TCU PROB40 2017/2018 7000 TSRA SCT025 FEW035CB RMK PGE",
-"issue": 1797741000,
+"rawTAF": "TAF SBSP 200830Z 2012/2024 30008KT CAVOK TX30/2015Z TN23/2023Z BECMG 2013/2015 SCT030 FEW040TCU PROB40 2017/2021 7000 TSRA SCT025 FEW035CB BECMG 2021/2023 33006KT FEW025 RMK PGE",
+"issue": 1797755400,
 "src": "aviationweather.gov"
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawTAF": "TAF SBSJ 200430Z 2006/2018 VRB03KT 9999 FEW025 TN21/2009Z TX32/2017Z PROB30 2008/2011 5000 BR BKN006 BECMG 2013/2015 26005KT SCT040 FEW050TCU PROB40 2017/2018 5000 TSRA BKN040 FEW040CB RMK PGE",
-"issue": 1797741000,
+"rawTAF": "TAF SBSJ 200830Z 2012/2024 VRB03KT 9999 FEW025 TX32/2017Z TN24/2023Z BECMG 2013/2015 26005KT SCT040 FEW050TCU PROB40 2017/2021 5000 TSRA BKN040 FEW040CB BECMG 2021/2023 11006KT CAVOK RMK PGE",
+"issue": 1797755400,
 "src": "aviationweather.gov"
 },
 "SBBU": {
 "icaoId": "SBBU",
-"rawTAF": "TAF SBBU 192200Z 2000/2012 15005KT 9999 SCT030 FEW040TCU TN21/2008Z TX27/2012Z BECMG 2001/2003 CAVOK BECMG 2004/2006 00000KT SCT003 PROB30 2008/2011 05005KT 3000 BR BKN003 RMK PGN",
-"issue": 1797717600,
+"rawTAF": "TAF SBBU 200430Z 2006/2018 00000KT CAVOK TN23/2006Z TX34/2017Z PROB30 2006/2009 05005KT 3000 BR BKN003 BECMG 2013/2015 33005KT SCT040 PROB40 2017/2018 4000 TSRA BR SCT025 FEW030CB RMK PGE",
+"issue": 1797741000,
 "src": "aviationweather.gov"
 },
 "SBDN": {
 "icaoId": "SBDN",
-"rawTAF": "TAF SBDN 192200Z 2000/2012 07005KT 9999 SCT030 FEW040TCU TN22/2008Z TX27/2012Z BECMG 2001/2003 CAVOK PROB30 2007/2011 SCT008 RMK PGN",
-"issue": 1797717600,
+"rawTAF": "TAF SBDN 200430Z 2006/2018 07005KT CAVOK TN22/2008Z TX32/2016Z BECMG 2013/2015 36008KT BKN040 PROB40 2017/2018 RA BKN035 FEW050TCU RMK PGE",
+"issue": 1797741000,
 "src": "aviationweather.gov"
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawTAF": "TAF SBRP 200430Z 2006/2018 04005KT CAVOK TN22/2008Z TX34/2017Z BECMG 2008/2010 34005KT BECMG 2012/2014 31008KT 9999 FEW040 RMK PGM",
-"issue": 1797741000,
+"rawTAF": "TAF SBRP 200800Z 2012/2024 34005KT CAVOK TX34/2018Z TN23/2023Z BECMG 2012/2014 31008KT 9999 FEW040 PROB30 2020/2022 TS SCT016 BKN030 FEW045CB BECMG 2022/2023 12005KT RMK PGM",
+"issue": 1797753600,
 "src": "aviationweather.gov"
 }
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"8649191dfeebf847b00e8d4281eb7b5e\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"8d029c7f1460f675673ac06c394e822a\"\\n}'",
-"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"ee20fd73d02d0b38add2bd363331c701\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"87eea03658c93b0be6659a0d790b1604\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"dd6a1c064d5b5e7ef8e5ac2a54c71d57\"\\n}'",
-"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"6eb33157a136c55ba0518e5bfe79c406\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"ac563f6cb97cc924a2e9972f283b2543\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"34d4e3462995ce5faa8acd5fd9cbd555\"\\n}'",
+"REDEMET API metar: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"03bb2476c6860675688ca81d88960b68\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"c99ea250533d6c6450434a3d32a5bb38\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"ce4d0358934b333cf203c4633afefc4e\"\\n}'",
+"REDEMET API taf: HTTP 401 '{\\n  \"message\":\"Invalid authentication credentials\",\\n  \"request_id\":\"a203ef44083c3679ae5edf2c8121ee50\"\\n}'",
 "REDEMET consulta metar SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta metar SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
-"REDEMET consulta metar SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
+"REDEMET consulta metar SBAQ,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta taf SBMT,SBSP,SBGR,SBKP,SBJD,SBJH,SDCO,SBSJ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
 "REDEMET consulta taf SBTA,SBST,SBBU,SBAE,SBAU,SBRP,SBSR,SBDN: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
-"REDEMET consulta taf SBAQ,SBML,SDAM: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta taf SBAQ,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "aviationweather.gov",
 "note": "A etiqueta ao lado de cada mensagem diz de onde ela veio; a fonte oficial é a REDEMET."
