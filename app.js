@@ -277,7 +277,7 @@ function renderNotam(r) {
   add(r.d, r.dn);
   wxIds.forEach(id => add(id, stName(id)));
   const N = window.NOTAM || { ads: {}, none: [] };
-  const perm = c => { const L = (N.ads || {})[c]; if (L && L.length) return `<ul class="perm">${L.map(x => `<li><b>${esc(x.n)}</b> (PERM desde ${esc(x.d)}): ${esc(x.t)}</li>`).join('')}</ul>`; return (N.none || []).includes(c) ? '<span class="nt">Nenhum NOTAM permanente.</span>' : '<span class="nt">NOTAM permanente não conferido para este aeródromo.</span>'; };
+  const perm = c => { if ((N.skip || []).includes(c)) return ''; const L = (N.ads || {})[c]; if (L && L.length) return `<ul class="perm">${L.map(x => `<li><b>${esc(x.n)}</b> (PERM desde ${esc(x.d)}): ${esc(x.t)}</li>`).join('')}</ul>`; return (N.none || []).includes(c) ? '<span class="nt">Nenhum NOTAM permanente.</span>' : '<span class="nt">NOTAM permanente não conferido para este aeródromo.</span>'; };
   $('notam').innerHTML = `<div class="ads">${ads.map(([c, n]) => `<div class="ad"><b>${esc(c)}</b><span class="nt">${esc(n)}</span>${perm(c)}<a href="https://aisweb.decea.mil.br/?i=aerodromos&codigo=${esc(c)}#notam" target="_blank" rel="noopener">Todos os NOTAM no AISWEB</a></div>`).join('')}</div>
   <p class="nt">Aqui aparecem só os NOTAM permanentes, conferidos no AISWEB em ${esc(N.checked || '')}. Os temporários mudam todo dia: abra o AISWEB antes de cada voo.</p>
   <p class="nt">No AISWEB, a página de cada aeródromo mostra ROTAER, cartas, NOTAM, nascer e pôr do sol. Rotas de helicóptero e REA: <a href="https://aisweb.decea.mil.br/?i=publicacoes&p=aic" target="_blank" rel="noopener">AIC no AISWEB</a> (AIC N 29/26).</p>`;

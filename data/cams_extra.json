@@ -18,7 +18,7 @@
   "url": "https://www.climaaovivo.com.br/sp/sao-paulo/sao-paulo-slaviero-slim-congonhas",
   "lat": -23.628,
   "lon": -46.66,
-  "note": "Ao lado de Congonhas, cerca de 2 NM a leste do SDPM. Posição aproximada."
+  "note": "Ao lado de Congonhas, cerca de 2 NM a leste do SDPM. Estava fora do ar em 20/12/2026. Posição aproximada."
  },
  {
   "name": "São Paulo, Av. Paulista, visão sudoeste (Clima ao Vivo)",
@@ -103,5 +103,19 @@
   "lat": -23.862,
   "lon": -45.428,
   "note": "Cerca de 4 NM ao sul do SJDO. Não consegui confirmar se a transmissão estava no ar em 20/12/2026. Posição aproximada."
+ },
+ {
+  "name": "Congonhas, câmeras ao vivo do aeroporto (YouTube, Golf Oscar Romeo)",
+  "url": "https://www.youtube.com/channel/UCbpmfj2g2tYuBezI2kEDhsg/streams",
+  "lat": -23.626,
+  "lon": -46.656,
+  "note": "Lista de transmissões do canal; abra a de Congonhas (o endereço muda todo dia). No ar em 20/12/2026. Cerca de 3 NM a leste do SDPM."
+ },
+ {
+  "name": "São Paulo, Barra Funda, visão sudoeste (Clima ao Vivo)",
+  "url": "https://www.climaaovivo.com.br/sp/sao-paulo/sao-paulo-rio-hotel-by-bourbon-sao-paulo-sudoeste",
+  "lat": -23.525,
+  "lon": -46.667,
+  "note": "Olha para Pinheiros e o Morumbi, na direção do SDPM e da REH PINHEIROS. No ar em 20/12/2026. Posição aproximada."
  }
 ]
