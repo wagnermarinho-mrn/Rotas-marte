@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T09:00:36Z",
+"updated": "2026-12-21T09:10:24Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -9,8 +9,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 210800Z 00000KT 8000 BCFG NSC 21/20 Q1018",
-"obsTime": 1797840000,
+"rawOb": "METAR SBJH 210900Z 12002KT 9000 BCFG NSC 21/21 Q1018",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBKP": {
@@ -45,8 +45,8 @@
 },
 "SBAE": {
 "icaoId": "SBAE",
-"rawOb": "METAR SBAE 210800Z AUTO VRB02KT CAVOK 23/21 Q1016",
-"obsTime": 1797840000,
+"rawOb": "METAR SBAE 210900Z AUTO 16005KT CAVOK 23/22 Q1016",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBBU": {
