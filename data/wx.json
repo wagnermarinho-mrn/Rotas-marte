@@ -1,16 +1,10 @@
 {
-"updated": "2026-12-21T05:40:22Z",
+"updated": "2026-12-21T05:50:21Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
 "rawOb": "METAR SBGR 210500Z 09004KT 8000 NSC 23/22 Q1018",
 "obsTime": 1797829200,
-"src": "REDEMET"
-},
-"SBJD": {
-"icaoId": "SBJD",
-"rawOb": "SPECI SBJD 210245Z 14002KT 9999 VCTS SCT020 FEW040CB 22/22 Q1018",
-"obsTime": 1797821100,
 "src": "REDEMET"
 },
 "SBJH": {
