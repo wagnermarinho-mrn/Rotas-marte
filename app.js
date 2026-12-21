@@ -564,6 +564,7 @@ function openFile(r) {
   history.replaceState(null, '', location.pathname + location.search + '#arquivo');
   showTab('rotas');
   render(r);
+  $('pick').hidden = true; $('vars').hidden = true; $('kmsg').hidden = true;
   const a = $('dl').querySelector('a'); if (a) a.download = r.files.name;
   window.scrollTo(0, 0);
   if (map) setTimeout(() => { map.invalidateSize(); setView('all'); }, 80);
