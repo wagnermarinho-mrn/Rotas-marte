@@ -493,18 +493,24 @@ function parseGpx(txt) {
   const tx = (el, tag) => { if (!el) return ''; for (const c of el.children) if (c.localName === tag) return c.textContent.trim(); return ''; };
   const pt = e => ({ lat: +e.getAttribute('lat'), lon: +e.getAttribute('lon'), name: tx(e, 'name'), desc: tx(e, 'desc') || tx(e, 'cmt'), ele: tx(e, 'ele') });
   const all = t => [...x.getElementsByTagName(t)];
+  // câmeras que o Claude Code achou: <wpt> com <type>camera</type> e <link href="https://...">
+  const isCam = e => /^c[aâ]mera$/i.test(tx(e, 'type'));
+  const cams = all('wpt').filter(isCam).map(e => { const l = [...e.children].find(c => c.localName === 'link'), url = l ? (l.getAttribute('href') || '').trim() : '';
+    return { lat: +e.getAttribute('lat'), lon: +e.getAttribute('lon'), name: tx(e, 'name') || 'Câmera', note: (tx(e, 'desc') ? tx(e, 'desc') + ' ' : '') + '(achada pelo Claude Code)', url }; })
+    .filter(c => isFinite(c.lat) && isFinite(c.lon) && /^https:\/\/[^\s"'<>]+$/.test(c.url));
+  const wpts = () => all('wpt').filter(e => !isCam(e)).map(pt);
   const rte = all('rte')[0], trk = all('trk')[0];
   let pts = rte ? [...rte.children].filter(c => c.localName === 'rtept').map(pt) : [];
   let line = pts;
-  if (!pts.length && trk) { line = all('trkpt').map(pt); pts = all('wpt').map(pt); if (!pts.length && line.length) pts = [line[0], line[line.length - 1]]; }
-  if (!pts.length) pts = line = all('wpt').map(pt);
+  if (!pts.length && trk) { line = all('trkpt').map(pt); pts = wpts(); if (!pts.length && line.length) pts = [line[0], line[line.length - 1]]; }
+  if (!pts.length) pts = line = wpts();
   pts = pts.filter(p => isFinite(p.lat) && isFinite(p.lon)); line = line.filter(p => isFinite(p.lat) && isFinite(p.lon));
   if (pts.length < 2) throw new Error('O GPX precisa ter pelo menos dois pontos de rota.');
   pts.forEach((p, i) => { if (!p.name) p.name = 'P' + (i + 1); });
   const meta = all('metadata')[0], root = x.documentElement;
   const name = tx(meta, 'name') || tx(rte || trk, 'name') || `${pts[0].name} → ${pts[pts.length - 1].name}`;
   const desc = [tx(meta, 'desc'), tx(root, 'desc'), tx(rte || trk, 'desc')].filter((s, i, a) => s && a.indexOf(s) === i).join('\n\n');
-  return { name, desc, pts, line };
+  return { name, desc, pts, line, cams };
 }
 // distância de um ponto até a rota (NM) e posição ao longo dela
 function toRoute(c, P) {
@@ -540,24 +546,20 @@ function iaLoad(txt, fname) {
   pts.forEach((p, i) => { p.chg = i > 0 && !!p.out && !!pts[i - 1].out && p.out.freq !== pts[i - 1].out.freq; });
   // câmeras: mesmo critério das rotas do site (até 5 NM da linha, 3 NM perto de Marte; 10 NM do destino; 4 NM da partida)
   const MT = { lat: -23.509, lon: -46.638 };
-  const cams = CAMPOOL.map(c => ({ c, ...toRoute(c, G.line) })).filter(x => x.d <= (dist(x.c, MT) <= 15 ? 3 : 5) || dist(x.c, B) <= (dist(B, MT) <= 15 ? 5 : 10) || dist(x.c, A) <= 4).sort((a, b) => a.at - b.at).map(x => x.c);
+  const cams = [...CAMPOOL.filter(c => !G.cams.some(g => g.url === c.url)).map(c => ({ c, ...toRoute(c, G.line) })).filter(x => x.d <= (dist(x.c, MT) <= 15 ? 3 : 5) || dist(x.c, B) <= (dist(B, MT) <= 15 ? 5 : 10) || dist(x.c, A) <= 4), ...G.cams.map(c => ({ c, ...toRoute(c, G.line) }))].sort((a, b) => a.at - b.at).map(x => x.c);
   const isAd = c => /^S[A-Z0-9]{3}$/.test(c);
-  const legs = CK => {
-    const bad = CK.filter(c => c && c.ok === 0).length;
-    return (CK.some(c => c) ? `<p class="${bad ? 'warn' : 'nt'}">${bad ? `<b>${bad} perna${bad > 1 ? 's' : ''} fora da rede conhecida pelo site</b> (marcadas na coluna Rede do site). Pode ser trecho direto inventado ou um corredor que o site ainda não tem; confira na AIC antes de voar.` : 'Todas as pernas existem na rede de REH, REA e trechos do site.'} <a href="rede.html" target="_blank" rel="noopener">Ver a rede</a></p>` : '') +
-      `<table class="stack"><thead><tr><th>#</th><th>Perna</th><th>Altitude</th><th>RM</th><th>Dist.</th><th>Tempo</th><th>Frequência e notas</th><th>Rede do site</th></tr></thead><tbody>${pts.slice(0, -1).map((p, i) => { const o = p.out, c = CK[i];
-        return `<tr><td>${i + 1}</td><td><b>${esc(o.a)} → ${esc(o.b)}</b>${o.via ? `<span class=via>${esc(o.via)}</span>` : ''}</td><td>${esc(o.alt)}</td><td>${d3(o.rm)}°</td><td>${o.nm.toFixed(1)} NM</td><td>${fm(o.ete)}</td><td>${esc(o.freq)}${o.note ? `<div class=nt>${esc(o.note)}</div>` : ''}</td><td>${c ? c.txt : ''}</td></tr>`; }).join('')}</tbody></table>
+  const legs = () =>
+      `<table class="stack"><thead><tr><th>#</th><th>Perna</th><th>Altitude</th><th>RM</th><th>Dist.</th><th>Tempo</th><th>Frequência e notas</th></tr></thead><tbody>${pts.slice(0, -1).map((p, i) => { const o = p.out;
+        return `<tr><td>${i + 1}</td><td><b>${esc(o.a)} → ${esc(o.b)}</b>${o.via ? `<span class=via>${esc(o.via)}</span>` : ''}</td><td>${esc(o.alt)}</td><td>${d3(o.rm)}°</td><td>${o.nm.toFixed(1)} NM</td><td>${fm(o.ete)}</td><td>${esc(o.freq)}${o.note ? `<div class=nt>${esc(o.note)}</div>` : ''}</td></tr>`; }).join('')}</tbody></table>
       <p class="nt">Rumo calculado entre os pontos do arquivo; RM estimada com declinação de ${DECL}° W, confira na carta.</p>`;
-  };
   const bdesc = String(G.desc || '').split(/\n\s*\n/).filter(x => !/^\s*(RESUMO|ALERTAS)\b/i.test(x)).join('\n\n').trim();
   const brief = bdesc ? `<h3>Briefing</h3><div class="brief">${esc(bdesc).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p>'}</div>` : '<p class="nt">Este GPX não traz briefing dentro dele.</p>';
   const nm = (String(G.name || 'rota').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'rota') + '.gpx';
   if (FILE && FILE.files.gpx) URL.revokeObjectURL(FILE.files.gpx);
   const r = FILE = { id: 'arquivo', file: true, o: A.name, on: A.name, d: B.name, dn: isAd(B.name) ? stName(B.name) || B.name : B.name, kinds: ['heli'], var: '', title: G.name,
     sub: `${A.name} → ${B.name}. ` + (fname === 'texto colado' ? 'GPX colado.' : 'Arquivo ' + fname + '.') + ' Lido só neste aparelho; nada foi enviado.', kpi: [], dated: null,
-    files: { gpx: URL.createObjectURL(new Blob([txt], { type: 'application/gpx+xml' })), name: nm }, D: { pts, cams, thr: [] }, fpl: [], body: brief + legs(pts.map(() => null)) };
+    files: { gpx: URL.createObjectURL(new Blob([txt], { type: 'application/gpx+xml' })), name: nm }, D: { pts, cams, thr: [] }, fpl: [], body: brief + legs() };
   openFile(r);
-  getRede().then(rd => { if (cur === r) { r.body = brief + legs(checkLegs(P, rd)); $('body').innerHTML = r.body; retime(); } });
 }
 function openFile(r) {
   if (map) map.closePopup();

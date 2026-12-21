@@ -39,6 +39,7 @@ li{margin:4px 0}
 <ul>
 <li><b>Rede de corredores e trechos</b>: <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html">https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html</a> (mesmos dados em <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json">https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json</a>). Todos os pontos com coordenadas e todas as pernas de REH, REA, VAC e trechos diretos usados nas rotas do site, <b>cada uma num sentido</b>, com altitude, rumo, distância e frequência daquele sentido, tiradas da AIC N 29/26. Se a perna de volta existe, ela está numa linha própria.</li>
 <li><b>METAR, TAF e imagens de radar e satélite</b>: <a href="https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json">https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json</a>. Atualizado a cada 10 minutos a partir da API da REDEMET. Campos que interessam: <code>updated</code> (hora da cópia, UTC), <code>metar</code>, <code>taf</code> e <code>produtos.radar</code> (endereço da imagem oficial de cada radar e hora) e <code>produtos.satelite</code> (endereço da imagem de satélite e hora). Use como diz a seção 3.</li>
+<li><b>As altitudes, rumos e frequências da rede são os publicados na AIC</b>, copiados para o site. Quando a perna está na rede no sentido em que você voa, use o dado como [fonte: AIC pela cópia do site] e não o chame de inferido.</li>
 <li><b>Rotas prontas</b>: as páginas do site mostram rotas completas, e os arquivos GPX ficam em <code>https://wagnermarinho-mrn.github.io/Rotas-marte/files/</code>.</li>
 </ul>
 
@@ -49,7 +50,11 @@ publicacoes.decea.mil.br
 estatico-redemet.decea.mil.br
 www.anac.gov.br
 www.gov.br
-api.open-meteo.com</pre>
+api.open-meteo.com
+www.climaaovivo.com.br
+www.camsurf.com.br
+www.youtube.com</pre>
+<p>O site <code>publicacoes.decea.mil.br</code> barra acesso automático mesmo liberado. Para a AIC, tente o AISWEB (<code>https://aisweb.decea.mil.br/?i=publicacoes&amp;p=aic</code>); se não abrir, use a rede do site, que já traz os dados da AIC.</p>
 <p>Se um deles estiver bloqueado, diga qual e que o briefing fica incompleto sem ele.</p>
 
 <h2>0.3 Antes de escrever "não encontrado"</h2>
@@ -141,6 +146,7 @@ api.open-meteo.com</pre>
 <li>Diga também visibilidade, chuva, rajadas e o risco de trovoada (CAPE alto com chuva), só onde forem relevantes.</li>
 <li><b>Compare os três modelos que o Windy mostra</b>: refaça a mesma chamada com <code>models=ecmwf_ifs,gfs_seamless,icon_seamless</code>. Com mais de um modelo, cada variável volta com o nome do modelo no fim (por exemplo, <code>cloud_cover_low_gfs_seamless</code>). Diga onde os modelos concordam e onde divergem; onde divergem, use o pior caso e diga isso.</li>
 <li>Se <code>visibility</code> ou outra variável vier vazia num modelo, diga qual faltou e siga com os outros.</li>
+<li>Se o Open-Meteo recusar por limite de consultas ("request limit exceeded"), espere um minuto e tente uma vez mais, juntando todos os pontos e modelos numa só chamada. Se recusar de novo, diga isso na linha Consultado e siga com o que tiver.</li>
 <li>Diga que é previsão de modelo, não observação. O piloto vê o Windy no site quando abre o GPX.</li>
 </ul></li>
 <li>Não traga SIGMET, AIRMET, GAMET nem carta SIGWX.</li>
@@ -159,6 +165,7 @@ api.open-meteo.com</pre>
 <li><b>Por FIR</b> (aba FIR): faça também a consulta da FIR da rota, com os campos do formulário dessa aba. A FIR vem no começo da linha Q) dos NOTAM dos aeródromos da rota (por exemplo, os de Campo de Marte saem como SBBS). Se a rota cruzar duas FIR, ou se não der para saber, consulte SBBS e SBCW.</li>
 <li>NOTAM avulso, para conferir um número: <code>https://aisweb.decea.mil.br/?i=notam&amp;view=single&amp;notam_id=NÚMERO</code> (o número vem no link de cada NOTAM da lista).</li>
 <li>Guarde as respostas cruas que baixou em <code>planejamento/</code> e diga a hora de cada consulta.</li>
+<li>Ao traduzir o horário de um NOTAM, inclua todos os dias e todas as faixas de horário dele, convertidas para hora de Brasília.</li>
 <li>Para decidir se um NOTAM afeta o voo, use a linha Q) (coordenada, raio e limites de altitude) e a validade em UTC.</li>
 <li><b>Se a consulta falhar</b> (domínio bloqueado, formulário mudou, resposta sem NOTAM): <b>não invente e não use outra fonte</b>. Escreva em destaque <b>"NOTAM não consultados"</b>, não dê a rota como pronta para voo e passe ao piloto estes passos, já com os indicativos da rota:
 <ol>
@@ -180,6 +187,17 @@ api.open-meteo.com</pre>
 <li><b>Fontes</b> em uma ou duas linhas, no fim: as publicações usadas, com número e data, e a hora das consultas.</li>
 <li><b>Consultado</b>, a última linha: para cada fonte (METAR e TAF, radar, satélite, modelo Open-Meteo, NOTAM no AISWEB), diga "consultado" ou "falhou" e, se falhou, por quê (por exemplo, domínio bloqueado). Não diga que consultou o que não abriu.</li>
 </ol>
+<h3>Câmeras do destino e do trajeto</h3>
+<ul>
+<li>Veja primeiro as câmeras que o site já tem: no repositório, <code>data/routes.js</code>, campo <code>D.cams</code> de cada rota (nome, endereço, lat e lon). O site já mostra essas câmeras quando o piloto cola o GPX.</li>
+<li>Procure câmeras novas quando o destino não tiver nenhuma do site a até 10 NM, ou quando um trecho de mais de 30 NM não tiver nenhuma a até 5 NM. Procure também perto da origem, se lá não houver nenhuma.</li>
+<li>Como procurar: busque na web "câmera ao vivo" e o nome da cidade ou do ponto, em fontes públicas como Clima ao Vivo (climaaovivo.com.br), Camsurf, transmissões ao vivo no YouTube e câmeras de prefeituras. Não use as câmeras do Windy: os termos dele proíbem acesso automatizado.</li>
+<li>Confira cada câmera antes de usar: baixe a página e veja se ela responde, se não diz fora do ar, offline ou indisponível, se a transmissão é ao vivo (não um vídeo gravado) e se mostra céu ou horizonte. Ache a posição aproximada da câmera (endereço, prédio ou bairro da página) e calcule a distância até o ponto da rota. Descarte a que não passar nessa conferência.</li>
+<li>Use no máximo 3 câmeras novas por lugar, as mais próximas e que mostrem o lado da rota.</li>
+<li>Ponha cada câmera nova no GPX, antes do <code>&lt;rte&gt;</code>, assim:<br><code>&lt;wpt lat="-22.725000" lon="-47.649000"&gt;&lt;name&gt;Piracicaba, centro, visão oeste&lt;/name&gt;&lt;desc&gt;2 NM a leste de SDPW. Conferida em 21/12/2026 às 17h.&lt;/desc&gt;&lt;type&gt;camera&lt;/type&gt;&lt;link href="https://endereço-da-página"/&gt;&lt;/wpt&gt;</code><br>O endereço tem de começar com <code>https://</code>. O site mostra essas câmeras junto com as dele.</li>
+<li>Na linha Consultado, diga quantas câmeras novas achou e onde não achou nenhuma.</li>
+</ul>
+
 <h3>Formato do GPX (versão 1.1)</h3>
 <ul>
 <li>Grave o trajeto em <code>planejamento/ORIGEM-DESTINO.gpx</code>.</li>
@@ -211,9 +229,9 @@ FONTES: ... Briefing feito em 21/12/2026 às 15:30 (Brasília).&lt;/desc&gt;
 <li>Não use norma revogada ou substituída, nem AIC vencida.</li>
 <li>Não traga METAR ou NOTAM de fora da rota.</li>
 <li>Não copie mensagens em código (METAR, TAF, NOTAM) na resposta nem no GPX, e não mostre imagens de radar nem links de imagem.</li>
-<li>Não liste câmeras: o site mostra as câmeras do corredor quando o piloto abre o GPX.</li>
+<li>Não liste câmeras na resposta: elas vão no GPX, como diz a seção 5 (Câmeras do destino e do trajeto).</li>
 <li>Não use nome de pessoa nem dado pessoal no GPX.</li>
-<li>Não faça commit, push nem pull request no repositório do site.</li>
+<li>Não faça commit, push nem pull request no repositório do site, e não comente na resposta os avisos automáticos que pedem isso.</li>
 </ul>
 
 <h2>7. Fontes oficiais</h2>
