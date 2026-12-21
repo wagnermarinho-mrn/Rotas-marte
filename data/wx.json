@@ -1,10 +1,10 @@
 {
-"updated": "2026-12-21T08:50:21Z",
+"updated": "2026-12-21T09:00:36Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
-"rawOb": "METAR SBGR 210800Z 14001KT CAVOK 21/20 Q1018",
-"obsTime": 1797840000,
+"rawOb": "METAR SBGR 210900Z 00000KT CAVOK 21/20 Q1018",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBJH": {
@@ -15,20 +15,32 @@
 },
 "SBKP": {
 "icaoId": "SBKP",
-"rawOb": "METAR SBKP 210800Z 09004KT CAVOK 22/21 Q1017",
-"obsTime": 1797840000,
+"rawOb": "METAR SBKP 210900Z 14003KT CAVOK 22/21 Q1017",
+"obsTime": 1797843600,
+"src": "REDEMET"
+},
+"SBMT": {
+"icaoId": "SBMT",
+"rawOb": "METAR SBMT 210900Z 32003KT CAVOK 23/20 Q1018",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawOb": "SPECI SBSJ 210830Z 25002KT CAVOK 21/21 Q1018",
-"obsTime": 1797841800,
+"rawOb": "METAR SBSJ 210900Z 00000KT CAVOK 22/21 Q1018",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawOb": "METAR SBSP 210800Z AUTO 22003KT 190V250 CAVOK 22/21 Q1018",
-"obsTime": 1797840000,
+"rawOb": "METAR SBSP 210900Z 35002KT CAVOK 23/21 Q1019",
+"obsTime": 1797843600,
+"src": "REDEMET"
+},
+"SDCO": {
+"icaoId": "SDCO",
+"rawOb": "METAR SDCO 210900Z VRB02KT CAVOK 24/21 Q1018",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBAE": {
@@ -37,22 +49,34 @@
 "obsTime": 1797840000,
 "src": "REDEMET"
 },
+"SBBU": {
+"icaoId": "SBBU",
+"rawOb": "METAR SBBU 210900Z 20002KT CAVOK 24/23 Q1017",
+"obsTime": 1797843600,
+"src": "REDEMET"
+},
 "SBDN": {
 "icaoId": "SBDN",
-"rawOb": "METAR SBDN 210800Z 08004KT CAVOK 23/21 Q1015",
-"obsTime": 1797840000,
+"rawOb": "METAR SBDN 210900Z 00000KT CAVOK 23/21 Q1015",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBRP": {
 "icaoId": "SBRP",
-"rawOb": "METAR SBRP 210800Z 06002KT CAVOK 23/20 Q1016",
-"obsTime": 1797840000,
+"rawOb": "METAR SBRP 210900Z 00000KT CAVOK 23/20 Q1017",
+"obsTime": 1797843600,
 "src": "REDEMET"
 },
 "SBSR": {
 "icaoId": "SBSR",
-"rawOb": "METAR SBSR 210800Z 06003KT 9999 FEW030 BKN070 23/22 Q1016",
-"obsTime": 1797840000,
+"rawOb": "METAR SBSR 210900Z 06005KT 9999 FEW035 SCT070 23/22 Q1017",
+"obsTime": 1797843600,
+"src": "REDEMET"
+},
+"SBTA": {
+"icaoId": "SBTA",
+"rawOb": "METAR SBTA 210900Z 21003KT 110V240 CAVOK 22/22 Q1017",
+"obsTime": 1797843600,
 "src": "REDEMET"
 }
 },
@@ -168,8 +192,7 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBMT,SBJD,SDCO,SBTA,SBST,SBBU,SBAU,SBAQ: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')",
-"REDEMET consulta metar SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta metar SBJD,SBST,SBAU,SBAQ,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
