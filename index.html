@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612211045">
+<link rel="stylesheet" href="style.css?v=202612211130">
 </head>
 <body>
 <header>
  <div class="wrap">
   <h1>Briefing de Rotas SP</h1>
-  <nav class="tabs" aria-label="Abas"><a href="#" data-t="rotas" aria-current="page">Rotas</a><a href="#litoral" data-t="litoral" aria-current="false">Câmeras Litoral</a></nav>
-  <p class="lead">Escolha a partida, o destino e o tipo de rota. Só aparecem as rotas que já foram traçadas.</p>
+  <nav class="tabs" aria-label="Abas"><a href="#" data-t="rotas" aria-current="page">Rotas</a><a href="#litoral" data-t="litoral" aria-current="false">Câmeras Litoral</a><a href="#ia" data-t="ia" aria-current="false" id="tabIa" hidden>Planejar com IA</a></nav>
+  <p class="lead" id="lead">Escolha a partida, o destino e o tipo de rota. Só aparecem as rotas que já foram traçadas.</p>
   <form id="pick" class="pick" onsubmit="return false">
    <label>Partida<select id="selO"></select></label>
    <label>Destino<select id="selD"></select></label>
@@ -106,17 +106,61 @@
  </section>
 </main>
 
+<main class="wrap" id="ia" hidden>
+ <p class="warn"><b>Não é fonte oficial.</b> Esta área é um teste. O Claude monta um rascunho de rota e de briefing; o piloto em comando confere tudo no AISWEB, na REDEMET e nas cartas em vigor e decide o voo.</p>
+ <section>
+  <h2>Planejar com IA</h2>
+  <p class="nt">Abre o Claude (claude.ai) numa aba nova, com a pergunta pronta. <b>Precisa de uma conta no Claude</b>, de quem clicar; o site não usa conta nem chave nenhuma. A pergunta manda o Claude ler primeiro as <a href="regras.html" target="_blank" rel="noopener">regras de planejamento</a> deste site, que dizem quais fontes oficiais usar e proíbem completar dado faltante com suposição. Isso diminui o risco de erro do Claude, mas não elimina: confira tudo.</p>
+  <form class="iaform" onsubmit="return false">
+   <label>Origem (ICAO)<input id="iaO" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SBMT" value="SBMT"></label>
+   <label>Destino (ICAO)<input id="iaD" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SDCO"></label>
+   <label>Tipo<select id="iaK"><option value="heli">Helicóptero: REH, depois REA</option><option value="aviao">Avião: REA</option></select></label>
+   <label>Aeronave (fabricante e modelo)<input id="iaAc" maxlength="60" autocomplete="off" placeholder="Ex.: Leonardo AW109SP"></label>
+   <label>Decolagem (hora de Brasília)<input id="iaWhen" type="datetime-local"></label>
+   <label>Velocidade (kt)<input id="iaV" type="number" inputmode="numeric" min="40" max="300" step="5" value="110"></label>
+   <datalist id="iaList"></datalist>
+  </form>
+  <p class="warn"><b>Antes de enviar a pergunta no Claude:</b> 1. escolha o modelo <b>Opus</b> (o mais preciso); 2. ligue a <b>pesquisa na web</b>; 3. ligue o <b>raciocínio estendido</b>, se aparecer. O link não consegue escolher isso sozinho.</p>
+  <div class="dl"><a href="#" id="iaGo" role="button" onclick="return false">Abrir no Claude</a><a href="#" class="alt" id="iaCopy" role="button" onclick="return false">Copiar pergunta</a></div>
+  <p class="kmsg2" id="iaMsg" role="status"></p>
+  <details class="how"><summary>Ver a pergunta que vai para o Claude</summary><pre class="brief" id="iaQ"></pre></details>
+  <p class="nt">Depois que o Claude entregar o GPX, salve o texto como arquivo .gpx e abra aqui embaixo. Revisão de rota por outra pessoa (fila de envio) fica para depois, porque precisa de um servidor.</p>
+ </section>
+ <section>
+  <h2>Abrir rota</h2>
+  <p class="nt">Escolha um arquivo GPX do aparelho. Ele é lido só aqui no navegador e não é enviado para lugar nenhum.</p>
+  <label class="filebtn">Escolher arquivo GPX<input type="file" id="gPick" accept=".gpx,application/gpx+xml,application/xml,text/xml"></label>
+  <p class="kmsg2" id="gMsg" role="status"></p>
+  <div id="gOut" hidden>
+   <h2 id="gTitle"></h2>
+   <p class="nt" id="gFile"></p>
+   <div class="kpi" id="gKpi"></div>
+   <div class="map" id="gmap" role="region" aria-label="Mapa da rota do arquivo"></div>
+   <h3>Pontos</h3>
+   <div id="gLegs"></div>
+   <h3>Briefing e NOTAM que vieram no arquivo</h3>
+   <div id="gBrief"></div>
+   <h3>METAR e TAF perto da rota</h3>
+   <p class="nt"><span id="gWxWhen"></span> <button type="button" id="gRef" class="small">Atualizar</button> · <a id="gWindy" target="_blank" rel="noopener">Abrir no Windy</a> · <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a> · <a href="https://aisweb.decea.mil.br/" target="_blank" rel="noopener">AISWEB</a></p>
+   <div id="gWx"></div>
+   <h3>Câmeras perto da rota</h3>
+   <div id="gCams"></div>
+  </div>
+ </section>
+ <p class="nt"><button type="button" id="iaLock" class="small">Esconder esta área neste aparelho</button></p>
+</main>
+
 <footer class="wrap site">
  <p><b>Material de preparação, não oficial.</b> Não substitui as publicações vigentes do DECEA (AIC, ROTAER, cartas), a consulta de NOTAM e meteorologia oficial nem o plano de voo. Câmeras e dados ao vivo são de terceiros e podem sair do ar sem aviso.</p>
  <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. METAR e TAF: a fonte de cada mensagem aparece ao lado dela (REDEMET/DECEA ou aviationweather.gov). Previsão: Windy. Rotas atualizadas em <span id="upd">20/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612211045"></script>
-<script src="data/litoral.js?v=202612211045"></script>
-<script src="data/minima.js?v=202612211045"></script>
-<script src="data/notam.js?v=202612211045"></script>
-<script src="data/stations.js?v=202612211045"></script>
+<script src="data/routes.js?v=202612211130"></script>
+<script src="data/litoral.js?v=202612211130"></script>
+<script src="data/minima.js?v=202612211130"></script>
+<script src="data/notam.js?v=202612211130"></script>
+<script src="data/stations.js?v=202612211130"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612211045"></script>
+<script src="app.js?v=202612211130"></script>
 </body>
 </html>

@@ -127,8 +127,9 @@ for c in _pool.values():
 BAD_CAMS = ['praia-da-barra-do-una-sao-sebastiao-sp',   # mostrava Balneário Camboriú (SC)
             'praia-do-pereque-acu-ubatuba-sp',          # programa que alterna praias, não é câmera fixa
             'costanorte.com.br/estradas/sp-125',        # página de notícias com foto do dia, não é câmera ao vivo
-            'PuN7IS7gKf4']                              # Parquetur CAV: aponta para o piso
-# câmeras: só as que ficam no corredor da rota (até 8 NM da linha) ou perto da partida e do destino (até 15 NM)
+            'PuN7IS7gKf4',                              # Parquetur CAV: aponta para o piso
+            'CaraguaUrgente/streams']                   # lista de transmissões que não ficam no ar 24 h nem mostram sempre o céu
+# câmeras: só as que ficam no corredor da rota (até 5 NM da linha) ou perto da partida e do destino (até 10 NM)
 def _seg(c, a, b):
     k = math.cos(math.radians(c['lat']))
     ax, ay, bx, by, cx, cy = a['lon'] * k, a['lat'], b['lon'] * k, b['lat'], c['lon'] * k, c['lat']
@@ -139,8 +140,9 @@ for r in out:
     def _keep(c):
         d = min(_seg(c, P[i], P[i + 1]) for i in range(len(P) - 1))
         # dentro de São Paulo há câmeras demais: perto de Marte, só as que ficam a até 3 NM da linha da rota
-        lim = 3 if _nm(c, {'lat': -23.509, 'lon': -46.638}) <= 15 else 8
-        far = 5 if _nm(P[-1], {'lat': -23.509, 'lon': -46.638}) <= 15 else 15
+        # 21/12/2026: corredor mais estreito a pedido do Wagner (até 5 NM da linha; destino até 10 NM)
+        lim = 3 if _nm(c, {'lat': -23.509, 'lon': -46.638}) <= 15 else 5
+        far = 5 if _nm(P[-1], {'lat': -23.509, 'lon': -46.638}) <= 15 else 10
         return d <= lim or _nm(c, P[-1]) <= far or _nm(c, P[0]) <= 4
     r['D']['cams'] = [c for c in r['D']['cams'] if _keep(c) and not any(b in c['url'] for b in BAD_CAMS)]
 
