@@ -209,10 +209,13 @@ function fetchLive(ids) {
     (t || []).forEach(x => { if (!live.taf[x.icaoId]) live.taf[x.icaoId] = { icaoId: x.icaoId, rawTAF: x.rawTAF, src: 'aviationweather.gov (busca direta)' }; });
   }).catch(() => { live.ok = false; live.at = new Date(); });
 }
+const WX_URL = 'https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json';
 function loadWx(user) {
   if (!wxIds.length) { $('wx').innerHTML = '<p class="nt">Nenhuma estação com METAR perto desta rota.</p>'; return; }
   $('wxWhen').textContent = 'Buscando...';
-  const a = fetch('data/wx.json?_=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { W = x; });
+  const get = u => fetch(u + '?_=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  // cópia atualizada a cada 10 min no ramo wx-data; a do próprio site fica de reserva
+  const a = get(WX_URL).then(x => x || get('data/wx.json')).then(x => { W = x; });
   Promise.all([a, fetchLive(wxIds)]).then(() => drawWx(user));
 }
 function drawWx(user) {
