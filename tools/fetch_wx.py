@@ -160,3 +160,4 @@ for sec in (key, ak, ap):
 open('data/wx.json', 'w', encoding='utf-8').write(txt)
 print(len(out['metar']), 'METAR', len(out['taf']), 'TAF', 'DECEA:', dec, out['source'])
 for l in out['log']: print('  ', l)
+print('IDS_METAR', sorted(out['metar'])); print('IDS_TAF', sorted(out['taf']))
