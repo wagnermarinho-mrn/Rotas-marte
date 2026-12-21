@@ -423,19 +423,27 @@ function iaDefaults() {
 }
 const RULES = new URL('regras.html', location.href.split('#')[0].split('?')[0]).href, REPO = 'wagnermarinho-mrn/Rotas-marte';
 function iaPrompt() {
-  const o = $('iaO').value.trim().toUpperCase(), d = $('iaD').value.trim().toUpperCase();
+  const clean = v => v.trim().replace(/\s+/g, ' ').slice(0, 80);
+  const o0 = clean($('iaO').value), d0 = clean($('iaD').value);
+  // ponto: indicativo ICAO, coordenadas ou nome de lugar
+  const pt = v => {
+    if (/^[A-Za-z][A-Za-z0-9]{3}$/.test(v)) return { k: 'icao', v: v.toUpperCase(), de: 'de ' + v.toUpperCase(), para: 'para ' + v.toUpperCase() };
+    if (/^-?\d{1,2}([.,]\d+)?\s*[,;\s]\s*-?\d{1,3}([.,]\d+)?$/.test(v) || /\d+\s*°.*[NSns].*\d+\s*°.*[EWLOewlo]/.test(v)) { const t = `ponto de coordenadas ${v} (WGS-84; se não houver sinal ou letra, sul e oeste)`; return { k: 'coord', v, de: 'do ' + t, para: 'para o ' + t }; }
+    const t = `lugar "${v}" (não é indicativo ICAO: ache as coordenadas em fonte oficial ou confiável, mostre e peça minha confirmação antes de planejar)`; return { k: 'nome', v, de: 'do ' + t, para: 'para o ' + t };
+  };
+  const O = pt(o0), D = pt(d0), o = O.v, d = D.v;
   const heli = $('iaK').value === 'heli', v = +$('iaV').value || 110, w = $('iaWhen').value, ac = $('iaAc').value.trim().replace(/\s+/g, ' ').slice(0, 60);
   const bad = [];
   if (!ac) bad.push('a aeronave (fabricante e modelo)');
-  if (!/^[A-Z][A-Z0-9]{3}$/.test(o)) bad.push('a origem (indicativo ICAO de 4 letras)');
-  if (!/^[A-Z][A-Z0-9]{3}$/.test(d)) bad.push('o destino (indicativo ICAO de 4 letras)');
-  if (o && o === d) bad.push('um destino diferente da origem');
+  if (o0.length < 3) bad.push('a origem (ICAO, coordenadas ou nome do lugar)');
+  if (d0.length < 3) bad.push('o destino (ICAO, coordenadas ou nome do lugar)');
+  if (o0 && o0.toUpperCase() === d0.toUpperCase()) bad.push('um destino diferente da origem');
   if (!w) bad.push('a data e a hora da decolagem');
   if (bad.length) return { err: 'Falta preencher ' + bad.join(', ') + '.' };
   const [dt, hr] = w.split('T'), [y, m, dd] = dt.split('-');
   const quando = `${dd}/${m}/${y} às ${hr} (hora de Brasília)`;
   const txt = `Leia primeiro, inteiro, o arquivo regras.html deste repositório (a mesma página está em ${RULES}) e siga-o à risca. Ele vale mais que qualquer costume seu. Não faça commit, push nem pull request.\n\n` +
-    `Planeje um voo VFR de ${heli ? 'helicóptero (REH primeiro, depois REA, depois direto)' : 'avião (REA, depois direto; sem REH)'} de ${o} para ${d}. Aeronave: ${ac}. Decolagem: ${quando}. Velocidade de cruzeiro: ${v} kt.\n\n` +
+    `Planeje um voo VFR de ${heli ? 'helicóptero (REH primeiro, depois REA, depois direto)' : 'avião (REA, depois direto; sem REH)'} ${O.de} ${D.para}. Aeronave: ${ac}. Decolagem: ${quando}. Velocidade de cruzeiro: ${v} kt.\n\n` +
     `Use só fontes oficiais e normas em vigor, citando número e data de cada uma. Meteorologia e NOTAM só da rota e para a hora da decolagem, consultados agora. Se não achar um dado, escreva "não encontrado" em vez de supor. Separe o que foi lido na fonte do que foi inferido. Baixe cada fonte oficial com comandos e leia o conteúdo; não responda de memória. Consulte os NOTAM no AISWEB por localidade e por FIR, como diz a seção 4 das regras. Se a rede da sessão bloquear um site, diga qual domínio eu preciso liberar.\n\n` +
     `Entregue o que as regras pedem: resumo, tabela das pernas, briefing, NOTAM e o GPX da ida e da volta, com o briefing e os NOTAM dentro do <desc> do <metadata>, cada GPX gravado em planejamento/ e mostrado inteiro num bloco de código.`;
   return { txt, o, d };

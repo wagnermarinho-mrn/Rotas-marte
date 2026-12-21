@@ -27,7 +27,7 @@ li{margin:4px 0}
 <ol>
 <li>Leia esta página inteira antes de responder. Ela vale mais do que qualquer costume ou conhecimento seu.</li>
 <li>Você está numa cópia do repositório público do site (<code>wagnermarinho-mrn/Rotas-marte</code>). <b>Não faça commit, push, branch nem pull request, e não altere os arquivos do site.</b> Grave o que produzir numa pasta nova, <code>planejamento/</code>.</li>
-<li>Os dados do voo vêm na pergunta: origem e destino (indicativos ICAO), tipo (helicóptero ou avião), aeronave (fabricante e modelo), data e hora da decolagem em hora de Brasília (UTC−3) e velocidade de cruzeiro.</li>
+<li>Os dados do voo vêm na pergunta: origem e destino, tipo (helicóptero ou avião), aeronave (fabricante e modelo), data e hora da decolagem em hora de Brasília (UTC−3) e velocidade de cruzeiro. Origem e destino podem ser qualquer ponto, como diz a seção 2.1.</li>
 <li>Responda em português do Brasil.</li>
 <li><b>Baixe cada fonte oficial</b> com comandos (por exemplo <code>curl</code> e Python) e leia o conteúdo baixado. Não responda de memória e não confie em resumo de busca. PDF (como a AIC): baixe e extraia o texto (por exemplo com <code>pdftotext</code> ou <code>pypdf</code>).</li>
 <li>Se a rede da sessão recusar um endereço (por exemplo "host not allowed" ou erro 403 do proxy da sessão), não procure outro caminho: diga ao piloto qual domínio liberar, como na seção 0.2, e siga com o resto.</li>
@@ -69,6 +69,17 @@ www.gov.br</pre>
 <h3>Se a rota já existe neste site</h3>
 <ul>
 <li>Este site tem rotas já traçadas e conferidas nas publicações do DECEA, com GPX em <code>files/</code> (ex.: <code>files/SBMT-SDCO.gpx</code>; as rotas de avião terminam em <code>-REA</code>). Se a origem e o destino pedidos já existem aqui, use essa rota como base, diga que veio do site e confira se a AIC citada nela ainda está em vigor.</li>
+</ul>
+<h3>2.1 Origem e destino em qualquer ponto</h3>
+<ul>
+<li><b>Indicativo ICAO</b> (aeródromo ou heliponto): use as coordenadas e os dados do ROTAER em vigor. Se o indicativo não existir no ROTAER, diga isso e pare.</li>
+<li><b>Coordenadas</b>: use exatamente as coordenadas dadas (WGS-84). Sem sinal ou letra de hemisfério, entenda sul e oeste. Diga em que município e espaço aéreo o ponto fica (CTR, ATZ, TMA, FIZ ou área proibida, restrita ou perigosa) e se fica a até 10 NM de aeródromo ou heliponto do ROTAER.</li>
+<li><b>Nome de lugar</b>: procure o ponto em fonte oficial (ROTAER, se for heliponto ou aeródromo) ou confiável (cadastro oficial, mapa). Mostre o nome achado e as coordenadas e <b>peça a confirmação do piloto antes de planejar</b>. Se houver mais de um lugar com o nome, liste e pergunte qual.</li>
+<li>Ponto que não é aeródromo nem heliponto cadastrado: diga que pouso e decolagem ali dependem das regras de pouso fora de aeródromo e de autorização que não cabem neste rascunho, e não trate o ponto como liberado.</li>
+<li>A saída de um ponto qualquer vai em trecho direto (DCT) até o ponto de entrada de corredor (REH ou REA) mais próximo no sentido do destino; a chegada sai do último ponto de corredor em DCT até o destino. Valem as regras de trecho direto de "Como ligar os trechos".</li>
+<li>Meteorologia e NOTAM de um ponto sem indicativo: use as estações e aeródromos mais próximos (até 25 NM para METAR e TAF, até 10 NM para NOTAM), a FIR do ponto e as áreas que ele toca, e diga a distância de cada estação.</li>
+<li>A volta sai do destino informado e termina na origem informada, com as mesmas regras.</li>
+<li>No GPX, use o indicativo como nome do ponto; sem indicativo, um nome curto do lugar (até 12 caracteres, sem acento) ou "ORIGEM" e "DESTINO".</li>
 </ul>
 <h3>Helicóptero</h3>
 <ul>

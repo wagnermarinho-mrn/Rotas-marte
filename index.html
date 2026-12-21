@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612211900">
+<link rel="stylesheet" href="style.css?v=202612211940">
 </head>
 <body>
 <header>
@@ -110,22 +110,10 @@
  <p class="warn"><b>Não é fonte oficial.</b> Esta área é um teste. O Claude Code monta um rascunho de rota e de briefing; o piloto em comando confere tudo no AISWEB, na REDEMET e nas cartas em vigor e decide o voo.</p>
  <section>
   <h2>Planejar com IA</h2>
-  <p class="nt">Abre o <b>Claude Code</b> (claude.ai/code no navegador, ou a aba Code do app Claude no celular) com a pergunta pronta e o repositório público deste site escolhido. O Claude Code roda comandos de verdade: consulta os NOTAM no AISWEB, lê a AIC e usa as cópias de meteorologia e da rede de corredores do site. A pergunta manda ele seguir as <a href="regras.html" target="_blank" rel="noopener">regras de planejamento</a>, que dizem quais fontes oficiais usar e proíbem completar dado faltante com suposição. Isso diminui o risco de erro, mas não elimina: confira tudo.</p>
-  <details class="how" open><summary>O que precisa para usar (configure uma vez)</summary>
-  <ol>
-   <li><b>Plano do Claude com Claude Code na nuvem</b>: Pro, Max, Ultra ou Team, ou Enterprise com Claude Code. Cada planejamento conta no limite do plano de quem usa; o site não usa conta nem chave nenhuma.</li>
-   <li><b>GitHub conectado ao Claude Code</b> (uma conta gratuita do GitHub basta). A sessão abre uma cópia do repositório público deste site, <code>wagnermarinho-mrn/Rotas-marte</code>; não precisa de permissão nele. Se ele não vier escolhido, procure por esse nome no seletor de repositório.</li>
-   <li><b>Liberar os sites oficiais na rede da sessão.</b> Por padrão a sessão só alcança GitHub e alguns outros domínios, e o AISWEB fica bloqueado. Em claude.ai/code, na tela de nova sessão, toque no primeiro controle abaixo da caixa de mensagem, abra o ambiente em uso (normalmente <b>Default</b>) pelo ícone de ajuste, entre em <b>Network access</b>, escolha <b>Limited</b>, deixe marcado <b>Allow package managers</b> e cole em <b>Allowed domains</b>:
-   <pre class="brief">aisweb.decea.mil.br
-publicacoes.decea.mil.br
-www.anac.gov.br
-www.gov.br</pre>Depois toque em <b>Save changes</b>.</li>
-   <li><b>Antes de enviar</b>, escolha no seletor de modelo o modelo mais capaz que aparecer para você.</li>
-  </ol>
-  </details>
+  <p class="nt">Abre o Claude Code com a pergunta pronta. Ele segue as <a href="regras.html" target="_blank" rel="noopener">regras de planejamento</a> do site.</p>
   <form class="iaform" onsubmit="return false">
-   <label>Origem (ICAO)<input id="iaO" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SBMT" value="SBMT"></label>
-   <label>Destino (ICAO)<input id="iaD" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SDCO"></label>
+   <label>Origem<input id="iaO" list="iaList" maxlength="80" autocomplete="off" placeholder="ICAO, coordenadas ou nome do lugar" value="SBMT"></label>
+   <label>Destino<input id="iaD" list="iaList" maxlength="80" autocomplete="off" placeholder="ICAO, coordenadas ou nome do lugar"></label>
    <label>Tipo<select id="iaK"><option value="heli">Helicóptero: REH, depois REA</option><option value="aviao">Avião: REA</option></select></label>
    <label>Aeronave (fabricante e modelo)<input id="iaAc" maxlength="60" autocomplete="off" placeholder="Ex.: Leonardo AW109SP"></label>
    <label>Decolagem (hora de Brasília)<input id="iaWhen" type="datetime-local"></label>
@@ -135,7 +123,7 @@ www.gov.br</pre>Depois toque em <b>Save changes</b>.</li>
   <div class="dl"><a href="#" id="iaGo" role="button" onclick="return false">Abrir no Claude Code</a><a href="#" class="alt" id="iaCopy" role="button" onclick="return false">Copiar pergunta</a></div>
   <p class="kmsg2" id="iaMsg" role="status"></p>
   <details class="how"><summary>Ver a pergunta que vai para o Claude Code</summary><pre class="brief" id="iaQ"></pre></details>
-  <p class="nt">Se o Claude Code abrir com a caixa vazia, toque em <b>Copiar pergunta</b> e cole lá. No fim ele mostra o GPX da ida e o da volta em blocos de código: copie cada um e cole aqui embaixo, em <b>Colar GPX</b>. Revisão de rota por outra pessoa (fila de envio) fica para depois, porque precisa de um servidor.</p>
+  <p class="nt">O GPX que ele entregar pode ser colado aqui embaixo, em <b>Colar GPX</b>.</p>
  </section>
  <section>
   <h2>Abrir rota</h2>
@@ -173,12 +161,12 @@ www.gov.br</pre>Depois toque em <b>Save changes</b>.</li>
  <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. METAR e TAF: a fonte de cada mensagem aparece ao lado dela (REDEMET/DECEA ou aviationweather.gov). Previsão: Windy. Rotas atualizadas em <span id="upd">20/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612211900"></script>
-<script src="data/litoral.js?v=202612211900"></script>
-<script src="data/minima.js?v=202612211900"></script>
-<script src="data/notam.js?v=202612211900"></script>
-<script src="data/stations.js?v=202612211900"></script>
+<script src="data/routes.js?v=202612211940"></script>
+<script src="data/litoral.js?v=202612211940"></script>
+<script src="data/minima.js?v=202612211940"></script>
+<script src="data/notam.js?v=202612211940"></script>
+<script src="data/stations.js?v=202612211940"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612211900"></script>
+<script src="app.js?v=202612211940"></script>
 </body>
 </html>
