@@ -5,23 +5,15 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: wx
+  group: probe
   cancel-in-progress: false
 jobs:
   wx:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/fetch_wx.py
+      - run: python3 tools/probe.py
         env:
           REDEMET_API_KEY: ${{ secrets.REDEMET_API_KEY }}
           AISWEB_API_KEY: ${{ secrets.AISWEB_API_KEY }}
           AISWEB_API_PASS: ${{ secrets.AISWEB_API_PASS }}
-      - name: Publicar no ramo wx-data (um registro só, sempre substituído)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          blob=$(git hash-object -w data/wx.json)
-          tree=$(printf '100644 blob %s\twx.json\n' "$blob" | git mktree)
-          c=$(git commit-tree "$tree" -m "METAR e TAF $(date -u +%H:%MZ)")
-          git push -f origin "$c:refs/heads/wx-data"
