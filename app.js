@@ -65,6 +65,7 @@ function showTab(t) {
   $('main').hidden = lit; $('litoral').hidden = t !== 'litoral'; $('ia').hidden = t !== 'ia'; $('pick').hidden = lit; $('vars').hidden = lit; $('kmsg').hidden = lit || !$('kmsg').textContent;
   $('lead').textContent = t === 'ia' ? 'Área de testes: planejar uma rota nova com o Claude e abrir um GPX no mapa.' : LEAD;
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', (a.dataset.t === t) ? 'page' : 'false'));
+  if (t === 'rotas' && cur && cur.file) { $('pick').hidden = true; $('vars').hidden = true; $('kmsg').hidden = true; }
   if (t === 'litoral') renderLitoral();
   if (t === 'ia') iaShow();
 }
@@ -72,7 +73,7 @@ const LEAD = $('lead').textContent;
 document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   if (a.dataset.t !== 'rotas') { history.replaceState(null, '', '#' + a.dataset.t); showTab(a.dataset.t); }
-  else { history.replaceState(null, '', cur ? '#' + cur.id : location.pathname); showTab('rotas'); if (!cur) fromHash(); else if (map) setTimeout(() => { map.invalidateSize(); setView(view); }, 50); }
+  else { if (cur && cur.file) cur = null; history.replaceState(null, '', cur ? '#' + cur.id : location.pathname); showTab('rotas'); if (!cur) fromHash(); else if (map) setTimeout(() => { map.invalidateSize(); setView(view); }, 50); }
   window.scrollTo(0, 0);
 }));
 
@@ -253,7 +254,7 @@ function wxFail() {
   $('wx').innerHTML = `<p>Abra direto nas fontes oficiais: <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a> ou <a href="https://aviationweather.gov/data/metar/?ids=${esc(wxIds.join(','))}&taf=on" target="_blank" rel="noopener">aviationweather.gov (${esc(wxIds.join(', '))})</a>.</p>`;
 }
 $('wxRef').addEventListener('click', () => loadWx(true));
-setInterval(() => { if (document.visibilityState !== 'visible') return; if (!$('main').hidden) loadWx(); else if (!$('ia').hidden && G) iaWx(); }, 10 * 60000);
+setInterval(() => { if (document.visibilityState !== 'visible') return; if (!$('main').hidden) loadWx(); }, 10 * 60000);
 
 // nascer e pôr do sol (NOAA simplificado), hora de Brasília (UTC-3)
 function sunTimes(lat, lon, d) {
@@ -344,6 +345,7 @@ function renderLitoral() {
 
 function render(r) {
   cur = r; sel = 1;
+  $('rFile').hidden = !r.file; $('sFpl').hidden = !!r.file; $('jFpl').hidden = !!r.file;
   const P = r.D.pts;
   const tot = P.reduce((s, p) => s + (p.out ? p.out.nm : 0), 0);
   const ete = P.reduce((s, p) => s + (p.out ? p.out.ete : 0), 0);
@@ -445,7 +447,7 @@ function iaPrompt() {
   const txt = `Leia primeiro, inteiro, o arquivo regras.html deste repositório (a mesma página está em ${RULES}) e siga-o à risca. Ele vale mais que qualquer costume seu. Não faça commit, push nem pull request.\n\n` +
     `Planeje um voo VFR de ${heli ? 'helicóptero (REH primeiro, depois REA, depois direto)' : 'avião (REA, depois direto; sem REH)'} ${O.de} ${D.para}. Aeronave: ${ac}. Decolagem: ${quando}. Velocidade de cruzeiro: ${v} kt.\n\n` +
     `Use só fontes oficiais e normas em vigor, citando número e data de cada uma. Meteorologia e NOTAM só da rota e para a hora da decolagem, consultados agora. Se não achar um dado, escreva "não encontrado" em vez de supor. Separe o que foi lido na fonte do que foi inferido. Baixe cada fonte oficial com comandos e leia o conteúdo; não responda de memória. Consulte os NOTAM no AISWEB por localidade e por FIR, como diz a seção 4 das regras. Se a rede da sessão bloquear um site, diga qual domínio eu preciso liberar.\n\n` +
-    `Entregue o que as regras pedem: resumo, tabela das pernas, briefing, NOTAM e o GPX da ida e da volta, com o briefing e os NOTAM dentro do <desc> do <metadata>, cada GPX gravado em planejamento/ e mostrado inteiro num bloco de código.`;
+    `Responda curto e didático, com tudo interpretado em português claro: nada de METAR, TAF ou NOTAM em código, nada de SIGMET, AIRMET ou GAMET e nenhuma imagem ou link de radar. Entregue o que a seção 5 das regras pede: resumo, alertas, meteorologia interpretada, NOTAM que afetam e o GPX da ida e da volta no formato da seção 5, cada um num bloco de código.`;
   return { txt, o, d };
 }
 let iaTried = false;
@@ -462,7 +464,7 @@ $('iaCopy').addEventListener('click', () => {
 });
 
 // ---------- Abrir rota (GPX lido só no aparelho) ----------
-let G = null, gmap = null, gl = null, gseg = null, REDE = null;
+let G = null, REDE = null;
 const getRede = () => REDE ? Promise.resolve(REDE) : fetch('data/rede.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(x => (REDE = x));
 // confere cada perna do arquivo com a rede de REH, REA e trechos das rotas do site (pontos casados por posição, até 0,5 NM)
 function checkLegs(P, rede) {
@@ -484,16 +486,6 @@ const DECL = 22; // declinação magnética aproximada em SP (W), só para a rot
 const d3 = n => String(Math.round(n) % 360 || 360).padStart(3, '0');
 function iaShow() {
   iaDefaults(); iaPreview();
-  if (!gmap && window.L) {
-    const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
-    gmap = L.map('gmap', { layers: [L.tileLayer(E + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagens: Esri, Vantor, Earthstar Geographics e comunidade GIS' }),
-      L.tileLayer(E + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18 }), L.tileLayer(E + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18 })], scrollWheelZoom: false });
-    gmap.on('click', () => gmap.scrollWheelZoom.enable()); gmap.on('mouseout', () => gmap.scrollWheelZoom.disable());
-    L.control.scale({ metric: true, imperial: false }).addTo(gmap);
-    gl = L.layerGroup().addTo(gmap); gseg = L.layerGroup().addTo(gmap);
-    gmap.setView([-23.5, -46.64], 8);
-  }
-  if (gmap) setTimeout(() => { gmap.invalidateSize(); if (G) iaFit(); }, 60);
 }
 function parseGpx(txt) {
   const x = new DOMParser().parseFromString(txt, 'application/xml');
@@ -524,67 +516,59 @@ function toRoute(c, P) {
   }
   return best;
 }
-function iaFit() { if (gmap && G) gmap.fitBounds(L.latLngBounds(G.line.map(p => [p.lat, p.lon])), { padding: [30, 30], maxZoom: 13, animate: false }); }
+// texto do desc de cada ponto: "alt=... | freq=... | via=... | nota=..." (a perna que sai do ponto); sem rótulo vira nota
+function descFields(s) {
+  const o = {}; s = String(s || '');
+  if (/(^|\|)\s*(alt|freq|via|nota)\s*=/i.test(s)) s.split('|').forEach(x => { const m = x.match(/^\s*(alt|freq|via|nota)\s*=\s*([\s\S]*)$/i); if (m) o[m[1].toLowerCase()] = m[2].trim(); });
+  else if (s.trim()) o.nota = s.trim();
+  return o;
+}
+const dms = (v, pos, neg, w) => { const a = Math.abs(v); let d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; } return String(d).padStart(w, '0') + '°' + String(m).padStart(2, '0') + "'" + String(s).padStart(2, '0') + '"' + (v < 0 ? neg : pos); };
+let FILE = null;
 function iaLoad(txt, fname) {
-  try { G = parseGpx(txt); } catch (e) { G = null; $('gOut').hidden = true; $('gMsg').textContent = e.message; return; }
+  try { G = parseGpx(txt); } catch (e) { G = null; $('gMsg').textContent = e.message; return; }
   $('gMsg').textContent = ''; gTxt = txt;
-  const P = G.pts, A = P[0], B = P[P.length - 1], spdG = +$('iaV').value || 110;
-  let tot = 0; for (let i = 1; i < P.length; i++) tot += dist(P[i - 1], P[i]);
-  $('gOut').hidden = false;
-  $('gTitle').textContent = G.name;
-  $('gFile').textContent = (fname === 'texto colado' ? 'GPX colado' : 'Arquivo: ' + fname) + '. Lido só neste aparelho; nada foi enviado.';
-  $('gKpi').innerHTML = `<div><b>${nm1(tot)} NM</b><span>distância total</span></div><div><b>${fm(tot / spdG * 60)}</b><span>a ${spdG} kt, sem vento</span></div><div><b>${P.length}</b><span>pontos</span></div>`;
-  const drawLegs = CK => {
-    const bad = CK.filter(c => c && c.ok === 0).length;
-    $('gLegs').innerHTML = (CK.some(c => c) ? `<p class="${bad ? 'warn' : 'nt'}">${bad ? `<b>${bad} perna${bad > 1 ? 's' : ''} fora da rede conhecida pelo site</b> (marcadas na coluna Rede do site). Pode ser trecho direto inventado ou um corredor que o site ainda não tem; confira na AIC antes de voar.` : 'Todas as pernas existem na rede de REH, REA e trechos do site.'} <a href="rede.html" target="_blank" rel="noopener">Ver a rede</a></p>` : '') +
-    `<table class="stack"><thead><tr><th>#</th><th>Ponto</th><th>Para o próximo</th><th>Do arquivo</th><th>Rede do site</th></tr></thead><tbody>${P.map((p, i) => {
-      const n = P[i + 1], leg = n ? `${esc(n.name)}: RV ${d3(brg(p, n))}°, RM ≈ ${d3(brg(p, n) + DECL)}°, ${nm1(dist(p, n))} NM, ${fm(dist(p, n) / spdG * 60)}` : 'chegada', c = CK[i];
-      return `<tr><td>${i + 1}</td><td><b>${esc(p.name)}</b><span class="via">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span></td><td>${leg}</td><td>${esc(p.desc || '')}${p.ele ? ' ' + esc(p.ele) + ' m' : ''}</td><td>${c ? c.txt : ''}</td></tr>`;
-    }).join('')}</tbody></table><p class="nt">RV calculado entre os pontos do arquivo. RM estimada com declinação de ${DECL}° W; confira na carta.</p>`;
-  };
-  drawLegs(P.map(() => null));
-  getRede().then(rd => { if (G && G.pts === P) drawLegs(checkLegs(P, rd)); });
-  $('gBrief').innerHTML = G.desc ? `<pre class="brief">${esc(G.desc)}</pre>` : '<p class="nt">Este GPX não traz briefing dentro dele (campo desc do metadata vazio).</p>';
-  // câmeras perto da rota
-  // mesmo critério das rotas do site: até 5 NM da linha (3 NM perto de Marte), 10 NM do destino, 4 NM da partida
-  const MT = { lat: -23.509, lon: -46.638 };
-  const cams = CAMPOOL.map(c => ({ c, ...toRoute(c, G.line) })).filter(x => x.d <= (dist(x.c, MT) <= 15 ? 3 : 5) || dist(x.c, B) <= (dist(B, MT) <= 15 ? 5 : 10) || dist(x.c, A) <= 4).sort((a, b) => a.at - b.at);
-  $('gCams').innerHTML = cams.length ? `<ul class="camlist">${cams.map(x => `<li><a href="${esc(x.c.url)}" target="_blank" rel="noopener"><b>${esc(x.c.name)}</b><span class="dd">${nm1(x.d)} NM da rota · ${nm1(dist(x.c, B))} NM de ${esc(B.name)}</span><span>${esc(x.c.note || '')}</span></a></li>`).join('')}</ul>` : '<p class="nt">Nenhuma câmera da lista do site perto desta rota.</p>';
-  // estações de METAR perto da rota
-  const st = ST.map(s => ({ id: s[0], ...toRoute({ lat: s[2], lon: s[3] }, G.line) })).filter(x => x.d <= 15).sort((a, b) => a.at - b.at).map(x => x.id);
-  [A, B].forEach(p => { const m = /^[A-Z][A-Z0-9]{3}$/.test(p.name) && ST.some(s => s[0] === p.name); if (m && !st.includes(p.name)) st.push(p.name); });
-  G.ids = st.slice(0, 10);
-  iaWx();
-  // mapa
-  if (gmap) {
-    gl.clearLayers(); gseg.clearLayers();
-    L.polyline(G.line.map(p => [p.lat, p.lon]), { color: '#ffd400', weight: 4 }).addTo(gl);
-    P.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html: `<div class="lp">${i + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }), title: p.name }).addTo(gl)
-      .bindPopup(`<b>${i + 1}. ${esc(p.name)}</b>${p.desc ? '<br>' + esc(p.desc) : ''}`, { maxWidth: 270 }));
-    cams.forEach(x => L.circleMarker([x.c.lat, x.c.lon], { radius: 8, color: '#fff', weight: 2, fillColor: '#1f8a5b', fillOpacity: 1 }).addTo(gl).bindPopup(`<b>Câmera</b><br>${esc(x.c.name)}<br><a href="${esc(x.c.url)}" target="_blank" rel="noopener">Abrir ao vivo</a>`));
-    gmap.invalidateSize(); iaFit();
+  const P = G.pts, N = P.length, A = P[0], B = P[N - 1], spdG = +$('iaV').value || 110;
+  const pts = P.map((p, i) => ({ name: p.name, lat: p.lat, lon: p.lon, coord: dms(p.lat, 'N', 'S', 2) + ' ' + dms(p.lon, 'E', 'W', 3) + ' (do arquivo)', n: i + 1, out: null, inn: null, chg: false, cum: 0, f: descFields(p.desc) }));
+  let cum = 0;
+  for (let i = 0; i < N - 1; i++) {
+    const a = pts[i], b = pts[i + 1], nm = dist(a, b), rv = brg(a, b);
+    a.out = { n: i + 1, a: a.name, b: b.name, alt: a.f.alt || 'não informada no arquivo', freq: a.f.freq || 'não informada no arquivo', note: a.f.nota || '', via: a.f.via || '', nm, rv: Math.round(rv) % 360, rm: Math.round(rv + DECL) % 360 || 360, ete: nm / spdG * 60 };
+    b.inn = a.out; a.cum = Math.round(cum); cum += nm;
   }
-  const lat = P.reduce((s, p) => s + p.lat, 0) / P.length, lon = P.reduce((s, p) => s + p.lon, 0) / P.length;
-  $('gWindy').href = `https://www.windy.com/-wind?wind,${lat.toFixed(3)},${lon.toFixed(3)},8`;
-  $('gOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  pts[N - 1].cum = Math.round(cum);
+  pts.forEach((p, i) => { p.chg = i > 0 && !!p.out && !!pts[i - 1].out && p.out.freq !== pts[i - 1].out.freq; });
+  // câmeras: mesmo critério das rotas do site (até 5 NM da linha, 3 NM perto de Marte; 10 NM do destino; 4 NM da partida)
+  const MT = { lat: -23.509, lon: -46.638 };
+  const cams = CAMPOOL.map(c => ({ c, ...toRoute(c, G.line) })).filter(x => x.d <= (dist(x.c, MT) <= 15 ? 3 : 5) || dist(x.c, B) <= (dist(B, MT) <= 15 ? 5 : 10) || dist(x.c, A) <= 4).sort((a, b) => a.at - b.at).map(x => x.c);
+  const isAd = c => /^S[A-Z0-9]{3}$/.test(c);
+  const legs = CK => {
+    const bad = CK.filter(c => c && c.ok === 0).length;
+    return (CK.some(c => c) ? `<p class="${bad ? 'warn' : 'nt'}">${bad ? `<b>${bad} perna${bad > 1 ? 's' : ''} fora da rede conhecida pelo site</b> (marcadas na coluna Rede do site). Pode ser trecho direto inventado ou um corredor que o site ainda não tem; confira na AIC antes de voar.` : 'Todas as pernas existem na rede de REH, REA e trechos do site.'} <a href="rede.html" target="_blank" rel="noopener">Ver a rede</a></p>` : '') +
+      `<table class="stack"><thead><tr><th>#</th><th>Perna</th><th>Altitude</th><th>RM</th><th>Dist.</th><th>Tempo</th><th>Frequência e notas</th><th>Rede do site</th></tr></thead><tbody>${pts.slice(0, -1).map((p, i) => { const o = p.out, c = CK[i];
+        return `<tr><td>${i + 1}</td><td><b>${esc(o.a)} → ${esc(o.b)}</b>${o.via ? `<span class=via>${esc(o.via)}</span>` : ''}</td><td>${esc(o.alt)}</td><td>${d3(o.rm)}°</td><td>${o.nm.toFixed(1)} NM</td><td>${fm(o.ete)}</td><td>${esc(o.freq)}${o.note ? `<div class=nt>${esc(o.note)}</div>` : ''}</td><td>${c ? c.txt : ''}</td></tr>`; }).join('')}</tbody></table>
+      <p class="nt">Rumo calculado entre os pontos do arquivo; RM estimada com declinação de ${DECL}° W, confira na carta.</p>`;
+  };
+  const brief = G.desc ? `<h3>Briefing que veio no arquivo</h3><div class="brief">${esc(G.desc).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p>'}</div>` : '<p class="nt">Este GPX não traz briefing dentro dele.</p>';
+  const nm = (String(G.name || 'rota').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'rota') + '.gpx';
+  if (FILE && FILE.files.gpx) URL.revokeObjectURL(FILE.files.gpx);
+  const r = FILE = { id: 'arquivo', file: true, o: A.name, on: A.name, d: B.name, dn: isAd(B.name) ? stName(B.name) || B.name : B.name, kinds: ['heli'], var: '', title: G.name,
+    sub: `${A.name} → ${B.name}. ` + (fname === 'texto colado' ? 'GPX colado.' : 'Arquivo ' + fname + '.') + ' Lido só neste aparelho; nada foi enviado.', kpi: [], dated: null,
+    files: { gpx: URL.createObjectURL(new Blob([txt], { type: 'application/gpx+xml' })), name: nm }, D: { pts, cams, thr: [] }, fpl: [], body: brief + legs(pts.map(() => null)) };
+  openFile(r);
+  getRede().then(rd => { if (cur === r) { r.body = brief + legs(checkLegs(P, rd)); $('body').innerHTML = r.body; retime(); } });
 }
-function iaWx() {
-  if (!G) return;
-  if (!G.ids.length) { $('gWx').innerHTML = '<p class="nt">Nenhuma estação com METAR a até 15 NM desta rota.</p>'; return; }
-  $('gWxWhen').textContent = 'Buscando...';
-  Promise.all([getW(), fetchLive(G.ids)]).then(() => {
-    const [M, T] = wxMerge();
-    $('gWx').innerHTML = wxTable(G.ids, M, T);
-    const pr = W && W.produtos;
-    $('gProd').innerHTML = !pr ? '<p class="nt">Avisos e imagens da REDEMET indisponíveis agora.</p>' :
-      `<p class="nt">Copiados da REDEMET pelo site a cada 10 min, para as FIR ${esc((pr.firs || []).join(' e '))}, que cobrem São Paulo.</p>` +
-      ['sigmet', 'airmet', 'gamet'].map(k => `<h4>${k.toUpperCase()}</h4>` + ((pr[k] || []).length ? pr[k].map(x => `<pre class="brief">${esc(x.mens)}</pre>`).join('') : `<p class="nt">Nenhum ${k.toUpperCase()} em vigor nas FIR ${esc((pr.firs || []).join(' e '))}.</p>`)).join('') +
-      `<h4>Avisos de aeródromo</h4>${(pr.avisos_aerodromo || []).length ? pr.avisos_aerodromo.map(x => `<pre class="brief">${esc(x)}</pre>`).join('') : '<p class="nt">Nenhum aviso de aeródromo nas estações do site.</p>'}` +
-      `<h4>Imagens</h4><ul>${(pr.radar || []).map(x => `<li><a href="${esc(x.imagem)}" target="_blank" rel="noopener">Radar ${esc(x.radar)}</a> <span class="nt">${esc(x.hora_utc)} UTC</span></li>`).join('')}${pr.satelite ? `<li><a href="${esc(pr.satelite.imagem)}" target="_blank" rel="noopener">Satélite (realçada)</a> <span class="nt">${esc(pr.satelite.hora_utc)} UTC</span></li>` : ''}${pr.sigwx ? `<li><a href="${esc(pr.sigwx.imagem)}" target="_blank" rel="noopener">Carta SIGWX</a></li>` : ''}</ul>`;
-    const up = W && W.updated ? new Date(W.updated) : null;
-    $('gWxWhen').textContent = 'METAR e TAF de agora, não da hora do voo.' + (up ? ' Cópia do site às ' + hm(up) + '.' : '');
-  });
+function openFile(r) {
+  if (map) map.closePopup();
+  if (cur) resetWindy();
+  history.replaceState(null, '', location.pathname + location.search + '#arquivo');
+  showTab('rotas');
+  render(r);
+  const a = $('dl').querySelector('a'); if (a) a.download = r.files.name;
+  window.scrollTo(0, 0);
+  if (map) setTimeout(() => { map.invalidateSize(); setView('all'); }, 80);
 }
+$('rFileBack').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search + '#ia'); showTab('ia'); window.scrollTo(0, 0); });
 $('gPick').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   if (f.size > 5e6) { $('gMsg').textContent = 'Arquivo grande demais para um GPX de rota (mais de 5 MB).'; return; }
@@ -594,19 +578,12 @@ $('gPick').addEventListener('change', e => {
   rd.readAsText(f);
   e.target.value = '';
 });
-$('gRef').addEventListener('click', iaWx);
 let gTxt = '';
 $('gPasteGo').addEventListener('click', () => {
   const t = $('gPaste').value.trim();
   if (!t) { $('gMsg').textContent = 'Cole o texto do GPX na caixa antes.'; return; }
   if (t.length > 5e6) { $('gMsg').textContent = 'Texto grande demais para um GPX de rota.'; return; }
   iaLoad(t, 'texto colado');
-});
-$('gSave').addEventListener('click', () => {
-  if (!G || !gTxt) return;
-  const nm = (String(G.name || 'rota').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'rota') + '.gpx';
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([gTxt], { type: 'application/gpx+xml' })); a.download = nm;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 });
 
 initMap();

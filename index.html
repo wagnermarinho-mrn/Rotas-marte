@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612211940">
+<link rel="stylesheet" href="style.css?v=202612212000">
 </head>
 <body>
 <header>
@@ -35,6 +35,7 @@
   <h2 id="rTitle"></h2>
   <p id="rSub" class="sub"></p>
   <p id="rDated" class="warn" hidden></p>
+  <div id="rFile" class="warn" hidden><p><b>Rota aberta de um arquivo GPX</b>, planejada fora do site. O site não conferiu esta rota: confira tudo nas publicações em vigor antes de voar.</p><p><button type="button" class="small" id="rFileBack">Voltar ao Planejar com IA</button></p></div>
   <div class="kpi" id="kpi"></div>
   <div class="dl" id="dl"></div>
   <details class="how"><summary>Como importar no NexAtlas</summary>
@@ -43,7 +44,7 @@
   </details>
  </section>
 
- <nav class="jump" aria-label="Seções"><a href="#sMap">Mapa</a><a href="#sWx">METAR e TAF</a><a href="#sWindy">Windy</a><a href="#sNotam">NOTAM</a><a href="#sLegs">Pernas e detalhes</a><a href="#sCams">Câmeras</a><a href="#sFpl">Plano de voo</a></nav>
+ <nav class="jump" aria-label="Seções"><a href="#sMap">Mapa</a><a href="#sWx">METAR e TAF</a><a href="#sWindy">Windy</a><a href="#sNotam">NOTAM</a><a href="#sLegs">Pernas e detalhes</a><a href="#sCams">Câmeras</a><a href="#sFpl" id="jFpl">Plano de voo</a></nav>
 
  <section id="sMap">
   <h2>Mapa de satélite</h2>
@@ -127,31 +128,13 @@
  </section>
  <section>
   <h2>Abrir rota</h2>
-  <p class="nt">Escolha um arquivo GPX do aparelho ou cole o texto do GPX. Ele é lido só aqui no navegador e não é enviado para lugar nenhum.</p>
+  <p class="nt">Escolha um arquivo GPX do aparelho ou cole o texto do GPX. A rota abre na mesma página das rotas do site, com mapa ponto a ponto, METAR e TAF, Windy, NOTAM, pernas e câmeras. O arquivo é lido só aqui no navegador e não é enviado para lugar nenhum.</p>
   <label class="filebtn">Escolher arquivo GPX<input type="file" id="gPick" accept=".gpx,application/gpx+xml,application/xml,text/xml"></label>
   <details class="how" id="gPasteBox"><summary>Colar GPX</summary>
    <textarea id="gPaste" rows="6" spellcheck="false" autocapitalize="off" placeholder="Cole aqui o texto que começa com &lt;?xml ... &lt;gpx"></textarea>
    <div class="dl"><a href="#" id="gPasteGo" role="button" onclick="return false">Abrir texto colado</a></div>
   </details>
   <p class="kmsg2" id="gMsg" role="status"></p>
-  <div id="gOut" hidden>
-   <h2 id="gTitle"></h2>
-   <p class="nt" id="gFile"></p>
-   <div class="dl"><a href="#" class="alt" id="gSave" role="button" onclick="return false">Baixar este GPX (para o NexAtlas)</a></div>
-   <div class="kpi" id="gKpi"></div>
-   <div class="map" id="gmap" role="region" aria-label="Mapa da rota do arquivo"></div>
-   <h3>Pontos</h3>
-   <div id="gLegs"></div>
-   <h3>Briefing e NOTAM que vieram no arquivo</h3>
-   <div id="gBrief"></div>
-   <h3>METAR e TAF perto da rota</h3>
-   <p class="nt"><span id="gWxWhen"></span> <button type="button" id="gRef" class="small">Atualizar</button> · <a id="gWindy" target="_blank" rel="noopener">Abrir no Windy</a> · <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a> · <a href="https://aisweb.decea.mil.br/" target="_blank" rel="noopener">AISWEB</a></p>
-   <div id="gWx"></div>
-   <h3>SIGMET, AIRMET, GAMET, radar, satélite e SIGWX</h3>
-   <div id="gProd"></div>
-   <h3>Câmeras perto da rota</h3>
-   <div id="gCams"></div>
-  </div>
  </section>
  <p class="nt"><button type="button" id="iaLock" class="small">Esconder esta área neste aparelho</button></p>
 </main>
@@ -161,12 +144,12 @@
  <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. METAR e TAF: a fonte de cada mensagem aparece ao lado dela (REDEMET/DECEA ou aviationweather.gov). Previsão: Windy. Rotas atualizadas em <span id="upd">20/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612211940"></script>
-<script src="data/litoral.js?v=202612211940"></script>
-<script src="data/minima.js?v=202612211940"></script>
-<script src="data/notam.js?v=202612211940"></script>
-<script src="data/stations.js?v=202612211940"></script>
+<script src="data/routes.js?v=202612212000"></script>
+<script src="data/litoral.js?v=202612212000"></script>
+<script src="data/minima.js?v=202612212000"></script>
+<script src="data/notam.js?v=202612212000"></script>
+<script src="data/stations.js?v=202612212000"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612211940"></script>
+<script src="app.js?v=202612212000"></script>
 </body>
 </html>
