@@ -549,7 +549,8 @@ function iaLoad(txt, fname) {
         return `<tr><td>${i + 1}</td><td><b>${esc(o.a)} → ${esc(o.b)}</b>${o.via ? `<span class=via>${esc(o.via)}</span>` : ''}</td><td>${esc(o.alt)}</td><td>${d3(o.rm)}°</td><td>${o.nm.toFixed(1)} NM</td><td>${fm(o.ete)}</td><td>${esc(o.freq)}${o.note ? `<div class=nt>${esc(o.note)}</div>` : ''}</td><td>${c ? c.txt : ''}</td></tr>`; }).join('')}</tbody></table>
       <p class="nt">Rumo calculado entre os pontos do arquivo; RM estimada com declinação de ${DECL}° W, confira na carta.</p>`;
   };
-  const brief = G.desc ? `<h3>Briefing que veio no arquivo</h3><div class="brief">${esc(G.desc).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p>'}</div>` : '<p class="nt">Este GPX não traz briefing dentro dele.</p>';
+  const bdesc = String(G.desc || '').split(/\n\s*\n/).filter(x => !/^\s*(RESUMO|ALERTAS)\b/i.test(x)).join('\n\n').trim();
+  const brief = bdesc ? `<h3>Briefing</h3><div class="brief">${esc(bdesc).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p>'}</div>` : '<p class="nt">Este GPX não traz briefing dentro dele.</p>';
   const nm = (String(G.name || 'rota').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'rota') + '.gpx';
   if (FILE && FILE.files.gpx) URL.revokeObjectURL(FILE.files.gpx);
   const r = FILE = { id: 'arquivo', file: true, o: A.name, on: A.name, d: B.name, dn: isAd(B.name) ? stName(B.name) || B.name : B.name, kinds: ['heli'], var: '', title: G.name,
