@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T11:00:33Z",
+"updated": "2026-12-21T11:10:24Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -15,8 +15,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 211000Z 07002KT CAVOK 23/21 Q1019",
-"obsTime": 1797847200,
+"rawOb": "METAR SBJH 211100Z 34002KT CAVOK 25/21 Q1019",
+"obsTime": 1797850800,
 "src": "REDEMET"
 },
 "SBKP": {
@@ -63,8 +63,8 @@
 },
 "SBDN": {
 "icaoId": "SBDN",
-"rawOb": "METAR SBDN 211000Z 08001KT CAVOK 26/22 Q1016",
-"obsTime": 1797847200,
+"rawOb": "METAR SBDN 211100Z 05003KT CAVOK 27/21 Q1017",
+"obsTime": 1797850800,
 "src": "REDEMET"
 },
 "SBRP": {
@@ -88,6 +88,12 @@
 "SBTA": {
 "icaoId": "SBTA",
 "rawOb": "METAR SBTA 211100Z VRB02KT CAVOK 27/22 Q1018",
+"obsTime": 1797850800,
+"src": "REDEMET"
+},
+"SBAQ": {
+"icaoId": "SBAQ",
+"rawOb": "METAR SBAQ 211100Z 05003KT CAVOK 26/26 Q1018",
 "obsTime": 1797850800,
 "src": "REDEMET"
 }
@@ -204,7 +210,7 @@
 },
 "log": [
 "REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAU,SBAQ,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET consulta metar SBAU,SBML: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
