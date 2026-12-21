@@ -31,6 +31,17 @@ li{margin:4px 0}
 <li>Pense com calma e confira duas vezes coordenadas, altitudes, sentidos e frequências antes de responder.</li>
 </ol>
 
+<h2>0.1 Dados que o site já copia das fontes oficiais (leia primeiro)</h2>
+<p>Algumas fontes oficiais não abrem bem para uma IA (PDF da AIC, páginas da REDEMET que só funcionam com script). Por isso o site copia os dados e publica em texto simples. Use estas cópias primeiro, diga que vieram do site e cite a fonte oficial original e a hora da cópia.</p>
+<ul>
+<li><b>Rede de corredores e trechos</b>: <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html">https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html</a> (mesmos dados em <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json">https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json</a>). Todos os pontos com coordenadas e todas as pernas de REH, REA, VAC e trechos diretos usados nas rotas do site, <b>cada uma num sentido</b>, com altitude, rumo, distância e frequência daquele sentido, tiradas da AIC N 29/26. Se a perna de volta existe, ela está numa linha própria.</li>
+<li><b>METAR, TAF, SIGMET, AIRMET, GAMET, avisos de aeródromo e imagens de radar, satélite e carta SIGWX</b>: <a href="https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json">https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json</a>. Atualizado a cada 10 minutos a partir da API da REDEMET. Campos: <code>updated</code> (hora da cópia, UTC), <code>metar</code>, <code>taf</code>, e em <code>produtos</code>: <code>sigmet</code>, <code>airmet</code>, <code>gamet</code> (das FIR SBCW e SBBS, que cobrem São Paulo), <code>avisos_aerodromo</code>, <code>radar</code>, <code>satelite</code> e <code>sigwx</code> (endereço da imagem oficial e hora). Se puder abrir as imagens, descreva o que elas mostram em relação à rota; se não puder, diga isso e dê o endereço.</li>
+<li><b>Rotas prontas</b>: as páginas do site mostram rotas completas, e os arquivos GPX ficam em <code>https://wagnermarinho-mrn.github.io/Rotas-marte/files/</code>.</li>
+</ul>
+
+<h2>0.2 Antes de escrever "não encontrado"</h2>
+<p>Tente, nesta ordem: a cópia do site acima; a página oficial; uma busca na web pelo nome exato do documento ou do produto; outra página oficial que traga o mesmo dado. Só então escreva "não encontrado" e diga quais caminhos tentou.</p>
+
 <h2>1. Regras de ouro (não negociáveis)</h2>
 <ol>
 <li><b>Só fontes oficiais.</b> Regras, rotas, altitudes, frequências, coordenadas, NOTAM, METAR e TAF vêm só das fontes da seção 7. Sua memória de treinamento não é fonte: use-a, no máximo, para saber onde procurar.</li>
@@ -58,6 +69,14 @@ li{margin:4px 0}
 <ul>
 <li>Use as REA desde a saída, sem REH. Em SBMT, siga a VAC de Marte em vigor. Depois das REA, DCT ao destino.</li>
 </ul>
+<h3>Como ligar os trechos (o ponto em que a IA mais erra)</h3>
+<ul>
+<li>Monte a rota <b>só com pernas que existem</b>: primeiro as da rede do site, depois as que você ler na própria AIC. Siga cada perna no sentido em que ela está publicada.</li>
+<li><b>Não ligue dois corredores por um trecho direto inventado.</b> Se não achar uma ligação publicada entre dois corredores, escreva "ligação não encontrada" e mostre o caminho só por pernas publicadas, mesmo que seja mais longo.</li>
+<li>Trecho direto (DCT) só em dois lugares: da saída até o primeiro ponto de corredor, e do último ponto de corredor até o destino. Mesmo aí, diga se ele cruza zona de controle de aeródromo (CTR ou ATZ), eixo de pista ou área proibida, restrita ou perigosa, e que exige coordenação.</li>
+<li>Prefira a rota que o site já tem quando ela existe, mesmo que pareça mais longa.</li>
+<li>No fim, confira a rota inteira: cada perna existe na rede ou na AIC? Alguma passa sobre aeródromo controlado sem corredor? Se sim, corrija antes de entregar.</li>
+</ul>
 <h3>Coordenadas</h3>
 <ul>
 <li>Use as coordenadas publicadas (AIC, ROTAER, cartas) ou as do GPX do site. Não gere coordenada aproximada para ponto publicado. Ponto sem coordenada publicada: diga "não encontrado".</li>
@@ -74,7 +93,7 @@ li{margin:4px 0}
 </ul>
 <h3>Aeronave</h3>
 <ul>
-<li>Desempenho, consumo, autonomia e limites só do manual oficial do fabricante para o modelo informado (POH ou AFM). Se não achar o manual oficial, escreva "desempenho não encontrado" e use só a velocidade de cruzeiro informada na pergunta.</li>
+<li>Desempenho, consumo, autonomia e limites só do manual oficial do fabricante para o modelo informado (POH ou AFM). O manual completo quase nunca é público: se não achar, escreva "desempenho não encontrado: confira no manual de voo da aeronave" e use só a velocidade de cruzeiro informada na pergunta.</li>
 <li>Não suponha equipamento a bordo. Para o plano de voo, deixe os campos de equipamento para o piloto preencher.</li>
 </ul>
 <h3>Volta</h3>
@@ -86,7 +105,7 @@ li{margin:4px 0}
 <ul>
 <li><b>METAR e TAF</b> (REDEMET) de: origem, destino, alternativa e aeródromos a até 25 NM da linha da rota. Mostre a mensagem crua, a hora de observação ou de emissão e se o TAF cobre a hora da decolagem e a hora estimada de chegada.</li>
 <li><b>Radar e satélite</b> (REDEMET) da região da rota, com a hora da imagem, descritos em palavras (onde há chuva ou nuvem convectiva em relação à rota).</li>
-<li><b>Carta SIGWX</b> de baixos níveis, <b>SIGMET</b>, <b>AIRMET</b> e <b>GAMET</b> válidos para a hora do voo que afetem a rota. Se não houver, diga "nenhum em vigor para a rota" e a hora da consulta.</li>
+<li><b>Carta SIGWX</b> de baixos níveis, <b>SIGMET</b>, <b>AIRMET</b> e <b>GAMET</b> válidos para a hora do voo que afetem a rota. Estão na cópia do site (seção 0.1). Se não houver nenhum, diga "nenhum em vigor nas FIR SBCW e SBBS" e a hora da cópia.</li>
 <li>Compare teto e visibilidade com os mínimos VFR das Regras do Ar em vigor e com os mínimos do aeródromo publicados na carta ou no ROTAER.</li>
 <li>Nascer e pôr do sol (AISWEB) na origem e no destino na data do voo.</li>
 <li>Se a decolagem é para além da validade dos TAF disponíveis, diga que ainda não há previsão oficial para a hora do voo e que o briefing precisa ser refeito perto da hora.</li>
@@ -96,6 +115,8 @@ li{margin:4px 0}
 <ul>
 <li>Consulte no AISWEB os NOTAM em vigor na hora do voo de: origem, destino, alternativa, aeródromos e helipontos a até 10 NM da linha da rota, e dos espaços aéreos que a rota cruza (CTR, TMA, áreas proibidas, restritas e perigosas e a FIR da rota).</li>
 <li>Para cada NOTAM: número, validade (início e fim) e texto. Diga se ele afeta a rota e por quê.</li>
+<li>NOTAM de cada aeródromo: página do aeródromo no AISWEB, <code>https://aisweb.decea.mil.br/?i=aerodromos&amp;codigo=XXXX</code> (troque XXXX pelo indicativo), parte NOTAM.</li>
+<li>NOTAM de FIR, TMA, CTR e áreas: procure no AISWEB, na consulta de NOTAM, pelo indicativo da FIR (SBCW ou SBBS em São Paulo) e do órgão. Se não conseguir, escreva em destaque <b>"NOTAM de área não consultados"</b>, porque eles podem fechar a rota.</li>
 <li>Se não conseguir abrir o AISWEB, escreva em destaque "NOTAM não consultados" e peça ao piloto para conferir lá.</li>
 </ul>
 
@@ -132,7 +153,8 @@ li{margin:4px 0}
 <ul>
 <li>Não use blog, fórum, vídeo, apostila, site de escola ou outra IA como fonte de regra, rota, altitude ou frequência.</li>
 <li>Não use norma revogada ou substituída, nem AIC vencida.</li>
-<li>Não traga câmeras, METAR ou NOTAM de fora da rota.</li>
+<li>Não traga METAR ou NOTAM de fora da rota.</li>
+<li>Não liste câmeras: o site mostra as câmeras do corredor quando o piloto abre o GPX.</li>
 <li>Não use nome de pessoa nem dado pessoal no GPX.</li>
 </ul>
 

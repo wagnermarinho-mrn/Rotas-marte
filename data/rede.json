@@ -1,0 +1,3794 @@
+{
+ "gerado": "21/12/2026 15:19 UTC",
+ "fonte": "AIC N 29/26 (REH e REA da TMA-SP), VAC e ROTAER, como conferidos pelo site em 20/12/2026. Trechos DCT, notas e rumos são do site.",
+ "aviso": "Não é fonte oficial. Confira na AIC em vigor.",
+ "pontos": [
+  {
+   "name": "ABRIL",
+   "lat": -23.502222,
+   "lon": -46.698611,
+   "coord": "23°30'08\"S 046°41'55\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "ALCÂNTARA MACHADO",
+   "lat": -23.552778,
+   "lon": -46.611389,
+   "coord": "23°33'10\"S 046°36'41\"W (AIC)"
+  },
+  {
+   "name": "ALUMÍNIO",
+   "lat": -23.530556,
+   "lon": -47.248056,
+   "coord": "23°31'50\"S 047°14'53\"W (AIC)"
+  },
+  {
+   "name": "ANHANGUERA",
+   "lat": -23.499444,
+   "lon": -46.755833,
+   "coord": "23°29'58\"S 046°45'21\"W (AIC, REA NOVEMBER)"
+  },
+  {
+   "name": "ASSAÍ JUNDIAÍ",
+   "lat": -23.174444,
+   "lon": -46.893611,
+   "coord": "23°10'28\"S 046°53'37\"W (AIC)"
+  },
+  {
+   "name": "AVENIDA MORUMBI",
+   "lat": -23.611667,
+   "lon": -46.712778,
+   "coord": "23°36'42\"S 046°42'46\"W (AIC, REH MORUMBI)"
+  },
+  {
+   "name": "BAHIA",
+   "lat": -23.235,
+   "lon": -46.864167,
+   "coord": "23°14'06\"S 046°51'51\"W (AIC)"
+  },
+  {
+   "name": "BARTIRA",
+   "lat": -23.610556,
+   "lon": -46.560556,
+   "coord": "23°36'38\"S 046°33'38\"W (AIC)"
+  },
+  {
+   "name": "BARUERI",
+   "lat": -23.505,
+   "lon": -46.876667,
+   "coord": "23°30'18\"S 046°52'36\"W (AIC)"
+  },
+  {
+   "name": "BRÁS",
+   "lat": -23.545,
+   "lon": -46.616389,
+   "coord": "23°32'42\"S 046°36'59\"W (AIC Anexo D; a figura da REH dá 23°32'38\"S 046°37'02\"W)"
+  },
+  {
+   "name": "CABREÚVA",
+   "lat": -23.306389,
+   "lon": -47.131389,
+   "coord": "23°18'23\"S 047°07'53\"W (AIC, portão)"
+  },
+  {
+   "name": "CAPIVARI",
+   "lat": -22.996111,
+   "lon": -47.498889,
+   "coord": "22°59'46\"S 047°29'56\"W (AIC, REA)"
+  },
+  {
+   "name": "CEBOLÃO",
+   "lat": -23.526111,
+   "lon": -46.750278,
+   "coord": "23°31'34\"S 046°45'01\"W (AIC)"
+  },
+  {
+   "name": "CERQUILHO",
+   "lat": -23.155833,
+   "lon": -47.753611,
+   "coord": "23°09'21\"S 047°45'13\"W (AIC, REA CHARLIE)"
+  },
+  {
+   "name": "CLUBE",
+   "lat": -23.515,
+   "lon": -47.427222,
+   "coord": "23°30'54\"S 047°25'38\"W (AIC)"
+  },
+  {
+   "name": "COMETA",
+   "lat": -23.517778,
+   "lon": -46.577778,
+   "coord": "23°31'04\"S 046°34'40\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "DESVIO BALÃO",
+   "lat": -22.717194,
+   "lon": -47.692546,
+   "coord": "22°43'02\"S 047°41'33\"W (ponto meu, calculado)"
+  },
+  {
+   "name": "DOM PEDRO",
+   "lat": -23.001944,
+   "lon": -46.778611,
+   "coord": "23°00'07\"S 046°46'43\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "DUTRA",
+   "lat": -23.529167,
+   "lon": -46.590833,
+   "coord": "23°31'45\"S 046°35'27\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "ELEVADO ARICANDUVA",
+   "lat": -23.535,
+   "lon": -46.548333,
+   "coord": "23°32'06\"S 046°32'54\"W (AIC)"
+  },
+  {
+   "name": "ESCOLA PM",
+   "lat": -23.470278,
+   "lon": -46.741667,
+   "coord": "23°28'13\"S 046°44'30\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "ESTADÃO",
+   "lat": -23.512778,
+   "lon": -46.671667,
+   "coord": "23°30'46\"S 046°40'18\"W (AIC, portão)"
+  },
+  {
+   "name": "ESTAÇÃO",
+   "lat": -23.195,
+   "lon": -46.872222,
+   "coord": "23°11'42\"S 046°52'20\"W (AIC)"
+  },
+  {
+   "name": "ESTAÇÃO SALADINO",
+   "lat": -23.6375,
+   "lon": -46.535,
+   "coord": "23°38'15\"S 046°32'06\"W (AIC)"
+  },
+  {
+   "name": "EXTRA COTIA",
+   "lat": -23.6025,
+   "lon": -46.9125,
+   "coord": "23°36'09\"S 046°54'45\"W (AIC)"
+  },
+  {
+   "name": "FÁBRICA FERRAZ",
+   "lat": -23.538611,
+   "lon": -46.39,
+   "coord": "23°32'19\"S 046°23'24\"W (AIC)"
+  },
+  {
+   "name": "GM",
+   "lat": -23.440833,
+   "lon": -46.257222,
+   "coord": "23°26'27\"S 046°15'26\"W (AIC)"
+  },
+  {
+   "name": "GUARAREMA",
+   "lat": -23.413889,
+   "lon": -46.037222,
+   "coord": "23°24'50\"S 046°02'14\"W (AIC, REA BRAVO)"
+  },
+  {
+   "name": "ILHA ANCHIETA",
+   "lat": -23.521944,
+   "lon": -45.082222,
+   "coord": "23°31'19\"S 045°04'56\"W (AIC, REA UNIFORM, través S de Ubatuba)"
+  },
+  {
+   "name": "INDUSTRIAL",
+   "lat": -23.441389,
+   "lon": -47.430833,
+   "coord": "23°26'29\"S 047°25'51\"W (AIC, portão de SDCO)"
+  },
+  {
+   "name": "INTERLIGAÇÃO",
+   "lat": -23.907222,
+   "lon": -46.485556,
+   "coord": "23°54'26\"S 046°29'08\"W (AIC, portão FIZ-Santos)"
+  },
+  {
+   "name": "ITAQUERA",
+   "lat": -23.542222,
+   "lon": -46.465556,
+   "coord": "23°32'32\"S 046°27'56\"W (AIC)"
+  },
+  {
+   "name": "ITU",
+   "lat": -23.266667,
+   "lon": -47.298056,
+   "coord": "23°16'00\"S 047°17'53\"W (AIC, REA)"
+  },
+  {
+   "name": "JARAGUÁ",
+   "lat": -23.451944,
+   "lon": -46.786944,
+   "coord": "23°27'07\"S 046°47'13\"W (AIC)"
+  },
+  {
+   "name": "LINDÓIA",
+   "lat": -22.498333,
+   "lon": -46.660556,
+   "coord": "22°29'54\"S 046°39'38\"W (AIC, REA ECHO (saída da TMA-SP))"
+  },
+  {
+   "name": "LOUVEIRA",
+   "lat": -23.09,
+   "lon": -46.949444,
+   "coord": "23°05'24\"S 046°56'58\"W (AIC)"
+  },
+  {
+   "name": "LUZ",
+   "lat": -23.535,
+   "lon": -46.635278,
+   "coord": "23°32'06\"S 046°38'07\"W (AIC, portão de helicóptero de SBMT)"
+  },
+  {
+   "name": "MAILASQUI",
+   "lat": -23.566944,
+   "lon": -47.072222,
+   "coord": "23°34'01\"S 047°04'20\"W (AIC, portão)"
+  },
+  {
+   "name": "MAIRINQUE",
+   "lat": -23.536389,
+   "lon": -47.188611,
+   "coord": "23°32'11\"S 047°11'19\"W (AIC)"
+  },
+  {
+   "name": "MARCO ZERO",
+   "lat": -23.514444,
+   "lon": -46.726111,
+   "coord": "23°30'52\"S 046°43'34\"W (AIC)"
+  },
+  {
+   "name": "MEMORIAL",
+   "lat": -23.526667,
+   "lon": -46.664444,
+   "coord": "23°31'36\"S 046°39'52\"W (AIC, portão de helicóptero de SBMT)"
+  },
+  {
+   "name": "MERCEDES",
+   "lat": -23.666111,
+   "lon": -46.573333,
+   "coord": "23°39'58\"S 046°34'24\"W (AIC)"
+  },
+  {
+   "name": "MOGI BERTIOGA",
+   "lat": -23.647778,
+   "lon": -46.117222,
+   "coord": "23°38'52\"S 046°07'02\"W (AIC, REA QUEBEC)"
+  },
+  {
+   "name": "MORATO",
+   "lat": -23.255833,
+   "lon": -46.747222,
+   "coord": "23°15'21\"S 046°44'50\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "MORRO PIRIPAU",
+   "lat": -21.128611,
+   "lon": -47.679722,
+   "coord": "21°07'43\"S 047°40'47\"W (ROTAER SBRP, entrada setor E)"
+  },
+  {
+   "name": "MORUNGABA",
+   "lat": -22.8775,
+   "lon": -46.793889,
+   "coord": "22°52'39\"S 046°47'38\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "PALMEIRAS",
+   "lat": -23.643056,
+   "lon": -46.310833,
+   "coord": "23°38'35\"S 046°18'39\"W (AIC, REA QUEBEC)"
+  },
+  {
+   "name": "PARAIBUNA",
+   "lat": -23.388333,
+   "lon": -45.6625,
+   "coord": "23°23'18\"S 045°39'45\"W (AIC, REA TANGO, cruzamento da Tamoios)"
+  },
+  {
+   "name": "PARQUE DO CARMO",
+   "lat": -23.587778,
+   "lon": -46.489722,
+   "coord": "23°35'16\"S 046°29'23\"W (AIC, REA QUEBEC)"
+  },
+  {
+   "name": "PEDRAS",
+   "lat": -22.824722,
+   "lon": -47.573611,
+   "coord": "22°49'29\"S 047°34'25\"W (AIC, REA)"
+  },
+  {
+   "name": "PEDREIRA",
+   "lat": -23.461667,
+   "lon": -46.711111,
+   "coord": "23°27'42\"S 046°42'40\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "PEDÁGIO ANCHIETA",
+   "lat": -23.789167,
+   "lon": -46.519722,
+   "coord": "23°47'21\"S 046°31'11\"W (AIC)"
+  },
+  {
+   "name": "PEDÁGIO CASTELO",
+   "lat": -23.511389,
+   "lon": -46.801389,
+   "coord": "23°30'41\"S 046°48'05\"W (AIC, REA NOVEMBER/CHARLIE)"
+  },
+  {
+   "name": "PEDÁGIO LEROY",
+   "lat": -23.322778,
+   "lon": -46.823889,
+   "coord": "23°19'22\"S 046°49'26\"W (AIC, REA LIMA/DELTA)"
+  },
+  {
+   "name": "PEDÁGIO SENNA",
+   "lat": -23.384167,
+   "lon": -46.153889,
+   "coord": "23°23'03\"S 046°09'14\"W (AIC)"
+  },
+  {
+   "name": "PENTEADO",
+   "lat": -23.489444,
+   "lon": -46.691389,
+   "coord": "23°29'22\"S 046°41'29\"W (AIC, portão de SBMT)"
+  },
+  {
+   "name": "PERUS",
+   "lat": -23.426111,
+   "lon": -46.751667,
+   "coord": "23°25'34\"S 046°45'06\"W (AIC, REA DELTA/ECHO)"
+  },
+  {
+   "name": "PIRAPORA",
+   "lat": -23.396389,
+   "lon": -46.999444,
+   "coord": "23°23'47\"S 046°59'58\"W (AIC)"
+  },
+  {
+   "name": "PONTE ESTAIADA",
+   "lat": -23.612778,
+   "lon": -46.699444,
+   "coord": "23°36'46\"S 046°41'58\"W (AIC, REH PINHEIROS/MORUMBI)"
+  },
+  {
+   "name": "PONTE JAGUARÉ",
+   "lat": -23.545833,
+   "lon": -46.734722,
+   "coord": "23°32'45\"S 046°44'05\"W (AIC, REH PINHEIROS)"
+  },
+  {
+   "name": "PORTO FELIZ",
+   "lat": -23.199722,
+   "lon": -47.573056,
+   "coord": "23°11'59\"S 047°34'23\"W (AIC, REA CHARLIE)"
+  },
+  {
+   "name": "PORTUGUESA",
+   "lat": -23.520556,
+   "lon": -46.618611,
+   "coord": "23°31'14\"S 046°37'07\"W (AIC, portão saída E)"
+  },
+  {
+   "name": "PÃO DE AÇÚCAR",
+   "lat": -23.485556,
+   "lon": -46.769444,
+   "coord": "23°29'08\"S 046°46'10\"W (AIC)"
+  },
+  {
+   "name": "REDENÇÃO",
+   "lat": -23.266389,
+   "lon": -45.504722,
+   "coord": "23°15'59\"S 045°30'17\"W (AIC, REA TANGO e UNIFORM, través E de Redenção da Serra)"
+  },
+  {
+   "name": "REPRESA PARAIBUNA",
+   "lat": -23.526944,
+   "lon": -45.487222,
+   "coord": "23°31'37\"S 045°29'14\"W (AIC, REA ROMEO)"
+  },
+  {
+   "name": "REPRESA RIBEIRÃO",
+   "lat": -23.654167,
+   "lon": -45.823333,
+   "coord": "23°39'15\"S 045°49'24\"W (AIC, REA QUEBEC)"
+  },
+  {
+   "name": "REPRESA SUZANO",
+   "lat": -23.594444,
+   "lon": -46.263333,
+   "coord": "23°35'40\"S 046°15'48\"W (AIC, REA ROMEO)"
+  },
+  {
+   "name": "REPRESA VINHEDO",
+   "lat": -23.031389,
+   "lon": -46.952222,
+   "coord": "23°01'53\"S 046°57'08\"W (AIC, portão CTR-JD)"
+  },
+  {
+   "name": "RODOANEL CASTELO",
+   "lat": -23.508889,
+   "lon": -46.821389,
+   "coord": "23°30'32\"S 046°49'17\"W (AIC)"
+  },
+  {
+   "name": "RODOANEL NORTE",
+   "lat": -23.5775,
+   "lon": -46.346667,
+   "coord": "23°34'39\"S 046°20'48\"W (AIC, REA ROMEO)"
+  },
+  {
+   "name": "RODOANEL RAPOSO",
+   "lat": -23.592222,
+   "lon": -46.810278,
+   "coord": "23°35'32\"S 046°48'37\"W (AIC)"
+  },
+  {
+   "name": "RODOANEL SUL",
+   "lat": -23.6225,
+   "lon": -46.3675,
+   "coord": "23°37'21\"S 046°22'03\"W (AIC, REA QUEBEC)"
+  },
+  {
+   "name": "RONDON",
+   "lat": -23.231111,
+   "lon": -47.443889,
+   "coord": "23°13'52\"S 047°26'38\"W (AIC, REA CHARLIE/ALFA)"
+  },
+  {
+   "name": "ROTATÓRIA LOUVEIRA",
+   "lat": -23.050833,
+   "lon": -46.962222,
+   "coord": "23°03'03\"S 046°57'44\"W (AIC; a AIC imprime S na longitude)"
+  },
+  {
+   "name": "SALESÓPOLIS",
+   "lat": -23.530556,
+   "lon": -45.846111,
+   "coord": "23°31'50\"S 045°50'46\"W (AIC, REA BRAVO e TANGO)"
+  },
+  {
+   "name": "SANTANA",
+   "lat": -23.444722,
+   "lon": -46.918056,
+   "coord": "23°26'41\"S 046°55'05\"W (AIC, REA CHARLIE)"
+  },
+  {
+   "name": "SANTOS DUMONT",
+   "lat": -22.932778,
+   "lon": -47.073889,
+   "coord": "22°55'58\"S 047°04'26\"W (AIC, portão Amarais)"
+  },
+  {
+   "name": "SBAU",
+   "lat": -21.144167,
+   "lon": -50.426389,
+   "coord": "21°08'39\"S 050°25'35\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBBU",
+   "lat": -22.345,
+   "lon": -49.053889,
+   "coord": "22°20'42\"S 049°03'14\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBDN",
+   "lat": -22.175,
+   "lon": -51.424444,
+   "coord": "22°10'30\"S 051°25'28\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBMT",
+   "lat": -23.509167,
+   "lon": -46.6375,
+   "coord": "23°30'33\"S 046°38'15\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBRP",
+   "lat": -21.136389,
+   "lon": -47.776667,
+   "coord": "21°08'11\"S 047°46'36\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBSR",
+   "lat": -20.817222,
+   "lon": -49.406944,
+   "coord": "20°49'02\"S 049°24'25\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SDCO",
+   "lat": -23.477778,
+   "lon": -47.49,
+   "coord": "23°28'40\"S 047°29'24\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SDPM",
+   "lat": -23.600556,
+   "lon": -46.713056,
+   "coord": "23°36'02\"S 046°42'47\"W (AISWEB, heliponto)"
+  },
+  {
+   "name": "SDPW",
+   "lat": -22.710556,
+   "lon": -47.619444,
+   "coord": "22°42'38\"S 047°37'10\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SDUB",
+   "lat": -23.441389,
+   "lon": -45.076111,
+   "coord": "23°26'29\"S 045°04'34\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SDYH",
+   "lat": -22.929167,
+   "lon": -47.082778,
+   "coord": "22°55'45\"S 047°04'58\"W (ROTAER)"
+  },
+  {
+   "name": "SDZB",
+   "lat": -23.985556,
+   "lon": -46.284444,
+   "coord": "23°59'08\"S 046°17'04\"W (AISWEB, heliponto)"
+  },
+  {
+   "name": "SERRA NEGRA",
+   "lat": -22.58,
+   "lon": -46.688889,
+   "coord": "22°34'48\"S 046°41'20\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "SHOPPING TATUAPÉ",
+   "lat": -23.538889,
+   "lon": -46.576111,
+   "coord": "23°32'20\"S 046°34'34\"W (AIC)"
+  },
+  {
+   "name": "SJCI",
+   "lat": -23.194444,
+   "lon": -45.874167,
+   "coord": "23°11'40\"S 045°52'27\"W (ROTAER)"
+  },
+  {
+   "name": "SJDO",
+   "lat": -23.821944,
+   "lon": -45.371389,
+   "coord": "23°49'19\"S 045°22'17\"W (AISWEB, heliponto)"
+  },
+  {
+   "name": "SJRX",
+   "lat": -24.034167,
+   "lon": -46.493611,
+   "coord": "24°02'03\"S 046°29'37\"W (ROTAER)"
+  },
+  {
+   "name": "SUZANO",
+   "lat": -23.534167,
+   "lon": -46.308056,
+   "coord": "23°32'03\"S 046°18'29\"W (AIC)"
+  },
+  {
+   "name": "SÃO ROQUE",
+   "lat": -23.542778,
+   "lon": -47.136111,
+   "coord": "23°32'34\"S 047°08'10\"W (AIC)"
+  },
+  {
+   "name": "TRAVÉS AMPARO",
+   "lat": -22.718333,
+   "lon": -46.737222,
+   "coord": "22°43'06\"S 046°44'14\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "TRAVÉS JARINU",
+   "lat": -23.129722,
+   "lon": -46.762778,
+   "coord": "23°07'47\"S 046°45'46\"W (AIC, REA ECHO)"
+  },
+  {
+   "name": "TREVO ANCHIETA",
+   "lat": -23.763611,
+   "lon": -46.534167,
+   "coord": "23°45'49\"S 046°32'03\"W (AIC)"
+  },
+  {
+   "name": "TREVO ANHANGUERA-BANDEIRANTES",
+   "lat": -23.261944,
+   "lon": -46.866389,
+   "coord": "23°15'43\"S 046°51'59\"W (AIC, portão CTR-JD)"
+  },
+  {
+   "name": "UNIP",
+   "lat": -23.258333,
+   "lon": -45.945833,
+   "coord": "23°15'30\"S 045°56'45\"W (AIC, chamada compulsória TWR-SJ)"
+  },
+  {
+   "name": "USINA CARAGUÁ",
+   "lat": -23.660833,
+   "lon": -45.491667,
+   "coord": "23°39'39\"S 045°29'30\"W (AIC, REA QUEBEC/FOXTROT)"
+  },
+  {
+   "name": "UTINGA",
+   "lat": -23.624167,
+   "lon": -46.541389,
+   "coord": "23°37'27\"S 046°32'29\"W (AIC)"
+  },
+  {
+   "name": "VARGEM GRANDE",
+   "lat": -23.605556,
+   "lon": -47.016389,
+   "coord": "23°36'20\"S 047°00'59\"W (AIC)"
+  },
+  {
+   "name": "VD ANTÁRTICA",
+   "lat": -23.524722,
+   "lon": -46.670833,
+   "coord": "23°31'29\"S 046°40'15\"W (AIC, REH MARTE)"
+  },
+  {
+   "name": "VD GDE SÃO PAULO",
+   "lat": -23.586667,
+   "lon": -46.598056,
+   "coord": "23°35'12\"S 046°35'53\"W (AIC)"
+  },
+  {
+   "name": "VD SÃO CARLOS",
+   "lat": -23.567222,
+   "lon": -46.603889,
+   "coord": "23°34'02\"S 046°36'14\"W (AIC)"
+  },
+  {
+   "name": "ÉDEN",
+   "lat": -23.41,
+   "lon": -47.400833,
+   "coord": "23°24'36\"S 047°24'03\"W (AIC, REA ALFA)"
+  }
+ ],
+ "pernas": [
+  {
+   "de": "AVENIDA MORUMBI",
+   "para": "SDPM",
+   "via": "Aproximação ao heliponto",
+   "alt": "conforme CONTROLE HELICÓPTERO; até 3100 ft num raio de 5 km do heliponto (ROTAER)",
+   "rm": 21,
+   "nm": 0.7,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Heliponto privado: operação civil só com autorização prévia do Governo do Estado. Só opera com Congonhas em VFR (ROTAER). Proibido sobrevoar o Palácio.",
+   "rotas": [
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "SJCI",
+   "para": "UNIP",
+   "via": "CTR-SJ",
+   "alt": "conforme TWR",
+   "rm": 248,
+   "nm": 5.5,
+   "freq": "TORRE SÃO JOSÉ 118,500",
+   "nota": "Saída pelo portão UNIP conforme a TWR. Para cruzar o prolongamento da pista 16/34 é preciso autorização.",
+   "rotas": [
+    "sjci-sbmt"
+   ]
+  },
+  {
+   "de": "UNIP",
+   "para": "SJCI",
+   "via": "CTR-SJ",
+   "alt": "conforme TWR",
+   "rm": 68,
+   "nm": 5.5,
+   "freq": "TORRE SÃO JOSÉ 118,500",
+   "nota": "Para cruzar o prolongamento do eixo da pista 16/34 é preciso autorização da TWR. Todas as operações do heliponto dependem da autorização da TWR-SJ (ROTAER).",
+   "rotas": [
+    "sbmt-sjci"
+   ]
+  },
+  {
+   "de": "ABRIL",
+   "para": "SBMT",
+   "via": "Circuito de SBMT (VAC)",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 119,
+   "nm": 3.4,
+   "freq": "TORRE MARTE 133,350; após o pouso SOLO 121,600",
+   "nota": "Velocidade máxima recomendada de 160 kt nos portões de Marte.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "COMETA",
+   "para": "SBMT",
+   "via": "Circuito de SBMT (VAC)",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 301,
+   "nm": 3.3,
+   "freq": "TORRE MARTE 133,350; após o pouso SOLO 121,600",
+   "nota": "Velocidade máxima recomendada de 160 kt nos portões de Marte.",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "INDUSTRIAL",
+   "para": "SDCO",
+   "via": "Circuito de SDCO",
+   "alt": "conforme TORRE SOROCABA (circuito)",
+   "rm": 258,
+   "nm": 3.9,
+   "freq": "TORRE SOROCABA 118,800; após o pouso SOLO 121,800",
+   "nota": "Entrada no circuito pelo setor E, conforme a TWR e a VAC de SDCO.",
+   "rotas": [
+    "sbmt-sdco-rea"
+   ]
+  },
+  {
+   "de": "CERQUILHO",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 325°)",
+   "rm": 325,
+   "nm": 86.9,
+   "freq": "Saindo da TMA-SP, APP da área (ver ERC). Antes de chegar: ATIS BAURU 127,875, depois AFIS BAURU 121,300",
+   "nota": "Centro de paraquedismo de Boituva ao sul da rota: confira NOTAM. Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Entrada no circuito conforme a VAC de SBBU.",
+   "rotas": [
+    "sbmt-sbbu-rea"
+   ]
+  },
+  {
+   "de": "CERQUILHO",
+   "para": "SBDN",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 306°)",
+   "rm": 306,
+   "nm": 211.7,
+   "freq": "Saindo da TMA-SP, APP da área (ver ERC). Chegada: TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450",
+   "nota": "Trecho longo, sem escala; passa uns 20 NM ao sul de Bauru (SBBU, ATIS 127,875 e AFIS 121,300) se precisar abastecer. Cuesta de Botucatu (cerca de 3000 ft, aproximado) no começo do trecho.",
+   "rotas": [
+    "sbmt-sbdn-rea"
+   ]
+  },
+  {
+   "de": "DESVIO BALÃO",
+   "para": "SBAU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft; 6500 ft se o teto deixar (Serra de São Pedro/Itaqueri)",
+   "rm": 323,
+   "nm": 179.2,
+   "freq": "APP-YS 122,400; depois o APP da área (ver ERC). confira o AFIS de SBAU no NOTAM",
+   "nota": "Trecho longo sobre canavial. SBAU: confira no NOTAM o horário do AFIS. Concentração de pássaros perto da RWY 05.",
+   "rotas": [
+    "sbmt-sbau-rea"
+   ]
+  },
+  {
+   "de": "GUARAREMA",
+   "para": "PEDÁGIO SENNA",
+   "via": "DCT",
+   "alt": "sugestão 3500 ft (não publicada)",
+   "rm": 308,
+   "nm": 6.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "A AIC não publica ligação entre a REA BRAVO em GUARAREMA e a REH SENNA; siga a Carvalho Pinto/Ayrton Senna.",
+   "rotas": [
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "ILHA ANCHIETA",
+   "para": "SDUB",
+   "via": "DCT",
+   "alt": "sugestão: desça sobre o mar até 1400 ft (circuito de helicóptero)",
+   "rm": 26,
+   "nm": 4.8,
+   "freq": "FCA UBATUBA 124,525 (ATZ Ubatuba)",
+   "nota": "Desça sobre a baía, ao sul da cidade. Coordene na FCA de Ubatuba antes de entrar na ATZ. Circuito de tráfego de helicóptero a 1400 ft por causa de obstáculos.",
+   "rotas": [
+    "sbmt-sdub",
+    "sbmt-sdub-rea",
+    "sjci-sdub"
+   ]
+  },
+  {
+   "de": "INTERLIGAÇÃO",
+   "para": "SJRX",
+   "via": "DCT",
+   "alt": "descida para pouso; sem altitude publicada",
+   "rm": 205,
+   "nm": 7.6,
+   "freq": "RÁDIO SANTOS 118,650",
+   "nota": "O heliponto fica no través do portão TRAVÉS ÁGUIA. Área SBR abaixo de 2500 ft (asa-delta, parapente e paramotor) na REA FOXTROT. Heliponto privado, sem frequência publicada.",
+   "rotas": [
+    "sbmt-sjrx"
+   ]
+  },
+  {
+   "de": "INTERLIGAÇÃO",
+   "para": "PEDÁGIO ANCHIETA",
+   "via": "DCT",
+   "alt": "sem altitude publicada (DCT); chegue em PEDÁGIO ANCHIETA a 3300-3500 ft",
+   "rm": 7,
+   "nm": 7.3,
+   "freq": "RÁDIO SANTOS 118,650 até o portão; depois FCA SUL 126,650",
+   "nota": "Subida da Serra do Mar, onde neblina e teto baixo são comuns. A REA SIERRA passa acima, de 4000 a 4300 ft.",
+   "rotas": [
+    "sjrx-sbmt"
+   ]
+  },
+  {
+   "de": "ITU",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft: desça de 4800 ft depois de ITU (abaixo de 5000 ft enquanto sob a TMA-SP)",
+   "rm": 321,
+   "nm": 111.8,
+   "freq": "FCA NORTE 135,675 até sair da TMA-SP; depois APP Bauru (frequência não está no ROTAER, ver ERC). Antes de chegar: ATIS BAURU 127,875, depois AFIS BAURU 121,300",
+   "nota": "Centro de paraquedismo de Boituva ao sul da rota: confira NOTAM. Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Entrada no circuito conforme a VAC de SBBU.",
+   "rotas": [
+    "sbmt-sbbu",
+    "sbmt-sbdn"
+   ]
+  },
+  {
+   "de": "ITU",
+   "para": "SBAU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft: desça de 4800 ft depois de ITU (abaixo de 5000 ft enquanto sob a TMA-SP)",
+   "rm": 327,
+   "nm": 215.6,
+   "freq": "FCA NORTE 135,675 até sair da TMA-SP; depois o APP da área (ver ERC). Perto de Araçatuba: RÁDIO ARAÇATUBA 130,600",
+   "nota": "Centro de paraquedismo de Boituva ao sul da rota: confira NOTAM. Cuesta de Botucatu na primeira metade do trecho. Trecho longo: confira a autonomia.",
+   "rotas": [
+    "sbmt-sbau"
+   ]
+  },
+  {
+   "de": "LINDÓIA",
+   "para": "SBRP",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 345°)",
+   "rm": 345,
+   "nm": 102.7,
+   "freq": "Saindo da TMA-SP em LINDÓIA: APP da área (ver ERC). Chegada: TORRE RIBEIRÃO 118,000; após o pouso SOLO 121,600",
+   "nota": "Serras perto de Lindóia e Serra Negra no começo do trecho (acima de 4000 ft em alguns morros, aproximado): mantenha 6500 ft até passar a serra se o teto deixar. Entrada setor E pelo Morro Piripau (VAC de SBRP).",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "MORRO PIRIPAU",
+   "para": "PEDRAS",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 199°); abaixo de 5000 ft ao entrar sob a TMA-SP",
+   "rm": 199,
+   "nm": 102.0,
+   "freq": "Saindo do CTR Ribeirão: APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400",
+   "nota": "Rio Claro e a área da AFA (Pirassununga) perto da rota. Cuesta de Analândia e Serra de Itaqueri a oeste (até cerca de 3300 ft).",
+   "rotas": [
+    "sbrp-sbmt"
+   ]
+  },
+  {
+   "de": "PARAIBUNA",
+   "para": "SJDO",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 171°); chegue sobre o mar abaixo das nuvens antes de cruzar o canal",
+   "rm": 171,
+   "nm": 30.6,
+   "freq": "FCA SUL 126,650 até a serra; depois FCA LITORAL 122,925",
+   "nota": "Siga a Rodovia dos Tamoios na descida da Serra do Mar (cerca de 3000 ft, aproximado) até Caraguatatuba e cruze o canal de São Sebastião. Heliponto privado em Ilhabela.",
+   "rotas": [
+    "sbmt-sjdo",
+    "sjci-sjdo"
+   ]
+  },
+  {
+   "de": "PEDRAS",
+   "para": "MORRO PIRIPAU",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft depois de sair da TMA-SP (até lá, no máximo 5000 ft)",
+   "rm": 18,
+   "nm": 102.0,
+   "freq": "APP-YS 122,400; antes do CTR Ribeirão: ATIS RIBEIRÃO 127,425 e TORRE RIBEIRÃO 118,000",
+   "nota": "Cuesta de Analândia e Serra de Itaqueri a oeste (até cerca de 3300 ft). Rio Claro e área da AFA (Pirassununga) perto da rota.",
+   "rotas": [
+    "sbmt-sbrp"
+   ]
+  },
+  {
+   "de": "PEDRAS",
+   "para": "SBSR",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft; 6500 ft se o teto deixar, por causa da Serra de Itaqueri",
+   "rm": 341,
+   "nm": 158.0,
+   "freq": "APP-YS 122,400; depois o APP da área (ver ERC). Chegada: RÁDIO RIO PRETO 130,850",
+   "nota": "Serra de Itaqueri / São Pedro (cerca de 3400 ft) na rota, uns 25 NM depois de PEDRAS. Entrada no circuito pelo portão do setor SE (coordenada na VAC).",
+   "rotas": [
+    "sbmt-sbsr",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "PEDÁGIO ANCHIETA",
+   "para": "INTERLIGAÇÃO",
+   "via": "DCT",
+   "alt": "sem altitude publicada (DCT); mantenha 3300 ft até passar a borda da serra",
+   "rm": 187,
+   "nm": 7.3,
+   "freq": "RÁDIO SANTOS 118,650 antes do portão (DLY 1030-2130Z)",
+   "nota": "Descida da Serra do Mar, onde neblina e teto baixo são comuns. A REA SIERRA passa acima, de 4000 a 4300 ft.",
+   "rotas": [
+    "sbmt-sjrx"
+   ]
+  },
+  {
+   "de": "PEDÁGIO ANCHIETA",
+   "para": "SDZB",
+   "via": "DCT",
+   "alt": "sem altitude publicada: mantenha 3300 ft até passar a borda da serra, depois desça sobre o estuário",
+   "rm": 154,
+   "nm": 17.5,
+   "freq": "RÁDIO SANTOS 118,650 antes de descer a serra (DLY 1030-2130Z)",
+   "nota": "Passa a leste de Cubatão e sobre o porto de Santos. A Base Aérea de Santos (SBST) fica uns 4 NM ao norte do heliponto: chame a Rádio Santos antes. Fora do horário da Rádio Santos, coordene na frequência que o ROTAER do SDZB indica.",
+   "rotas": [
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "PEDÁGIO SENNA",
+   "para": "UNIP",
+   "via": "DCT",
+   "alt": "sugestão 3500 ft (não publicada)",
+   "rm": 79,
+   "nm": 13.7,
+   "freq": "FCA SUL 126,650; antes de UNIP, ATIS SÃO JOSÉ 127,925; em UNIP, TORRE SÃO JOSÉ 118,500 (chamada compulsória)",
+   "nota": "Segue a Carvalho Pinto e a Dutra por Jacareí. Sem contato com a TWR em UNIP, aguarde em espera em UNIP (AIC 5.4.14, nota 2).",
+   "rotas": [
+    "sbmt-sjci"
+   ]
+  },
+  {
+   "de": "PEDÁGIO SENNA",
+   "para": "GUARAREMA",
+   "via": "DCT",
+   "alt": "sugestão 3500 ft (não publicada)",
+   "rm": 128,
+   "nm": 6.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "A AIC não publica ligação entre o fim da REH SENNA e a posição GUARAREMA da REA BRAVO. Siga a Ayrton Senna/Carvalho Pinto até a cidade de Guararema.",
+   "rotas": [
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "REPRESA VINHEDO",
+   "para": "SANTOS DUMONT",
+   "via": "DCT",
+   "alt": "sugestão: 3300 ft, descendo para 3000 ft ao chegar em SANTOS DUMONT (altitude da REH ANHANGUERA NORTE)",
+   "rm": 333,
+   "nm": 9.0,
+   "freq": "TORRE (Viracopos) 118,250 antes de entrar na CTR-Campinas (ATIS 127,825); em SANTOS DUMONT, RÁDIO AMARAIS 118,125",
+   "nota": "A AIC só deixa helicóptero entrar na CTR-Campinas para pousar em heliponto, nunca para cruzar. SANTOS DUMONT é portão de Amarais e início da REH ANHANGUERA NORTE.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "SANTOS DUMONT",
+   "para": "REPRESA VINHEDO",
+   "via": "DCT",
+   "alt": "sugestão 3300 ft (não publicada)",
+   "rm": 153,
+   "nm": 9.0,
+   "freq": "TORRE (Viracopos) 118,250 até sair da CTR-Campinas; antes de REPRESA VINHEDO, TORRE JUNDIAÍ 118,750 (contato compulsório)",
+   "nota": "A AIC só deixa helicóptero na CTR-Campinas para pousar ou decolar em heliponto, nunca para cruzar.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "SBAU",
+   "para": "PEDRAS",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 144°); chegar em PEDRAS abaixo de 4500 ft",
+   "rm": 144,
+   "nm": 188.2,
+   "freq": "Saída de SBAU: confira o AFIS no NOTAM; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400",
+   "nota": "Trecho longo sobre canavial. Serra de São Pedro / Itaqueri (cerca de 3400 ft) antes de PEDRAS. Concentração de pássaros perto da RWY 05 de SBAU.",
+   "rotas": [
+    "sbau-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SBAU",
+   "para": "ITU",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 148°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft",
+   "rm": 148,
+   "nm": 215.6,
+   "freq": "Saída de SBAU: confira o AFIS no NOTAM; depois o APP da área (ver ERC); ao entrar na TMA-SP, FCA NORTE 135,675",
+   "nota": "Trecho longo sobre canavial. Concentração de pássaros perto da RWY 05 de SBAU.",
+   "rotas": [
+    "sbau-sbmt"
+   ]
+  },
+  {
+   "de": "SBAU",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 155°)",
+   "rm": 155,
+   "nm": 105.1,
+   "freq": "Saída: RÁDIO ARAÇATUBA 130,600; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300",
+   "nota": "Concentração de pássaros perto da RWY 05 de SBAU. Entrada no circuito conforme a VAC de SBBU.",
+   "rotas": [
+    "sbau-sbbu"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "SBDN",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft",
+   "rm": 295,
+   "nm": 132.1,
+   "freq": "Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450",
+   "nota": "Abastecimento em SBBU antes deste trecho.",
+   "rotas": [
+    "sbmt-sbdn",
+    "sbbu-sbdn"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "CERQUILHO",
+   "via": "DCT",
+   "alt": "chegar em CERQUILHO entre 5000 e 6500 ft (faixa da REA CHARLIE no sentido leste)",
+   "rm": 146,
+   "nm": 86.9,
+   "freq": "ATIS BAURU 127,875 e AFIS BAURU 121,300 na saída; depois o APP da área (ver ERC); antes de CERQUILHO, FCA NORTE 135,675",
+   "nota": "Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Centro de paraquedismo de Boituva perto da rota: confira NOTAM.",
+   "rotas": [
+    "sbbu-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "ITU",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 141°); abaixo de 5000 ft ao entrar sob a TMA-SP; chegar em ITU a 4800-5000 ft",
+   "rm": 141,
+   "nm": 111.8,
+   "freq": "ATIS BAURU 127,875 e AFIS BAURU 121,300 na saída; depois o APP da área (ver ERC); ao entrar na TMA-SP, FCA NORTE 135,675",
+   "nota": "Cuesta de Botucatu (cerca de 3000 ft, aproximado) no meio do trecho. Centro de paraquedismo de Boituva perto da rota: confira NOTAM.",
+   "rotas": [
+    "sbbu-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "SBAU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 334°)",
+   "rm": 334,
+   "nm": 105.1,
+   "freq": "Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO ARAÇATUBA 130,600",
+   "nota": "Trecho sobre canavial e pasto. Concentração de pássaros perto da RWY 05 de SBAU.",
+   "rotas": [
+    "sbbu-sbau"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "SBSR",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 009°)",
+   "rm": 9,
+   "nm": 93.8,
+   "freq": "Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: RÁDIO RIO PRETO 130,850",
+   "nota": "Entrada no circuito pelo portão da VAC de SBSR.",
+   "rotas": [
+    "sbbu-sbsr"
+   ]
+  },
+  {
+   "de": "SBBU",
+   "para": "SBRP",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 066°)",
+   "rm": 66,
+   "nm": 101.7,
+   "freq": "Saída: ATIS BAURU 127,875 e AFIS BAURU 121,300; em rota, APP da área (ver ERC). Chegada: ATIS RIBEIRÃO 127,425 e TORRE RIBEIRÃO 118,000; após o pouso SOLO 121,600",
+   "nota": "Cuesta de Analândia e Serra de Itaqueri perto da rota (até cerca de 3300 ft, aproximado). Entrada conforme a VAC de SBRP.",
+   "rotas": [
+    "sbbu-sbrp"
+   ]
+  },
+  {
+   "de": "SBDN",
+   "para": "CERQUILHO",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 128°); chegar em CERQUILHO entre 5000 e 6500 ft (faixa da REA CHARLIE no sentido leste)",
+   "rm": 128,
+   "nm": 211.7,
+   "freq": "TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450 na saída; depois o APP da área (ver ERC); antes de CERQUILHO, FCA NORTE 135,675",
+   "nota": "Trecho longo, sem escala; passa uns 20 NM ao sul de Bauru (SBBU) se precisar abastecer. Cuesta de Botucatu (cerca de 3000 ft, aproximado) no fim do trecho.",
+   "rotas": [
+    "sbdn-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SBDN",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 116°)",
+   "rm": 116,
+   "nm": 132.1,
+   "freq": "TORRE PRUDENTE 118,450 (DLY 0900-2300Z) ou AFIS PRUDENTE 125,450; em rota, APP da área (ver ERC); chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300",
+   "nota": "Escala para abastecer em Bauru, como na ida.",
+   "rotas": [
+    "sbdn-sbmt",
+    "sbdn-sbbu"
+   ]
+  },
+  {
+   "de": "SBRP",
+   "para": "LINDÓIA",
+   "via": "DCT",
+   "alt": "chegar em LINDÓIA entre 5000 e 6000 ft (faixa da REA ECHO no sentido sul)",
+   "rm": 165,
+   "nm": 102.7,
+   "freq": "TORRE RIBEIRÃO 118,000 na saída; depois o APP da área (ver ERC); antes de LINDÓIA, FCA NORTE 135,675",
+   "nota": "Saída conforme a VAC de SBRP. Serras perto de Lindóia e Serra Negra (acima de 4000 ft em alguns morros, aproximado).",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SBRP",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 246°)",
+   "rm": 246,
+   "nm": 101.7,
+   "freq": "Saída: TORRE RIBEIRÃO 118,000; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300",
+   "nota": "Saída conforme a VAC de SBRP. Cuesta de Analândia perto da rota (cerca de 3300 ft, aproximado).",
+   "rotas": [
+    "sbrp-sbbu"
+   ]
+  },
+  {
+   "de": "SBSR",
+   "para": "PEDRAS",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 162°); 6500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft",
+   "rm": 162,
+   "nm": 158.0,
+   "freq": "RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400",
+   "nota": "Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.",
+   "rotas": [
+    "sbsr-sbmt-rea",
+    "sbsr-sbmt"
+   ]
+  },
+  {
+   "de": "SBSR",
+   "para": "SBBU",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 189°)",
+   "rm": 189,
+   "nm": 93.8,
+   "freq": "Saída: RÁDIO RIO PRETO 130,850; em rota, APP da área (ver ERC). Chegada: ATIS BAURU 127,875 e AFIS BAURU 121,300",
+   "nota": "Saída conforme a VAC de SBSR. Entrada no circuito conforme a VAC de SBBU.",
+   "rotas": [
+    "sbsr-sbbu"
+   ]
+  },
+  {
+   "de": "SDUB",
+   "para": "ILHA ANCHIETA",
+   "via": "DCT",
+   "alt": "suba sobre o mar; chegar em ILHA ANCHIETA entre 4400 e 7000 ft",
+   "rm": 206,
+   "nm": 4.8,
+   "freq": "FCA UBATUBA 124,525; depois FCA LITORAL 122,925",
+   "nota": "Saia da ATZ de Ubatuba pelo mar, ao sul da cidade. Pista curta (940 m): confira o desempenho.",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sdub-sbmt",
+    "sdub-sjci"
+   ]
+  },
+  {
+   "de": "SDZB",
+   "para": "PEDÁGIO ANCHIETA",
+   "via": "DCT",
+   "alt": "sem altitude publicada: suba sobre o estuário e chegue em PEDÁGIO ANCHIETA a 3300-3500 ft",
+   "rm": 334,
+   "nm": 17.5,
+   "freq": "RÁDIO SANTOS 118,650 na saída (DLY 1030-2130Z); depois FCA SUL 126,650",
+   "nota": "Base Aérea de Santos (SBST) uns 4 NM ao norte: informe a Rádio Santos. Serra do Mar na subida (cerca de 2600 ft, aproximado).",
+   "rotas": [
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "SJDO",
+   "para": "PARAIBUNA",
+   "via": "DCT",
+   "alt": "sugestão 4500 ft (nível VFR para RM 351°); chegue em PARAIBUNA a 4100-4300 ft (faixa da REA TANGO)",
+   "rm": 351,
+   "nm": 30.6,
+   "freq": "FCA LITORAL 122,925; na serra, FCA SUL 126,650",
+   "nota": "Cruze o canal e suba pela Rodovia dos Tamoios (Serra do Mar, cerca de 3000 ft, aproximado).",
+   "rotas": [
+    "sjdo-sbmt",
+    "sjdo-sjci"
+   ]
+  },
+  {
+   "de": "SJDO",
+   "para": "REPRESA PARAIBUNA",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 002°); chegue na REPRESA PARAIBUNA entre 4600 e 6000 ft (faixa da REA ROMEO)",
+   "rm": 2,
+   "nm": 18.8,
+   "freq": "FCA LITORAL 122,925; depois FCA SUL 126,650",
+   "nota": "Cruze o canal e suba sobre a Serra do Mar (cerca de 3000 ft, aproximado) até a represa.",
+   "rotas": [
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SJRX",
+   "para": "INTERLIGAÇÃO",
+   "via": "DCT",
+   "alt": "subida após a decolagem; sem altitude publicada",
+   "rm": 25,
+   "nm": 7.6,
+   "freq": "RÁDIO SANTOS 118,650 (DLY 1030-2130Z)",
+   "nota": "Saída pelo portão INTERLIGAÇÃO. Área SBR abaixo de 2500 ft (asa-delta, parapente e paramotor) perto da orla.",
+   "rotas": [
+    "sjrx-sbmt"
+   ]
+  },
+  {
+   "de": "UNIP",
+   "para": "PEDÁGIO SENNA",
+   "via": "DCT",
+   "alt": "sugestão 3500 ft (não publicada)",
+   "rm": 259,
+   "nm": 13.7,
+   "freq": "TORRE SÃO JOSÉ 118,500 até UNIP; depois FCA SUL 126,650",
+   "nota": "Segue a Dutra e a Carvalho Pinto por Jacareí; trecho sem corredor publicado.",
+   "rotas": [
+    "sjci-sbmt"
+   ]
+  },
+  {
+   "de": "USINA CARAGUÁ",
+   "para": "SJDO",
+   "via": "DCT",
+   "alt": "sugestão 5500 ft (nível VFR para RM 168°); desça sobre Caraguatatuba e o canal de São Sebastião",
+   "rm": 168,
+   "nm": 11.7,
+   "freq": "FCA LITORAL 122,925 (classe G)",
+   "nota": "Cruze o canal de São Sebastião. Heliponto privado em Ilhabela.",
+   "rotas": [
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "PEDRAS",
+   "para": "DESVIO BALÃO",
+   "via": "DCT (desvio)",
+   "alt": "sugestão 4500 ft",
+   "rm": 336,
+   "nm": 9.2,
+   "freq": "APP-YS 122,400",
+   "nota": "Desvio de 2 NM ao norte de uma área de balonismo que estava em NOTAM quando a rota foi feita (raio 3 NM, GND-FL050). Confira se ela continua ativa; sem ela, dá para ir direto de PEDRAS.",
+   "rotas": [
+    "sbmt-sbau-rea"
+   ]
+  },
+  {
+   "de": "PARAIBUNA",
+   "para": "SJCI",
+   "via": "DCT pela Rodovia dos Tamoios, depois CTR-SJ",
+   "alt": "saia de PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO); desça para entrar na CTR-SJ conforme a TWR",
+   "rm": 337,
+   "nm": 16.5,
+   "freq": "FCA SUL 126,650; ATIS SÃO JOSÉ 127,925 antes; TORRE SÃO JOSÉ 118,500 (chamada compulsória)",
+   "nota": "A chegada passa pela final da pista 33 de SBSJ: combine a entrada com a TWR.",
+   "rotas": [
+    "sjdo-sjci"
+   ]
+  },
+  {
+   "de": "PEDRAS",
+   "para": "SDPW",
+   "via": "DCT → circuito (VAC)",
+   "alt": "descida para o circuito: helicóptero a 2500 ft ou mais (VAC)",
+   "rm": 1,
+   "nm": 7.3,
+   "freq": "APP-YS 122,400 ao sair da TMA-SP em PEDRAS (AIC); perto de SDPW: FCA PIRACICABA 125,125",
+   "nota": "Entrada no circuito conforme a VAC de SDPW (pontos PEDRAS e PIRACICABA). Aviões de instrução perto do aeródromo; urubus na THR 17.",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sdpw-rea"
+   ]
+  },
+  {
+   "de": "REDENÇÃO",
+   "para": "SJCI",
+   "via": "DCT, depois CTR-SJ",
+   "alt": "desça para entrar na CTR-SJ conforme a TWR",
+   "rm": 304,
+   "nm": 20.8,
+   "freq": "ATIS SÃO JOSÉ 127,925 antes; TORRE SÃO JOSÉ 118,500 (chamada compulsória)",
+   "nota": "Combine com a TWR a entrada pelo setor leste. Para cruzar o prolongamento da pista de SBSJ é preciso autorização. SBTA (Taubaté) fica a nordeste.",
+   "rotas": [
+    "sdub-sjci"
+   ]
+  },
+  {
+   "de": "ITAQUERA",
+   "para": "COMETA",
+   "via": "Entrada de SBMT (RWY 30)",
+   "alt": "conforme APP-SP e TORRE MARTE",
+   "rm": 305,
+   "nm": 6.4,
+   "freq": "ATIS 127,725 antes; transferência para a TORRE MARTE 133,350 em ITAQUERA",
+   "nota": "Com a RWY 30 a entrada leste é pelo portão COMETA (Tabela 6 da AIC).",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "PERUS",
+   "para": "ESCOLA PM",
+   "via": "Entrada de SBMT (RWY 30)",
+   "alt": "conforme APP-SP e TORRE MARTE",
+   "rm": 190,
+   "nm": 2.7,
+   "freq": "ATIS 127,725 antes; APP SÃO PAULO 129,500 até ESCOLA PM, depois TORRE MARTE 133,350",
+   "nota": "Com a RWY 30 a entrada oeste é pelos portões ESCOLA PM e ABRIL (quadro da REA DELTA e Tabela 6 da AIC). Com a RWY 12: PEDREIRA e PENTEADO.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "PEDREIRA",
+   "para": "PERUS",
+   "via": "Ligação até a REA ECHO",
+   "alt": "conforme APP-SP; chegar em PERUS a 4000-4200 ft",
+   "rm": 336,
+   "nm": 3.1,
+   "freq": "APP SÃO PAULO 129,500",
+   "nota": "Saída RWY 30 pelo PENTEADO e PEDREIRA (quadro da REA DELTA). Não achei altitude publicada para PEDREIRA → PERUS; siga o APP-SP.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "PEDREIRA",
+   "para": "ANHANGUERA",
+   "via": "Ligação até a REA NOVEMBER",
+   "alt": "conforme APP-SP; chegar em ANHANGUERA a 3600-3700 ft",
+   "rm": 249,
+   "nm": 3.3,
+   "freq": "APP SÃO PAULO 129,500",
+   "nota": "Não achei altitude publicada para PEDREIRA → ANHANGUERA; siga o que o APP-SP der.",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "ESCOLA PM",
+   "para": "ABRIL",
+   "via": "Portão de SBMT",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 151,
+   "nm": 3.0,
+   "freq": "TORRE MARTE 133,350",
+   "nota": "Cuidado com tráfego cruzando perto de ESCOLA PM e PEDREIRA (item 5.4.17.7).",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "PENTEADO",
+   "para": "PEDREIRA",
+   "via": "Portão de SBMT",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 349,
+   "nm": 2.0,
+   "freq": "TORRE MARTE 133,350; transferência para o APP-SP em PEDREIRA/ANHANGUERA",
+   "nota": "Na Tabela 6 da AIC a saída PENTEADO tem transferência em PEDREIRA e ANHANGUERA. Cuidado com tráfego cruzando perto de ESCOLA PM e PEDREIRA (item 5.4.17.7).",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea",
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "DUTRA",
+   "para": "PARQUE DO CARMO",
+   "via": "Portão de SBMT → REA QUEBEC",
+   "alt": "conforme TORRE MARTE e APP-SP",
+   "rm": 144,
+   "nm": 6.6,
+   "freq": "TORRE MARTE 133,350; transferência para o APP-SP em PARQUE DO CARMO",
+   "nota": "Helicópteros abaixo a partir do portão DUTRA.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "ÉDEN",
+   "para": "INDUSTRIAL",
+   "via": "Portão de SDCO (setor E)",
+   "alt": "conforme TORRE SOROCABA",
+   "rm": 243,
+   "nm": 2.5,
+   "freq": "TORRE SOROCABA 118,800",
+   "nota": "Na FIZ-Sorocaba o setor E entra e sai pelos portões INDUSTRIAL e RAPOSO (Tabela 7 da AIC).",
+   "rotas": [
+    "sbmt-sdco-rea"
+   ]
+  },
+  {
+   "de": "SJCI",
+   "para": "REDENÇÃO",
+   "via": "Saída da CTR-SJ, depois DCT",
+   "alt": "conforme TWR até sair da CTR-SJ; depois suba para chegar em REDENÇÃO entre 4800 e 5500 ft (faixa da REA UNIFORM)",
+   "rm": 124,
+   "nm": 20.8,
+   "freq": "TORRE SÃO JOSÉ 118,500 até sair da CTR-SJ; depois FCA LITORAL 122,925 e informação de voo APP-RJ 121,350 (123,900)",
+   "nota": "Combine com a TWR a saída para o setor leste. Para cruzar o prolongamento da pista de SBSJ é preciso autorização. SBTA (Taubaté) fica a nordeste: não entre na zona dela sem autorização.",
+   "rotas": [
+    "sjci-sdub"
+   ]
+  },
+  {
+   "de": "SJCI",
+   "para": "PARAIBUNA",
+   "via": "Saída da CTR-SJ, depois DCT pela Rodovia dos Tamoios",
+   "alt": "conforme TWR até sair da CTR-SJ; chegue em PARAIBUNA entre 4100 e 4300 ft (faixa da REA TANGO)",
+   "rm": 157,
+   "nm": 16.5,
+   "freq": "TORRE SÃO JOSÉ 118,500 até sair da CTR-SJ; depois FCA SUL 126,650",
+   "nota": "A saída cruza a área da final da pista 33 de SBSJ, onde passa a REA TANGO: combine a saída com a TWR e mantenha a faixa da REA TANGO em PARAIBUNA.",
+   "rotas": [
+    "sjci-sjdo"
+   ]
+  },
+  {
+   "de": "SDCO",
+   "para": "INDUSTRIAL",
+   "via": "Saída de SDCO (setor E)",
+   "alt": "conforme TORRE SOROCABA",
+   "rm": 78,
+   "nm": 3.9,
+   "freq": "TORRE SOROCABA 118,800",
+   "nota": "Na FIZ-Sorocaba o setor E sai pelos portões INDUSTRIAL e RAPOSO (Tabela 7 da AIC).",
+   "rotas": [
+    "sdco-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SDCO",
+   "para": "CLUBE",
+   "via": "Saída de SDCO pela REH RAPOSO",
+   "alt": "conforme TORRE SOROCABA",
+   "rm": 145,
+   "nm": 4.1,
+   "freq": "TORRE SOROCABA 118,800",
+   "nota": "Saída compulsória pelo CLUBE no sentido leste. Chame a TWR em CLUBE para prosseguir.",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "SDPW",
+   "para": "PEDRAS",
+   "via": "Saída de SDPW (VAC)",
+   "alt": "conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft",
+   "rm": 181,
+   "nm": 7.3,
+   "freq": "FCA PIRACICABA 125,125; em PEDRAS, FCA NORTE 135,675",
+   "nota": "Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.",
+   "rotas": [
+    "sdpw-sbmt-rea",
+    "sdpw-sbmt"
+   ]
+  },
+  {
+   "de": "SDPM",
+   "para": "AVENIDA MORUMBI",
+   "via": "Saída do heliponto",
+   "alt": "até 3100 ft num raio de 5 km do heliponto (ROTAER); depois conforme CONTROLE HELICÓPTERO",
+   "rm": 201,
+   "nm": 0.7,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Só opera com Congonhas em VFR (ROTAER). Proibido sobrevoar o Palácio.",
+   "rotas": [
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "SDYH",
+   "para": "SANTOS DUMONT",
+   "via": "Saída do heliponto",
+   "alt": "conforme RÁDIO AMARAIS / TWR",
+   "rm": 136,
+   "nm": 0.5,
+   "freq": "RÁDIO AMARAIS 118,125 (ou a TWR, se ela mantiver você)",
+   "nota": "SANTOS DUMONT é portão de Amarais. Aeromodelismo na SBR-403 (teto 2700 ft) ao sul da pista de Amarais.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "MORRO PIRIPAU",
+   "para": "SBRP",
+   "via": "circuito",
+   "alt": "conforme TWR (circuito)",
+   "rm": 287,
+   "nm": 5.4,
+   "freq": "TORRE RIBEIRÃO 118,000; após o pouso SOLO 121,600",
+   "nota": "Entrada setor E pelo Morro Piripau.",
+   "rotas": [
+    "sbmt-sbrp"
+   ]
+  },
+  {
+   "de": "SANTOS DUMONT",
+   "para": "SDYH",
+   "via": "circuito",
+   "alt": "descida para pouso; sem altitude publicada",
+   "rm": 316,
+   "nm": 0.5,
+   "freq": "RÁDIO AMARAIS 118,125 (ou a TWR, se ela mantiver você na frequência)",
+   "nota": "O heliponto fica no setor W do cruzamento Anhanguera x Santos Dumont, cerca de 0,5 NM a oeste do portão. Aeromodelismo na SBR-403 (teto 2700 ft) ao sul da pista de Amarais.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "SBRP",
+   "para": "MORRO PIRIPAU",
+   "via": "circuito",
+   "alt": "conforme TWR",
+   "rm": 107,
+   "nm": 5.4,
+   "freq": "TORRE RIBEIRÃO 118,000",
+   "nota": "Saída setor E pelo Morro Piripau (VAC de SBRP).",
+   "rotas": [
+    "sbrp-sbmt"
+   ]
+  },
+  {
+   "de": "INDUSTRIAL",
+   "para": "ÉDEN",
+   "via": "REA ALFA",
+   "alt": "máx 4000 / mín 3200 ft",
+   "rm": 63,
+   "nm": 2.5,
+   "freq": "TORRE SOROCABA 118,800 até sair da FIZ; depois FCA NORTE 135,675",
+   "nota": "Bairro do Éden, perto do cruzamento da Castelo Branco.",
+   "rotas": [
+    "sdco-sbmt-rea"
+   ]
+  },
+  {
+   "de": "RONDON",
+   "para": "ÉDEN",
+   "via": "REA ALFA",
+   "alt": "máx 4000 / mín 3200 ft",
+   "rm": 189,
+   "nm": 11.0,
+   "freq": "FCA NORTE 135,675 (classe G); antes do portão, TORRE SOROCABA 118,800",
+   "nota": "Bairro do Éden, perto do cruzamento da Castelo Branco, em Sorocaba.",
+   "rotas": [
+    "sbmt-sdco-rea"
+   ]
+  },
+  {
+   "de": "ÉDEN",
+   "para": "RONDON",
+   "via": "REA ALFA",
+   "alt": "máx 4000 / mín 3200 ft (AIC: 009°)",
+   "rm": 9,
+   "nm": 11.0,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Rodovia Marechal Rondon, través E de Porto Feliz e W de Itu.",
+   "rotas": [
+    "sdco-sbmt-rea"
+   ]
+  },
+  {
+   "de": "GUARAREMA",
+   "para": "SALESÓPOLIS",
+   "via": "REA BRAVO",
+   "alt": "sem rótulo no sentido leste; no sentido oeste a AIC dá máx 4500 / mín 3500 ft (AIC: 145°)",
+   "rm": 146,
+   "nm": 12.6,
+   "freq": "FCA SUL 126,650",
+   "nota": "Classe G. Mogi das Cruzes e Biritiba-Mirim ficam à direita; Salesópolis é a última cidade antes da represa.",
+   "rotas": [
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "SALESÓPOLIS",
+   "para": "GUARAREMA",
+   "via": "REA BRAVO",
+   "alt": "máx 4500 / mín 3500 ft (AIC: 325°)",
+   "rm": 326,
+   "nm": 12.6,
+   "freq": "FCA SUL 126,650",
+   "nota": "Vertical de Guararema.",
+   "rotas": [
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "CABREÚVA",
+   "para": "ITU",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 4800 ft (AIC: 306°)",
+   "rm": 306,
+   "nm": 9.5,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Suba de 3600 para 4800 ft em CABREÚVA. Não passe de 5000 ft (IFR acima).",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbau-rea",
+    "sbmt-sbdn",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "CABREÚVA",
+   "para": "SANTANA",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 4500 ft (AIC: 147°)",
+   "rm": 147,
+   "nm": 14.4,
+   "freq": "APP SÃO PAULO 129,500",
+   "nota": "Vertical de Santana de Parnaíba, cruzamento de rodovias.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea"
+   ]
+  },
+  {
+   "de": "CERQUILHO",
+   "para": "PORTO FELIZ",
+   "via": "REA CHARLIE",
+   "alt": "máx 6500 / mín 5000 ft (AIC: 126°)",
+   "rm": 126,
+   "nm": 10.3,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Trecho de altitude obrigatória para quem vem acima de 5000 ft. Para mudar de rumo, só a 5000 ft ou abaixo (IFR acima).",
+   "rotas": [
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea"
+   ]
+  },
+  {
+   "de": "ITU",
+   "para": "RONDON",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 3200 ft (AIC: 306°)",
+   "rm": 307,
+   "nm": 8.3,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Rodovia Marechal Rondon, través E de Porto Feliz e W de Itu.",
+   "rotas": [
+    "sbmt-sdco-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea"
+   ]
+  },
+  {
+   "de": "ITU",
+   "para": "CABREÚVA",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 4800 ft (AIC: 126°)",
+   "rm": 126,
+   "nm": 9.5,
+   "freq": "FCA NORTE 135,675 (classe G); em CABREÚVA chame o APP SÃO PAULO 129,500",
+   "nota": "Faixa obrigatória de 4800 a 5000 ft (IFR acima). Em CABREÚVA o APP-SP define se você segue por SANTANA e PERUS ou pelo PEDÁGIO LEROY e PERUS (REA LIMA e DELTA), conforme o sequenciamento de Marte.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "PEDÁGIO CASTELO",
+   "para": "SANTANA",
+   "via": "REA CHARLIE",
+   "alt": "máx 4500 / mín 4000 ft",
+   "rm": 324,
+   "nm": 7.6,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Suba de 3700 para 4000-4500 ft depois do PEDÁGIO CASTELO. Sentido único: oeste. A AIC imprime 306° neste trecho; pelo desenho das posições o rumo é perto de 323°.",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "PORTO FELIZ",
+   "para": "CERQUILHO",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 ft (a AIC não rotula este trecho no sentido oeste)",
+   "rm": 306,
+   "nm": 10.3,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical de Cerquilho. No sentido leste este trecho é a subida obrigatória acima de 5000 ft (6500/5000 ft): cuidado com tráfego no contrário.",
+   "rotas": [
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea"
+   ]
+  },
+  {
+   "de": "PORTO FELIZ",
+   "para": "RONDON",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 ft (a AIC não rotula este trecho no sentido leste)",
+   "rm": 126,
+   "nm": 7.4,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Desça para 5000 ft ou menos depois de PORTO FELIZ.",
+   "rotas": [
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea"
+   ]
+  },
+  {
+   "de": "RONDON",
+   "para": "PORTO FELIZ",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 4500 ft",
+   "rm": 306,
+   "nm": 7.4,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Través W da cidade de Porto Feliz.",
+   "rotas": [
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea"
+   ]
+  },
+  {
+   "de": "RONDON",
+   "para": "ITU",
+   "via": "REA CHARLIE",
+   "alt": "máx 5000 / mín 3200 ft",
+   "rm": 127,
+   "nm": 8.3,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Em ITU suba para 4800-5000 ft, faixa obrigatória até CABREÚVA.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SANTANA",
+   "para": "CABREÚVA",
+   "via": "REA CHARLIE",
+   "alt": "máx 4800 / mín 4500 ft (AIC: 327°)",
+   "rm": 327,
+   "nm": 14.4,
+   "freq": "APP SÃO PAULO 129,500 até CABREÚVA (limite da TMA-SP 2); depois FCA NORTE 135,675",
+   "nota": "Vertical de Santana de Parnaíba, depois Cabreúva. Serra do Japi ao norte.",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "PEDÁGIO LEROY",
+   "para": "PERUS",
+   "via": "REA DELTA",
+   "alt": "máx 4300 / mín 4100 ft",
+   "rm": 169,
+   "nm": 7.4,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Pedágio da Bandeirantes, galpão da Leroy Merlin; depois vertical do Rodoanel em Perus.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "DOM PEDRO",
+   "para": "MORUNGABA",
+   "via": "REA ECHO",
+   "alt": "máx 5000 / mín 4300 ft (AIC: 015°)",
+   "rm": 16,
+   "nm": 7.5,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical da Rodovia Dom Pedro, em Itatiba, depois vertical de Morungaba.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "DOM PEDRO",
+   "para": "TRAVÉS JARINU",
+   "via": "REA ECHO",
+   "alt": "máx 4500 / mín 4000 ft (AIC: 195°)",
+   "rm": 195,
+   "nm": 7.7,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Través SW de Jarinu, través E de Jundiaí.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "LINDÓIA",
+   "para": "SERRA NEGRA",
+   "via": "REA ECHO",
+   "alt": "máx 6000 / mín 5000 ft (AIC: 219°)",
+   "rm": 220,
+   "nm": 5.1,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Rota obrigatória para entrar na TMA-SP pelo setor: não viole as altitudes máximas (IFR acima) nem a lateral (vários SBR nas laterais).",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "MORATO",
+   "para": "TRAVÉS JARINU",
+   "via": "REA ECHO",
+   "alt": "máx 4500 / mín 4000 ft (AIC: 015°)",
+   "rm": 15,
+   "nm": 7.6,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Través SW de Jarinu, través E de Jundiaí.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "MORUNGABA",
+   "para": "TRAVÉS AMPARO",
+   "via": "REA ECHO",
+   "alt": "máx 5000 / mín 4300 ft (AIC: 040°)",
+   "rm": 40,
+   "nm": 10.1,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical de Amparo.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "MORUNGABA",
+   "para": "DOM PEDRO",
+   "via": "REA ECHO",
+   "alt": "máx 4500 / mín 4300 ft (AIC: 195°)",
+   "rm": 196,
+   "nm": 7.5,
+   "freq": "FCA NORTE 135,675; em DOM PEDRO chame o APP SÃO PAULO 129,500",
+   "nota": "Vertical da Rodovia Dom Pedro, em Itatiba.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "PERUS",
+   "para": "MORATO",
+   "via": "REA ECHO",
+   "alt": "máx 4200 / mín 4000 ft (AIC: 023°)",
+   "rm": 23,
+   "nm": 10.2,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Vertical do Rodoanel, distrito de Perus, depois norte de Francisco Morato.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "SERRA NEGRA",
+   "para": "LINDÓIA",
+   "via": "REA ECHO",
+   "alt": "máx 5500 / mín 5000 ft (AIC: 039°)",
+   "rm": 40,
+   "nm": 5.1,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical de Serra Negra, depois de Lindóia. Mesmo aviso: rota obrigatória, sem violar altitude nem lateral.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "SERRA NEGRA",
+   "para": "TRAVÉS AMPARO",
+   "via": "REA ECHO",
+   "alt": "máx 6000 / mín 5000 ft (AIC: 219°)",
+   "rm": 220,
+   "nm": 8.7,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Mesmo aviso: rota obrigatória, sem violar altitude nem lateral.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "TRAVÉS AMPARO",
+   "para": "SERRA NEGRA",
+   "via": "REA ECHO",
+   "alt": "máx 5500 / mín 5000 ft (AIC: 039°)",
+   "rm": 40,
+   "nm": 8.7,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Rota obrigatória para saída da TMA-SP pelo setor. Não viole as altitudes máximas (IFR acima) nem lateralmente (vários SBR nas laterais).",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "TRAVÉS AMPARO",
+   "para": "MORUNGABA",
+   "via": "REA ECHO",
+   "alt": "máx 4700 / mín 4300 ft (AIC: 220°)",
+   "rm": 220,
+   "nm": 10.1,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical de Amparo, depois de Morungaba.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "TRAVÉS JARINU",
+   "para": "DOM PEDRO",
+   "via": "REA ECHO",
+   "alt": "máx 4500 / mín 4000 ft (AIC: 015°)",
+   "rm": 15,
+   "nm": 7.7,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "A AIC desenha uma seta só para o sentido norte de MORATO a DOM PEDRO; usei a mesma faixa nos dois trechos.",
+   "rotas": [
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "TRAVÉS JARINU",
+   "para": "MORATO",
+   "via": "REA ECHO",
+   "alt": "máx 4500 / mín 4000 ft (AIC: 195°)",
+   "rm": 195,
+   "nm": 7.6,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "A AIC desenha uma seta só para o sentido sul de DOM PEDRO a MORATO; usei a mesma faixa nos dois trechos.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "USINA CARAGUÁ",
+   "para": "ILHA ANCHIETA",
+   "via": "REA FOXTROT",
+   "alt": "máx FL095 / mín 4000 ft",
+   "rm": 92,
+   "nm": 24.0,
+   "freq": "FCA LITORAL 122,925 (classe G)",
+   "nota": "Ilha Anchieta, través S de Ubatuba.",
+   "rotas": [
+    "sbmt-sdub-rea"
+   ]
+  },
+  {
+   "de": "CAPIVARI",
+   "para": "PEDRAS",
+   "via": "REA HOTEL",
+   "alt": "máx 5000 / mín 3200 ft (AIC: 359°)",
+   "rm": 360,
+   "nm": 11.1,
+   "freq": "FCA NORTE 135,675; em PEDRAS, saindo da TMA-SP, chamar APP-YS 122,400",
+   "nota": "Observar NOTAM de paraquedismo (PQD).",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "CAPIVARI",
+   "para": "ITU",
+   "via": "REA HOTEL",
+   "alt": "máx 4500 / mín 3200 ft (AIC: 167°)",
+   "rm": 167,
+   "nm": 19.7,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Vertical de Capivari, depois de Itu. Em ITU suba para 4800-5000 ft, faixa obrigatória da REA CHARLIE até CABREÚVA.",
+   "rotas": [
+    "sdpw-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sdpw-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt"
+   ]
+  },
+  {
+   "de": "ITU",
+   "para": "CAPIVARI",
+   "via": "REA HOTEL",
+   "alt": "máx 5000 / mín 3200 ft (AIC: 347°)",
+   "rm": 347,
+   "nm": 19.7,
+   "freq": "FCA NORTE 135,675",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "PEDRAS",
+   "para": "CAPIVARI",
+   "via": "REA HOTEL",
+   "alt": "máx 4500 / mín 3200 ft (AIC: 179°)",
+   "rm": 180,
+   "nm": 11.1,
+   "freq": "FCA NORTE 135,675 (classe G)",
+   "nota": "Entrada na TMA-SP em PEDRAS. A AIC pede atenção a NOTAM de paraquedismo (área de SDPW).",
+   "rotas": [
+    "sdpw-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea",
+    "sdpw-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt"
+   ]
+  },
+  {
+   "de": "MORATO",
+   "para": "PEDÁGIO LEROY",
+   "via": "REA LIMA",
+   "alt": "máx 4500 / mín 4100 ft (AIC: 248°)",
+   "rm": 248,
+   "nm": 5.8,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "A REA ECHO não tem altitude de MORATO para PERUS no sentido sul; segui pela LIMA até o PEDÁGIO LEROY e pela DELTA até PERUS. Confirme com o APP-SP.",
+   "rotas": [
+    "sbrp-sbmt-rea"
+   ]
+  },
+  {
+   "de": "ANHANGUERA",
+   "para": "PEDÁGIO CASTELO",
+   "via": "REA NOVEMBER",
+   "alt": "máx 3700 / mín 3600 ft",
+   "rm": 276,
+   "nm": 2.6,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "ANHANGUERA e PEDÁGIO CASTELO são sobrevoo compulsório (fly over) por causa do IFR de Congonhas. Helicópteros abaixo, a 3200 ft.",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea"
+   ]
+  },
+  {
+   "de": "SANTANA",
+   "para": "PERUS",
+   "via": "REA OSCAR",
+   "alt": "máx 4300 / mín 4100 ft (AIC: 104°)",
+   "rm": 105,
+   "nm": 9.2,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Desça para 4100-4300 ft em SANTANA. PERUS fica na vertical do Rodoanel, distrito de Perus.",
+   "rotas": [
+    "sdco-sbmt-rea",
+    "sdpw-sbmt-rea",
+    "sbbu-sbmt-rea",
+    "sbdn-sbmt-rea",
+    "sbsr-sbmt-rea",
+    "sbau-sbmt-rea"
+   ]
+  },
+  {
+   "de": "MOGI BERTIOGA",
+   "para": "REPRESA RIBEIRÃO",
+   "via": "REA QUEBEC",
+   "alt": "máx 5000 / mín 4700 ft",
+   "rm": 114,
+   "nm": 16.2,
+   "freq": "FCA LITORAL 122,925 (classe G)",
+   "nota": "Represa través S de Salesópolis.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "PALMEIRAS",
+   "para": "MOGI BERTIOGA",
+   "via": "REA QUEBEC",
+   "alt": "máx 5000 / mín 4100 ft (AIC: 113°)",
+   "rm": 114,
+   "nm": 10.7,
+   "freq": "APP SÃO PAULO 129,500 até PALMEIRAS; depois FCA LITORAL 122,925",
+   "nota": "Vertical da Rodovia Mogi-Bertioga, través S de Biritiba e E da Represa Taiaçupeba.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "PARQUE DO CARMO",
+   "para": "RODOANEL SUL",
+   "via": "REA QUEBEC",
+   "alt": "máx 5000 / mín 4100 ft (AIC: 130°)",
+   "rm": 129,
+   "nm": 7.0,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Limite E do Parque do Carmo, través SE do Shopping Aricanduva. Com a RWY 12 este trecho é usado no sentido contrário.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "REPRESA RIBEIRÃO",
+   "para": "USINA CARAGUÁ",
+   "via": "REA QUEBEC",
+   "alt": "máx 7500 / mín 4700 ft",
+   "rm": 114,
+   "nm": 18.2,
+   "freq": "FCA LITORAL 122,925 (classe G)",
+   "nota": "Travessia da Serra do Mar até a usina termoelétrica, través E de Caraguatatuba.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "RODOANEL SUL",
+   "para": "PALMEIRAS",
+   "via": "REA QUEBEC",
+   "alt": "máx 5000 / mín 4100 ft",
+   "rm": 134,
+   "nm": 3.4,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Vertical do cruzamento com o Rodoanel, depois distrito de Palmeiras, través S de Suzano.",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  },
+  {
+   "de": "ILHA ANCHIETA",
+   "para": "REPRESA PARAIBUNA",
+   "via": "REA ROMEO",
+   "alt": "máx 7000 / mín 4400 ft (AIC: 291°)",
+   "rm": 291,
+   "nm": 22.3,
+   "freq": "FCA LITORAL 122,925 (classe G)",
+   "nota": "Travessia da Serra do Mar até a represa de Paraibuna, través N de Caraguatatuba.",
+   "rotas": [
+    "sdub-sbmt-rea"
+   ]
+  },
+  {
+   "de": "REPRESA PARAIBUNA",
+   "para": "SALESÓPOLIS",
+   "via": "REA ROMEO",
+   "alt": "máx 6000 / mín 4600 ft",
+   "rm": 292,
+   "nm": 19.8,
+   "freq": "FCA SUL 126,650 (classe G)",
+   "nota": "Vertical de Salesópolis.",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "REPRESA SUZANO",
+   "para": "RODOANEL NORTE",
+   "via": "REA ROMEO",
+   "alt": "máx 5000 / mín 3700 ft (AIC: 304°)",
+   "rm": 305,
+   "nm": 4.7,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Com a RWY 12 em Marte: depois de REPRESA SUZANO desça para 4100 ft e vá para RODOANEL SUL (rumo 274°), deixando-o à esquerda, e então PARQUE DO CARMO e o portão DUTRA (item 5.4.17.8.1).",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "RODOANEL NORTE",
+   "para": "ITAQUERA",
+   "via": "REA ROMEO",
+   "alt": "máx 4000 / mín 3700 ft (AIC: 309°)",
+   "rm": 310,
+   "nm": 6.9,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Helicópteros abaixo até perto do portão COMETA.",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "SALESÓPOLIS",
+   "para": "REPRESA SUZANO",
+   "via": "REA ROMEO",
+   "alt": "máx 5000 / mín 4100 ft (AIC: 282°)",
+   "rm": 283,
+   "nm": 23.3,
+   "freq": "APP SÃO PAULO 129,500 (classe D)",
+   "nota": "Aeródromo de Irohy (SDIH) sob a REA, través W de Biritiba-Mirim. Cruzamento com a REA SIERRA.",
+   "rotas": [
+    "sdub-sbmt-rea",
+    "sjdo-sbmt-rea"
+   ]
+  },
+  {
+   "de": "PARAIBUNA",
+   "para": "SALESÓPOLIS",
+   "via": "REA TANGO",
+   "alt": "máx 4300 / mín 4100 ft (AIC: 251°)",
+   "rm": 252,
+   "nm": 13.2,
+   "freq": "FCA SUL 126,650",
+   "nota": "Vertical de Paraibuna, cruzamento da Tamoios.",
+   "rotas": [
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "REDENÇÃO",
+   "para": "PARAIBUNA",
+   "via": "REA TANGO",
+   "alt": "máx 4300 / mín 4100 ft (AIC: 251°)",
+   "rm": 252,
+   "nm": 11.4,
+   "freq": "FCA SUL 126,650",
+   "nota": "Rota obrigatória perto da final da RWY 33 de SBSJ: não viole a altitude máxima nem a lateral norte. Desça para 4100-4300 ft em REDENÇÃO.",
+   "rotas": [
+    "sdub-sbmt"
+   ]
+  },
+  {
+   "de": "SALESÓPOLIS",
+   "para": "PARAIBUNA",
+   "via": "REA TANGO",
+   "alt": "máx 4300 / mín 4100 ft (AIC: 071°)",
+   "rm": 72,
+   "nm": 13.2,
+   "freq": "FCA SUL 126,650",
+   "nota": "Classe G. Ajuste para 4100-4300 ft em SALESÓPOLIS. Represa de Paraibuna à direita da rota.",
+   "rotas": [
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "PARAIBUNA",
+   "para": "REDENÇÃO",
+   "via": "REA TANGO (trecho obrigatório)",
+   "alt": "máx 4300 / mín 4100 ft (AIC: 071°)",
+   "rm": 72,
+   "nm": 11.4,
+   "freq": "FCA SUL 126,650",
+   "nota": "Rota obrigatória para cruzar perto da final da pista 33 de SBSJ pelo setor sul. Não ultrapasse a altitude máxima (voos IFR acima) nem saia da rota para o norte (procedimentos IFR de SBSJ).",
+   "rotas": [
+    "sbmt-sdub"
+   ]
+  },
+  {
+   "de": "ILHA ANCHIETA",
+   "para": "REDENÇÃO",
+   "via": "REA UNIFORM",
+   "alt": "máx 5300 / mín 4800 ft (AIC: 325°)",
+   "rm": 326,
+   "nm": 27.9,
+   "freq": "FCA LITORAL 122,925; informação de voo APP-RJ 121,350 (123,900)",
+   "nota": "Rota obrigatória: não viole a altitude máxima (IFR acima) nem a lateral (SBTA a leste, SBSJ a oeste). SBR militar na lateral E, teto 4000 ft.",
+   "rotas": [
+    "sdub-sbmt",
+    "sdub-sjci"
+   ]
+  },
+  {
+   "de": "REDENÇÃO",
+   "para": "ILHA ANCHIETA",
+   "via": "REA UNIFORM",
+   "alt": "máx 5500 / mín 4800 ft (AIC: 145°)",
+   "rm": 146,
+   "nm": 27.9,
+   "freq": "FCA LITORAL 122,925; informação de voo APP-RJ 121,350 (123,900)",
+   "nota": "Suba para 4800-5500 ft em REDENÇÃO: a altitude mínima é a altitude livre de obstáculos do trecho que cruza a Serra do Mar. Classe G. Leste da rota: área de Taubaté (SBTA); oeste: procedimentos de SBSJ.",
+   "rotas": [
+    "sbmt-sdub",
+    "sjci-sdub"
+   ]
+  },
+  {
+   "de": "MERCEDES",
+   "para": "TREVO ANCHIETA",
+   "via": "REH ANCHIETA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 182,
+   "nm": 6.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350; FCA SUL 126,650 a partir do TREVO ANCHIETA",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "PEDÁGIO ANCHIETA",
+   "para": "TREVO ANCHIETA",
+   "via": "REH ANCHIETA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 355,
+   "nm": 1.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "Braço da represa Billings.",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "TREVO ANCHIETA",
+   "para": "PEDÁGIO ANCHIETA",
+   "via": "REH ANCHIETA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 175,
+   "nm": 1.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "Fim da REH.",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "TREVO ANCHIETA",
+   "para": "MERCEDES",
+   "via": "REH ANCHIETA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 2,
+   "nm": 6.2,
+   "freq": "FCA SUL 126,650; depois COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "JARAGUÁ",
+   "para": "TREVO ANHANGUERA-BANDEIRANTES",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 1,
+   "nm": 12.2,
+   "freq": "FCA NORTE 135,675 a partir de JARAGUÁ; antes do TREVO chamar TORRE JUNDIAÍ 118,750",
+   "nota": "Passa por Cajamar. Fim da REH no TREVO, que é portão da CTR-Jundiaí.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "JARAGUÁ",
+   "para": "PÃO DE AÇÚCAR",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 176,
+   "nm": 2.2,
+   "freq": "FCA NORTE 135,675 até JARAGUÁ; depois COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "MARCO ZERO",
+   "para": "PÃO DE AÇÚCAR",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "3200 ft",
+   "rm": 328,
+   "nm": 2.9,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "ATIS MARTE 127,725 antes de entrar na REH (nota da AIC).",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "PÃO DE AÇÚCAR",
+   "para": "JARAGUÁ",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 356,
+   "nm": 2.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350 até JARAGUÁ",
+   "nota": "Aviões das REA DELTA, LIMA, NOVEMBER e OSCAR cruzam acima. Pico do Jaraguá a oeste da rodovia: fique sobre a Anhanguera.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "PÃO DE AÇÚCAR",
+   "para": "MARCO ZERO",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "3200 ft",
+   "rm": 148,
+   "nm": 2.9,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350; ATIS 127,725 antes",
+   "nota": "Viaduto da Anhanguera sobre a marginal do Tietê.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "TREVO ANHANGUERA-BANDEIRANTES",
+   "para": "JARAGUÁ",
+   "via": "REH ANHANGUERA SUL",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 181,
+   "nm": 12.2,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Aviões acima nos cruzamentos das REA DELTA, LIMA, NOVEMBER e OSCAR.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "GM",
+   "para": "SUZANO",
+   "via": "REH CAMPOS",
+   "alt": "máx 3500 / mín 3400 ft (AIC: 228°)",
+   "rm": 229,
+   "nm": 6.3,
+   "freq": "FCA SUL 126,650",
+   "nota": "Aviões acima nos cruzamentos com as REA BRAVO e MIKE.",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "SUZANO",
+   "para": "GM",
+   "via": "REH CAMPOS",
+   "alt": "máx 3500 / mín 3400 ft (AIC: 048°)",
+   "rm": 49,
+   "nm": 6.3,
+   "freq": "FCA SUL 126,650",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "BARUERI",
+   "para": "RODOANEL CASTELO",
+   "via": "REH CASTELO",
+   "alt": "3400 ft",
+   "rm": 116,
+   "nm": 3.1,
+   "freq": "FCA NORTE 135,675; a leste do Rodoanel, COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Não sobrevoe a SBP-433 (Petrobras Barueri), junto ao cruzamento com o Rodoanel.",
+   "rotas": [
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "CEBOLÃO",
+   "para": "RODOANEL CASTELO",
+   "via": "REH CASTELO",
+   "alt": "3400 ft",
+   "rm": 307,
+   "nm": 4.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdco",
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn"
+   ]
+  },
+  {
+   "de": "RODOANEL CASTELO",
+   "para": "BARUERI",
+   "via": "REH CASTELO",
+   "alt": "3400 ft",
+   "rm": 296,
+   "nm": 3.1,
+   "freq": "FCA NORTE 135,675 a oeste do Rodoanel",
+   "nota": "Não sobrevoar a SBP-433 (Petrobras Barueri), junto ao cruzamento com o Rodoanel.",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn"
+   ]
+  },
+  {
+   "de": "RODOANEL CASTELO",
+   "para": "CEBOLÃO",
+   "via": "REH CASTELO",
+   "alt": "3400 ft",
+   "rm": 127,
+   "nm": 4.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Confluência dos rios Tietê e Pinheiros.",
+   "rotas": [
+    "sdco-sbmt",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "BARTIRA",
+   "para": "UTINGA",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 150,
+   "nm": 1.3,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Não sobrevoar os tanques de combustível entre BARTIRA e UTINGA.",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "BARTIRA",
+   "para": "VD GDE SÃO PAULO",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 327,
+   "nm": 2.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "ESTAÇÃO SALADINO",
+   "para": "UTINGA",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 358,
+   "nm": 0.9,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "UTINGA",
+   "para": "ESTAÇÃO SALADINO",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 178,
+   "nm": 0.9,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "UTINGA",
+   "para": "BARTIRA",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 330,
+   "nm": 1.3,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Não sobrevoe os tanques de combustível entre UTINGA e BARTIRA.",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "VD GDE SÃO PAULO",
+   "para": "BARTIRA",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 147,
+   "nm": 2.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "VD GDE SÃO PAULO",
+   "para": "VD SÃO CARLOS",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 7,
+   "nm": 1.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "VD SÃO CARLOS",
+   "para": "VD GDE SÃO PAULO",
+   "via": "REH ESTADO",
+   "alt": "máx 3400 / mín 3200 ft",
+   "rm": 187,
+   "nm": 1.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "ESTAÇÃO SALADINO",
+   "para": "MERCEDES",
+   "via": "REH FÁBRICA",
+   "alt": "3300 ft",
+   "rm": 253,
+   "nm": 2.7,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Trecho classe G da REH FÁBRICA (o resto dela é da TWR-SP). Não sobrevoar o presídio ao sul da rota entre ESTAÇÃO SALADINO e MERCEDES.",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "MERCEDES",
+   "para": "ESTAÇÃO SALADINO",
+   "via": "REH FÁBRICA",
+   "alt": "3300 ft",
+   "rm": 73,
+   "nm": 2.7,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Não sobrevoe o presídio ao sul da rota entre MERCEDES e ESTAÇÃO SALADINO.",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "ASSAÍ JUNDIAÍ",
+   "para": "LOUVEIRA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 351,
+   "nm": 5.9,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "ASSAÍ JUNDIAÍ",
+   "para": "ESTAÇÃO",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 158,
+   "nm": 1.7,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "Mantenha distância de SBJD.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "BAHIA",
+   "para": "ESTAÇÃO",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 11,
+   "nm": 2.4,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "Entre BAHIA e REPRESA VINHEDO não saia do eixo nem sobrevoe a Anhanguera ou a Bandeirantes sem autorização da TWR-JD.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "BAHIA",
+   "para": "TREVO ANHANGUERA-BANDEIRANTES",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 206,
+   "nm": 1.6,
+   "freq": "TORRE JUNDIAÍ 118,750; depois FCA NORTE 135,675",
+   "nota": "",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "ESTAÇÃO",
+   "para": "ASSAÍ JUNDIAÍ",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 338,
+   "nm": 1.7,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "ESTAÇÃO",
+   "para": "BAHIA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 191,
+   "nm": 2.4,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "LOUVEIRA",
+   "para": "ROTATÓRIA LOUVEIRA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 5,
+   "nm": 2.5,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "LOUVEIRA",
+   "para": "ASSAÍ JUNDIAÍ",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 171,
+   "nm": 5.9,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "REPRESA VINHEDO",
+   "para": "ROTATÓRIA LOUVEIRA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 227,
+   "nm": 1.3,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "Rota dentro da CTR-JD: entre REPRESA VINHEDO e BAHIA não saia do eixo nem sobrevoe as rodovias Anhanguera e Bandeirantes sem autorização da TWR-JD.",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "ROTATÓRIA LOUVEIRA",
+   "para": "REPRESA VINHEDO",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 47,
+   "nm": 1.3,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "Fim da REH; REPRESA VINHEDO é portão da CTR-Jundiaí.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "ROTATÓRIA LOUVEIRA",
+   "para": "LOUVEIRA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 185,
+   "nm": 2.5,
+   "freq": "TORRE JUNDIAÍ 118,750",
+   "nota": "",
+   "rotas": [
+    "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "TREVO ANHANGUERA-BANDEIRANTES",
+   "para": "BAHIA",
+   "via": "REH JUNDIAÍ",
+   "alt": "3300 ft",
+   "rm": 26,
+   "nm": 1.6,
+   "freq": "TORRE JUNDIAÍ 118,750 (contato compulsório para entrar e seguir em toda a REH)",
+   "nota": "Classe D, dentro da CTR-JD. Mantenha distância de SBJD.",
+   "rotas": [
+    "sbmt-sdyh"
+   ]
+  },
+  {
+   "de": "ALCÂNTARA MACHADO",
+   "para": "VD SÃO CARLOS",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 176,
+   "nm": 1.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "ALCÂNTARA MACHADO",
+   "para": "BRÁS",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 351,
+   "nm": 0.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "BRÁS",
+   "para": "ALCÂNTARA MACHADO",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 171,
+   "nm": 0.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjrx",
+    "sbmt-sdzb"
+   ]
+  },
+  {
+   "de": "CEBOLÃO",
+   "para": "MARCO ZERO",
+   "via": "REH MARTE",
+   "alt": "3300 ft",
+   "rm": 84,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Ponte Anhanguera.",
+   "rotas": [
+    "sdco-sbmt",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt",
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "ESTADÃO",
+   "para": "MARCO ZERO",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 290,
+   "nm": 3.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350 a partir de ESTADÃO",
+   "nota": "A AIC não desenha a ligação ESTADÃO → REH MARTE; deixe a Arena Parque Antártica sempre ao sul da rota.",
+   "rotas": [
+    "sbmt-sdco",
+    "sbmt-sdyh",
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn",
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "MARCO ZERO",
+   "para": "CEBOLÃO",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 264,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "No sentido oeste a AIC só publica 3200 ft até VD ANTÁRTICA → MARCO ZERO; o trecho MARCO ZERO → CEBOLÃO só tem rótulo no sentido leste (3300 ft).",
+   "rotas": [
+    "sbmt-sdco",
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn",
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "MARCO ZERO",
+   "para": "VD ANTÁRTICA",
+   "via": "REH MARTE",
+   "alt": "3300 ft",
+   "rm": 123,
+   "nm": 3.1,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350; ATIS 127,725 antes de entrar",
+   "nota": "Deixe a Arena Parque Antártica sempre ao sul da rota.",
+   "rotas": [
+    "sdco-sbmt",
+    "sdyh-sbmt",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt",
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "PORTUGUESA",
+   "para": "BRÁS",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 197,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "A AIC não desenha a ligação PORTUGUESA → BRÁS. A AIC alerta para aviões na perna do vento da 12/30 a 3600 ft.",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sjrx",
+    "sbmt-sdub",
+    "sbmt-sdzb",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "VD SÃO CARLOS",
+   "para": "ALCÂNTARA MACHADO",
+   "via": "REH MARTE",
+   "alt": "3200 ft",
+   "rm": 356,
+   "nm": 1.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Mantenha a ferrovia à esquerda e dentro dos limites da REH.",
+   "rotas": [
+    "sjrx-sbmt",
+    "sdzb-sbmt"
+   ]
+  },
+  {
+   "de": "BRÁS",
+   "para": "LUZ",
+   "via": "REH MARTE → portão LUZ",
+   "alt": "3200 ft",
+   "rm": 322,
+   "nm": 1.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350; ATIS 127,725 antes; TORRE MARTE 133,350 no portão LUZ",
+   "nota": "Entrada compulsória de helicóptero pelo setor sul e leste: portão LUZ (REH MARTE, item 3).",
+   "rotas": [
+    "sjci-sbmt",
+    "sjrx-sbmt",
+    "sdub-sbmt",
+    "sdzb-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "VD ANTÁRTICA",
+   "para": "MEMORIAL",
+   "via": "REH MARTE → portão MEMORIAL",
+   "alt": "3100 ft",
+   "rm": 130,
+   "nm": 0.4,
+   "freq": "TORRE MARTE 133,350 no portão MEMORIAL",
+   "nota": "Entrada compulsória de helicóptero pelo setor oeste: portão MEMORIAL (REH MARTE, item 3).",
+   "rotas": [
+    "sdco-sbmt",
+    "sdyh-sbmt",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt",
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "AVENIDA MORUMBI",
+   "para": "PONTE ESTAIADA",
+   "via": "REH MORUMBI",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 117,
+   "nm": 0.7,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Ponte Estaiada sobre o Rio Pinheiros.",
+   "rotas": [
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "PONTE ESTAIADA",
+   "para": "AVENIDA MORUMBI",
+   "via": "REH MORUMBI",
+   "alt": "máx 3500 / mín 3400 ft",
+   "rm": 297,
+   "nm": 0.7,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "É proibido sobrevoar o Palácio dos Bandeirantes.",
+   "rotas": [
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "CEBOLÃO",
+   "para": "PONTE JAGUARÉ",
+   "via": "REH PINHEIROS",
+   "alt": "3300 ft",
+   "rm": 166,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350 até PONTE JAGUARÉ; depois CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Deixe a Raia Olímpica da USP à direita. Área proibida SBP-436 (Cidade Universitária) a 1.300 m do eixo.",
+   "rotas": [
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "PONTE ESTAIADA",
+   "para": "PONTE JAGUARÉ",
+   "via": "REH PINHEIROS",
+   "alt": "3300 ft",
+   "rm": 356,
+   "nm": 4.5,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Mantenha a calha do Rio Pinheiros; proibido sobrevoar o Jóquei Clube. A rota pode virar sentido único a critério do Controle Helicóptero.",
+   "rotas": [
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "PONTE JAGUARÉ",
+   "para": "PONTE ESTAIADA",
+   "via": "REH PINHEIROS",
+   "alt": "3300 ft",
+   "rm": 176,
+   "nm": 4.5,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D)",
+   "nota": "Mantenha a calha do Rio Pinheiros; proibido sobrevoar o Jóquei Clube. Tráfego IFR para a pista 17 de Congonhas tem prioridade. Proibido fazer espera depois da Raia da USP.",
+   "rotas": [
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "PONTE JAGUARÉ",
+   "para": "CEBOLÃO",
+   "via": "REH PINHEIROS",
+   "alt": "3300 ft",
+   "rm": 346,
+   "nm": 1.5,
+   "freq": "CONTROLE HELICÓPTERO 118,350 (classe D) até PONTE JAGUARÉ; depois COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Área proibida SBP-436 (USP) a 1.300 m do eixo.",
+   "rotas": [
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "BRÁS",
+   "para": "SHOPPING TATUAPÉ",
+   "via": "REH RADIAL",
+   "alt": "3300 ft",
+   "rm": 103,
+   "nm": 2.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Prédio de 3030 ft 0,25 NM ao sul de SHOPPING TATUAPÉ (23°32'34\"S 046°34'39\"W): voe sobre a linha do metrô ou ao norte dela.",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "ELEVADO ARICANDUVA",
+   "para": "ITAQUERA",
+   "via": "REH RADIAL",
+   "alt": "3100 ft",
+   "rm": 117,
+   "nm": 4.6,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Cruzamento com a REH ARICANDUVA no ELEVADO.",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "ELEVADO ARICANDUVA",
+   "para": "SHOPPING TATUAPÉ",
+   "via": "REH RADIAL",
+   "alt": "3100 ft",
+   "rm": 283,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Prédio de 3030 ft a 0,25 NM ao sul de SHOPPING TATUAPÉ: voe sobre a linha do metrô ou ao norte dela.",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "ITAQUERA",
+   "para": "ELEVADO ARICANDUVA",
+   "via": "REH RADIAL",
+   "alt": "3100 ft",
+   "rm": 298,
+   "nm": 4.6,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Aviões entrando e saindo de Marte acima.",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "SHOPPING TATUAPÉ",
+   "para": "ELEVADO ARICANDUVA",
+   "via": "REH RADIAL",
+   "alt": "3300 ft (sem rótulo no sentido leste; repeti o do trecho anterior)",
+   "rm": 103,
+   "nm": 1.5,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "SHOPPING TATUAPÉ",
+   "para": "BRÁS",
+   "via": "REH RADIAL",
+   "alt": "3100 ft",
+   "rm": 283,
+   "nm": 2.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "ALUMÍNIO",
+   "para": "CLUBE",
+   "via": "REH RAPOSO",
+   "alt": "3100 ft",
+   "rm": 297,
+   "nm": 9.9,
+   "freq": "ATIS SOROCABA 127,775 antes de CLUBE; TORRE SOROCABA 118,800 em CLUBE (contato compulsório)",
+   "nota": "A TWR autoriza o trecho entre CLUBE e HOSPITAL e pode mandar aguardar em MERCADO ou ASSAÍ.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "ALUMÍNIO",
+   "para": "MAIRINQUE",
+   "via": "REH RAPOSO",
+   "alt": "3400 ft",
+   "rm": 118,
+   "nm": 3.3,
+   "freq": "RÁDIO CATARINA 131,800 (FIZ-Catarina)",
+   "nota": "Tráfego de SBJH entra e sai por ALUMÍNIO ou MAILASQUI.",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "CLUBE",
+   "para": "ALUMÍNIO",
+   "via": "REH RAPOSO",
+   "alt": "3100 ft",
+   "rm": 117,
+   "nm": 9.9,
+   "freq": "TORRE SOROCABA 118,800 até sair da FIZ; depois FCA NORTE 135,675",
+   "nota": "Cidade de Alumínio, indústria siderúrgica.",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "EXTRA COTIA",
+   "para": "VARGEM GRANDE",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 290,
+   "nm": 5.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "Heliponto SDNI entre EXTRA COTIA e VARGEM GRANDE; REA OSCAR acima em VARGEM GRANDE.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "EXTRA COTIA",
+   "para": "RODOANEL RAPOSO",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft (sem rótulo no sentido leste; no oeste 3600/3400)",
+   "rm": 106,
+   "nm": 5.7,
+   "freq": "FCA SUL 126,650; no Rodoanel, COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "MAILASQUI",
+   "para": "SÃO ROQUE",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 314,
+   "nm": 3.8,
+   "freq": "RÁDIO CATARINA 131,800 antes de entrar na FIZ-Catarina (item 5.3.4)",
+   "nota": "Portão MAILASQUI da FIZ-Catarina.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "MAILASQUI",
+   "para": "VARGEM GRANDE",
+   "via": "REH RAPOSO",
+   "alt": "4000 ft (terreno alto)",
+   "rm": 149,
+   "nm": 3.8,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Aviões acima no cruzamento da REA OSCAR (VARGEM GRANDE).",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "MAIRINQUE",
+   "para": "ALUMÍNIO",
+   "via": "REH RAPOSO",
+   "alt": "3400 ft",
+   "rm": 298,
+   "nm": 3.3,
+   "freq": "FCA NORTE 135,675",
+   "nota": "SBJH pode ser acessado por ALUMÍNIO ou MAILASQUI.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "MAIRINQUE",
+   "para": "SÃO ROQUE",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 119,
+   "nm": 2.9,
+   "freq": "RÁDIO CATARINA 131,800",
+   "nota": "Passe ao sul dos aeródromos de São Roque-Catarina (SBJH).",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "RODOANEL RAPOSO",
+   "para": "EXTRA COTIA",
+   "via": "REH RAPOSO",
+   "alt": "máx 3600 / mín 3400 ft",
+   "rm": 286,
+   "nm": 5.7,
+   "freq": "FCA SUL 126,650 ao sair do Rodoanel",
+   "nota": "Cruzamento com a REA PAPA em EXTRA COTIA.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "SÃO ROQUE",
+   "para": "MAIRINQUE",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 299,
+   "nm": 2.9,
+   "freq": "RÁDIO CATARINA 131,800",
+   "nota": "",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "SÃO ROQUE",
+   "para": "MAILASQUI",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 134,
+   "nm": 3.8,
+   "freq": "RÁDIO CATARINA 131,800",
+   "nota": "",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "VARGEM GRANDE",
+   "para": "MAILASQUI",
+   "via": "REH RAPOSO",
+   "alt": "4000 ft (terreno alto)",
+   "rm": 329,
+   "nm": 3.8,
+   "freq": "FCA NORTE 135,675 (tabela da REH; o item 6.2.4 manda FCA SUL na Raposo)",
+   "nota": "Trecho mais alto da saída.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "VARGEM GRANDE",
+   "para": "EXTRA COTIA",
+   "via": "REH RAPOSO",
+   "alt": "3600 ft",
+   "rm": 110,
+   "nm": 5.7,
+   "freq": "FCA SUL 126,650",
+   "nota": "Aeródromo SDNI à margem sul da rodovia entre VARGEM GRANDE e EXTRA COTIA. Aviões acima na REA PAPA (EXTRA COTIA).",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "CLUBE",
+   "para": "SDCO",
+   "via": "REH RAPOSO → circuito",
+   "alt": "conforme TWR",
+   "rm": 324,
+   "nm": 4.1,
+   "freq": "TORRE SOROCABA 118,800; após o pouso SOLO 121,800",
+   "nota": "Entrada no circuito por CLUBE (ou ARAÇOIABA), com a TWR.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "RODOANEL CASTELO",
+   "para": "RODOANEL RAPOSO",
+   "via": "REH RODOANEL",
+   "alt": "3200 ft",
+   "rm": 195,
+   "nm": 5.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Área proibida SBP-433 (reservatórios Petrobras, Barueri) junto ao cruzamento com a REH CASTELO.",
+   "rotas": [
+    "sbmt-sdco"
+   ]
+  },
+  {
+   "de": "RODOANEL RAPOSO",
+   "para": "RODOANEL CASTELO",
+   "via": "REH RODOANEL",
+   "alt": "3200 ft",
+   "rm": 15,
+   "nm": 5.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Não sobrevoe a SBP-433 (Petrobras Barueri), a leste junto ao cruzamento com a REH CASTELO.",
+   "rotas": [
+    "sdco-sbmt"
+   ]
+  },
+  {
+   "de": "GM",
+   "para": "PEDÁGIO SENNA",
+   "via": "REH SENNA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 81,
+   "nm": 6.6,
+   "freq": "FCA SUL 126,650",
+   "nota": "Fim da REH no pedágio da Ayrton Senna.",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "PEDÁGIO SENNA",
+   "para": "GM",
+   "via": "REH SENNA",
+   "alt": "máx 3500 / mín 3300 ft",
+   "rm": 261,
+   "nm": 6.6,
+   "freq": "FCA SUL 126,650",
+   "nota": "Montadora GM, entroncamento da Ayrton Senna com a Mogi-Dutra.",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "FÁBRICA FERRAZ",
+   "para": "SUZANO",
+   "via": "REH SUZANO",
+   "alt": "3400 ft",
+   "rm": 109,
+   "nm": 4.5,
+   "freq": "FCA SUL 126,650",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "FÁBRICA FERRAZ",
+   "para": "ITAQUERA",
+   "via": "REH SUZANO",
+   "alt": "3300 ft",
+   "rm": 289,
+   "nm": 4.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Estação do metrô Itaquera, Arena.",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "ITAQUERA",
+   "para": "FÁBRICA FERRAZ",
+   "via": "REH SUZANO",
+   "alt": "3300 ft (AIC: 108°)",
+   "rm": 109,
+   "nm": 4.2,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sdub",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "SUZANO",
+   "para": "FÁBRICA FERRAZ",
+   "via": "REH SUZANO",
+   "alt": "3400 ft (AIC: 288°)",
+   "rm": 289,
+   "nm": 4.5,
+   "freq": "FCA SUL 126,650",
+   "nota": "",
+   "rotas": [
+    "sjci-sbmt",
+    "sdub-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "BARUERI",
+   "para": "PIRAPORA",
+   "via": "REH TIETÊ",
+   "alt": "3600 ft (AIC: 335°)",
+   "rm": 336,
+   "nm": 9.4,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Siga o rio Tietê. REA OSCAR acima a partir de 4200 ft.",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn"
+   ]
+  },
+  {
+   "de": "CABREÚVA",
+   "para": "PIRAPORA",
+   "via": "REH TIETÊ",
+   "alt": "3600 ft (AIC: 148°)",
+   "rm": 148,
+   "nm": 9.1,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Siga o rio Tietê; contorno da FIZ-Catarina pelo norte. REA OSCAR e CHARLIE acima.",
+   "rotas": [
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "PIRAPORA",
+   "para": "CABREÚVA",
+   "via": "REH TIETÊ",
+   "alt": "3600 ft (AIC: 328°)",
+   "rm": 328,
+   "nm": 9.1,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Contorno da FIZ-Catarina pelo norte; tráfego de SBJH entra e sai pelo portão CABREÚVA. Serra do Japi ao norte.",
+   "rotas": [
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn"
+   ]
+  },
+  {
+   "de": "PIRAPORA",
+   "para": "BARUERI",
+   "via": "REH TIETÊ",
+   "alt": "3600 ft (AIC: 155°)",
+   "rm": 156,
+   "nm": 9.4,
+   "freq": "FCA NORTE 135,675",
+   "nota": "Viaduto da Praça Rotary, em Barueri.",
+   "rotas": [
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt"
+   ]
+  },
+  {
+   "de": "LUZ",
+   "para": "SBMT",
+   "via": "VAC Marte",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 17,
+   "nm": 1.6,
+   "freq": "TORRE MARTE 133,350",
+   "nota": "Aviões na perna do vento da pista 12/30 a 3600 ft.",
+   "rotas": [
+    "sjci-sbmt",
+    "sjrx-sbmt",
+    "sdub-sbmt",
+    "sdzb-sbmt",
+    "sjdo-sbmt"
+   ]
+  },
+  {
+   "de": "MEMORIAL",
+   "para": "SBMT",
+   "via": "VAC Marte",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 77,
+   "nm": 1.8,
+   "freq": "TORRE MARTE 133,350",
+   "nota": "Aviões na perna do vento da pista 12/30 a 3600 ft.",
+   "rotas": [
+    "sdco-sbmt",
+    "sdyh-sbmt",
+    "sdpw-sbmt",
+    "sbbu-sbmt",
+    "sbrp-sbmt",
+    "sbsr-sbmt",
+    "sbau-sbmt",
+    "sbdn-sbmt",
+    "sdpm-sbmt"
+   ]
+  },
+  {
+   "de": "SBMT",
+   "para": "ESTADÃO",
+   "via": "VAC Marte",
+   "alt": "3100 ft (VAC de Marte)",
+   "rm": 285,
+   "nm": 1.9,
+   "freq": "TORRE MARTE 133,350 até ser liberado em ESTADÃO",
+   "nota": "Saída setor oeste pelo portão ESTADÃO (compulsório).",
+   "rotas": [
+    "sbmt-sdco",
+    "sbmt-sdyh",
+    "sbmt-sdpw",
+    "sbmt-sbbu",
+    "sbmt-sbrp",
+    "sbmt-sbsr",
+    "sbmt-sbau",
+    "sbmt-sbdn",
+    "sbmt-sdpm"
+   ]
+  },
+  {
+   "de": "SBMT",
+   "para": "PORTUGUESA",
+   "via": "VAC Marte",
+   "alt": "conforme VAC e TWR",
+   "rm": 145,
+   "nm": 1.2,
+   "freq": "TORRE MARTE 133,350",
+   "nota": "Saída setor leste pelo portão PORTUGUESA (compulsório).",
+   "rotas": [
+    "sbmt-sjci",
+    "sbmt-sjrx",
+    "sbmt-sdub",
+    "sbmt-sdzb",
+    "sbmt-sjdo"
+   ]
+  },
+  {
+   "de": "SBMT",
+   "para": "PENTEADO",
+   "via": "VAC Marte (RWY 30)",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 314,
+   "nm": 3.2,
+   "freq": "ATIS 127,725 · SOLO 121,600 · TORRE MARTE 133,350",
+   "nota": "Saída setor W com a RWY 30: portão PENTEADO (Tabela 6 da AIC). Com a RWY 12 em uso: portão ABRIL e depois ESCOLA PM, até ANHANGUERA.",
+   "rotas": [
+    "sbmt-sbau-rea",
+    "sbmt-sdco-rea",
+    "sbmt-sdpw-rea",
+    "sbmt-sbbu-rea",
+    "sbmt-sbdn-rea",
+    "sbmt-sbsr-rea",
+    "sbmt-sbrp-rea"
+   ]
+  },
+  {
+   "de": "SBMT",
+   "para": "DUTRA",
+   "via": "VAC Marte (RWY 30)",
+   "alt": "conforme VAC e TORRE MARTE",
+   "rm": 137,
+   "nm": 2.8,
+   "freq": "ATIS 127,725 · SOLO 121,600 · TORRE MARTE 133,350",
+   "nota": "Com a RWY 30 a saída leste é pelo portão DUTRA (Tabela 6 da AIC). Com a RWY 12: portão COMETA e ITAQUERA; depois suba para 5000 ft e vá para RODOANEL SUL deixando-o à esquerda, e então PALMEIRAS (item 5.4.17.8.2).",
+   "rotas": [
+    "sbmt-sdub-rea",
+    "sbmt-sjdo-rea"
+   ]
+  }
+ ]
+}

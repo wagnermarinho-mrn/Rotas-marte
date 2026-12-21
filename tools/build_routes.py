@@ -218,3 +218,6 @@ for r in out:
 js = 'window.ROUTES=' + json.dumps(out, ensure_ascii=False).replace('pelas REA de avião', 'pelas REA').replace('</', '<\\/') + ';\n'
 open('data/routes.js', 'w', encoding='utf-8').write(js)
 print('routes.js', len(js))
+
+# rede de pontos e pernas para a IA ler (rede.html e data/rede.json)
+subprocess.run([sys.executable, '-I', 'tools/build_rede.py'], check=True)

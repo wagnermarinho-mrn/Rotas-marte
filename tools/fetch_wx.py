@@ -143,6 +143,57 @@ for k in range(0, len(miss), 4):
     except Exception as e:
         out['log'].append(f'AWC taf: {type(e).__name__} {str(e)[:120]}')
 
+# 5. Avisos e produtos da REDEMET para a área de São Paulo (só com a chave): SIGMET, AIRMET e GAMET das FIR
+#    que cobrem o estado (SBCW e SBBS), avisos de aeródromo, e o endereço das imagens de radar, satélite e SIGWX.
+FIRS = ('SBCW', 'SBBS')
+SP_BOX = (-25.5, -53.5, -19.5, -44.0)  # lat_min, lon_min, lat_max, lon_max
+def redemet(path):
+    rq = urllib.request.Request('https://api-redemet.decea.mil.br' + path, headers={'User-Agent': 'Mozilla/5.0 (rotas-marte; site estatico)', 'X-Api-Key': key})
+    with urllib.request.urlopen(rq, timeout=40) as f: return f.read().decode('utf-8', 'replace')
+if key:
+    prod = {'firs': list(FIRS)}
+    for kind in ('sigmet', 'airmet', 'gamet'):
+        try:
+            j = json.loads(redemet(f'/mensagens/{kind}/?pais=Brasil'))
+            prod[kind] = [{'fir': x.get('id_fir'), 'de': x.get('validade_inicial'), 'ate': x.get('validade_final'), 'mens': re.sub(r'\s+', ' ', x.get('mens') or '').strip()}
+                          for x in (j.get('data') or {}).get('data') or [] if x.get('id_fir') in FIRS]
+        except Exception as e:
+            out['log'].append(f'REDEMET {kind}: {type(e).__name__} {str(e)[:120]}')
+    try:
+        av = []
+        for c in chunks(8):
+            j = json.loads(redemet('/mensagens/aviso/' + ','.join(c)))
+            av += [re.sub(r'\s+', ' ', x.get('mens') or '').strip() for x in (j.get('data') or {}).get('data') or []]
+        prod['avisos_aerodromo'] = av
+    except Exception as e:
+        out['log'].append(f'REDEMET aviso: {type(e).__name__} {str(e)[:120]}')
+    try:
+        j = json.loads(redemet('/produtos/radar/maxcappi?anima=1'))
+        rad = []
+        for grp in (j.get('data') or {}).get('radar') or []:
+            for x in grp or []:
+                try:
+                    a, b, c2, d = float(x['lat_min']), float(x['lon_min']), float(x['lat_max']), float(x['lon_max'])
+                except Exception: continue
+                if a < SP_BOX[2] and c2 > SP_BOX[0] and b < SP_BOX[3] and d > SP_BOX[1] and x.get('path'):
+                    rad.append({'radar': x.get('nome'), 'hora_utc': x.get('data'), 'imagem': x.get('path'),
+                                'area': [round(a, 3), round(b, 3), round(c2, 3), round(d, 3)]})
+        prod['radar'] = rad
+    except Exception as e:
+        out['log'].append(f'REDEMET radar: {type(e).__name__} {str(e)[:120]}')
+    try:
+        j = json.loads(redemet('/produtos/satelite/realcada?anima=1'))
+        s0 = ((j.get('data') or {}).get('satelite') or [])[-1:]
+        if s0: prod['satelite'] = {'tipo': 'realçada', 'hora_utc': s0[0].get('data'), 'imagem': s0[0].get('path')}
+    except Exception as e:
+        out['log'].append(f'REDEMET satelite: {type(e).__name__} {str(e)[:120]}')
+    try:
+        u = redemet('/produtos/sigwx').strip().strip('"')
+        if u.startswith('https://'): prod['sigwx'] = {'imagem': u}
+    except Exception as e:
+        out['log'].append(f'REDEMET sigwx: {type(e).__name__} {str(e)[:120]}')
+    out['produtos'] = prod
+
 # descarta METAR com mais de 3 h
 cut = now.timestamp() - 3 * 3600
 for i in list(out['metar']):
