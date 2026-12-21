@@ -440,14 +440,15 @@ function iaPrompt() {
     `Entregue o que as regras pedem: resumo, tabela das pernas, briefing, NOTAM e o GPX da ida e da volta, com o briefing e os NOTAM dentro do <desc> do <metadata>.`;
   return { txt, o, d };
 }
-function iaPreview() { const p = iaPrompt(); $('iaMsg').textContent = p.err || ''; $('iaQ').textContent = p.txt || ''; return p; }
+let iaTried = false;
+function iaPreview() { const p = iaPrompt(); $('iaMsg').textContent = iaTried ? (p.err || '') : ''; $('iaQ').textContent = p.txt || 'Preencha os campos para ver a pergunta.'; return p; }
 ['iaO', 'iaD', 'iaK', 'iaAc', 'iaV', 'iaWhen'].forEach(id => $(id).addEventListener('input', iaPreview));
 $('iaGo').addEventListener('click', () => {
-  const p = iaPreview(); if (p.err) return;
+  iaTried = true; const p = iaPreview(); if (p.err) return;
   window.open('https://claude.ai/new?q=' + encodeURIComponent(p.txt), '_blank', 'noopener');
 });
 $('iaCopy').addEventListener('click', () => {
-  const p = iaPreview(); if (p.err) return;
+  iaTried = true; const p = iaPreview(); if (p.err) return;
   const done = () => { $('iaMsg').textContent = 'Pergunta copiada. Cole no Claude.'; };
   if (navigator.clipboard) navigator.clipboard.writeText(p.txt).then(done, () => { $('iaMsg').textContent = 'Não consegui copiar; selecione o texto abaixo.'; });
 });
