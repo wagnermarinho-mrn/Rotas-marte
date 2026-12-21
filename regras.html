@@ -23,23 +23,34 @@ li{margin:4px 0}
 <p class="aviso"><b>Não é fonte oficial.</b> Este texto orienta um assistente de IA a montar um rascunho de rota e de briefing. O piloto em comando confere tudo nas publicações vigentes do DECEA (AIC, ROTAER, cartas, NOTAM, REDEMET) e decide se o voo acontece.</p>
 
 <h2>0. Para a IA: como usar esta página</h2>
+<p>Esta página foi escrita para o <b>Claude Code</b>, numa sessão que pode rodar comandos e baixar as fontes oficiais de verdade.</p>
 <ol>
 <li>Leia esta página inteira antes de responder. Ela vale mais do que qualquer costume ou conhecimento seu.</li>
+<li>Você está numa cópia do repositório público do site (<code>wagnermarinho-mrn/Rotas-marte</code>). <b>Não faça commit, push, branch nem pull request, e não altere os arquivos do site.</b> Grave o que produzir numa pasta nova, <code>planejamento/</code>.</li>
 <li>Os dados do voo vêm na pergunta: origem e destino (indicativos ICAO), tipo (helicóptero ou avião), aeronave (fabricante e modelo), data e hora da decolagem em hora de Brasília (UTC−3) e velocidade de cruzeiro.</li>
 <li>Responda em português do Brasil.</li>
-<li>Pesquise na web cada fonte oficial antes de usar o dado. Se a pesquisa na web estiver desligada, diga isso no começo da resposta e não entregue rota nem briefing: peça para o piloto ligar a pesquisa e perguntar de novo.</li>
+<li><b>Baixe cada fonte oficial</b> com comandos (por exemplo <code>curl</code> e Python) e leia o conteúdo baixado. Não responda de memória e não confie em resumo de busca. PDF (como a AIC): baixe e extraia o texto (por exemplo com <code>pdftotext</code> ou <code>pypdf</code>).</li>
+<li>Se a rede da sessão recusar um endereço (por exemplo "host not allowed" ou erro 403 do proxy da sessão), não procure outro caminho: diga ao piloto qual domínio liberar, como na seção 0.2, e siga com o resto.</li>
 <li>Pense com calma e confira duas vezes coordenadas, altitudes, sentidos e frequências antes de responder.</li>
 </ol>
 
 <h2>0.1 Dados que o site já copia das fontes oficiais (leia primeiro)</h2>
-<p>Algumas fontes oficiais não abrem bem para uma IA (PDF da AIC, páginas da REDEMET que só funcionam com script). Por isso o site copia os dados e publica em texto simples. Use estas cópias primeiro, diga que vieram do site e cite a fonte oficial original e a hora da cópia.</p>
+<p>Algumas fontes oficiais não abrem bem para uma IA (PDF da AIC, páginas da REDEMET que só funcionam com script, e a API da REDEMET pede chave). Por isso o site copia os dados e publica em texto simples. Use estas cópias primeiro, diga que vieram do site e cite a fonte oficial original e a hora da cópia. No repositório clonado, a rede está em <code>data/rede.json</code>; a cópia da meteorologia sai com <code>git fetch origin wx-data</code> e <code>git show origin/wx-data:wx.json</code>, ou pelo endereço abaixo.</p>
 <ul>
 <li><b>Rede de corredores e trechos</b>: <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html">https://wagnermarinho-mrn.github.io/Rotas-marte/rede.html</a> (mesmos dados em <a href="https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json">https://wagnermarinho-mrn.github.io/Rotas-marte/data/rede.json</a>). Todos os pontos com coordenadas e todas as pernas de REH, REA, VAC e trechos diretos usados nas rotas do site, <b>cada uma num sentido</b>, com altitude, rumo, distância e frequência daquele sentido, tiradas da AIC N 29/26. Se a perna de volta existe, ela está numa linha própria.</li>
 <li><b>METAR, TAF, SIGMET, AIRMET, GAMET, avisos de aeródromo e imagens de radar, satélite e carta SIGWX</b>: <a href="https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json">https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json</a>. Atualizado a cada 10 minutos a partir da API da REDEMET. Campos: <code>updated</code> (hora da cópia, UTC), <code>metar</code>, <code>taf</code>, e em <code>produtos</code>: <code>sigmet</code>, <code>airmet</code>, <code>gamet</code> (das FIR SBCW e SBBS, que cobrem São Paulo), <code>avisos_aerodromo</code>, <code>radar</code>, <code>satelite</code> e <code>sigwx</code> (endereço da imagem oficial e hora). Se puder abrir as imagens, descreva o que elas mostram em relação à rota; se não puder, diga isso e dê o endereço.</li>
 <li><b>Rotas prontas</b>: as páginas do site mostram rotas completas, e os arquivos GPX ficam em <code>https://wagnermarinho-mrn.github.io/Rotas-marte/files/</code>.</li>
 </ul>
 
-<h2>0.2 Antes de escrever "não encontrado"</h2>
+<h2>0.2 Acesso à rede da sessão</h2>
+<p>Por padrão, a sessão na nuvem do Claude Code só alcança GitHub, registros de pacotes e alguns outros domínios. GitHub e <code>raw.githubusercontent.com</code> já estão liberados. Para as fontes oficiais, o piloto precisa liberar no ambiente da sessão (Acesso à rede: Limitado, Domínios permitidos):</p>
+<pre>aisweb.decea.mil.br
+publicacoes.decea.mil.br
+www.anac.gov.br
+www.gov.br</pre>
+<p>Se um deles estiver bloqueado, diga qual e que o briefing fica incompleto sem ele.</p>
+
+<h2>0.3 Antes de escrever "não encontrado"</h2>
 <p>Tente, nesta ordem: a cópia do site acima; a página oficial; uma busca na web pelo nome exato do documento ou do produto; outra página oficial que traga o mesmo dado. Só então escreva "não encontrado" e diga quais caminhos tentou.</p>
 
 <h2>1. Regras de ouro (não negociáveis)</h2>
@@ -115,9 +126,19 @@ li{margin:4px 0}
 <ul>
 <li>Consulte no AISWEB os NOTAM em vigor na hora do voo de: origem, destino, alternativa, aeródromos e helipontos a até 10 NM da linha da rota, e dos espaços aéreos que a rota cruza (CTR, TMA, áreas proibidas, restritas e perigosas e a FIR da rota).</li>
 <li>Para cada NOTAM: número, validade (início e fim) e texto. Diga se ele afeta a rota e por quê.</li>
-<li>NOTAM de cada aeródromo: página do aeródromo no AISWEB, <code>https://aisweb.decea.mil.br/?i=aerodromos&amp;codigo=XXXX</code> (troque XXXX pelo indicativo), parte NOTAM.</li>
-<li>NOTAM de FIR, TMA, CTR e áreas: procure no AISWEB, na consulta de NOTAM, pelo indicativo da FIR (SBCW ou SBBS em São Paulo) e do órgão. Se não conseguir, escreva em destaque <b>"NOTAM de área não consultados"</b>, porque eles podem fechar a rota.</li>
-<li>Se não conseguir abrir o AISWEB, escreva em destaque "NOTAM não consultados" e peça ao piloto para conferir lá.</li>
+<li><b>Como consultar no AISWEB:</b> a lista de NOTAM não tem endereço fixo; ela sai de um formulário. Baixe <code>https://aisweb.decea.mil.br/?i=notam</code>, leia no HTML os formulários da "Consultas básicas de NOTAM" (abas LOC e FIR) e envie a consulta do mesmo jeito que o formulário envia: mesmo método, mesmo endereço e mesmos nomes de campo.</li>
+<li><b>Por localidade</b> (aba LOC): até 10 indicativos por consulta, separados por vírgula, tipo Nacional. Referência para conferir no HTML antes de usar: integrações de terceiros enviam POST para <code>https://aisweb.decea.mil.br/?i=notam</code> com <code>icaocode=SBMT,SBSP</code> e <code>busca=localidade</code>. A resposta certa traz, para cada aeródromo, um título com o nome e o indicativo e o total "NOTAM (N)", seguido dos NOTAM com número, linha Q), texto e validade.</li>
+<li><b>Por FIR</b> (aba FIR): faça também a consulta da FIR da rota, com os campos do formulário dessa aba. A FIR vem no começo da linha Q) dos NOTAM dos aeródromos da rota (por exemplo, os de Campo de Marte saem como SBBS). Se a rota cruzar duas FIR, ou se não der para saber, consulte SBBS e SBCW.</li>
+<li>NOTAM avulso, para conferir um número: <code>https://aisweb.decea.mil.br/?i=notam&amp;view=single&amp;notam_id=NÚMERO</code> (o número vem no link de cada NOTAM da lista).</li>
+<li>Guarde as respostas cruas que baixou em <code>planejamento/</code> e diga a hora de cada consulta.</li>
+<li>Para cada NOTAM, use a linha Q) (coordenada, raio e limites de altitude) e a validade em UTC para dizer se ele afeta a rota na hora do voo. Liste à parte os que não afetam, em uma linha cada.</li>
+<li><b>Se a consulta falhar</b> (domínio bloqueado, formulário mudou, resposta sem NOTAM): <b>não invente e não use outra fonte</b>. Escreva em destaque <b>"NOTAM não consultados"</b>, não dê a rota como pronta para voo e passe ao piloto estes passos, já com os indicativos da rota:
+<ol>
+<li>Abra <code>https://aisweb.decea.mil.br/?i=notam</code>.</li>
+<li>Em "Consultas básicas de NOTAM", aba <b>LOC</b>: digite os indicativos separados por vírgula, deixe "Nacional" e toque em Procurar.</li>
+<li>Na aba <b>FIR</b>: escolha a FIR da rota e toque em Procurar.</li>
+<li>Copie o texto dos resultados e cole na conversa.</li>
+</ol></li>
 </ul>
 
 <h2>5. O que entregar</h2>
@@ -126,15 +147,15 @@ li{margin:4px 0}
 <li><b>Normas usadas</b>: lista com número, edição ou emenda, data e se a vigência foi confirmada.</li>
 <li><b>Tabela das pernas</b>: de, para, rota magnética, distância (NM), tempo, altitude, frequência, observação.</li>
 <li><b>Briefing</b> e <b>NOTAM</b>, com as fontes e a hora da consulta.</li>
-<li><b>Arquivo GPX</b> (versão 1.1) da ida, num bloco de código, pronto para salvar como <code>.gpx</code>:
+<li><b>Arquivo GPX</b> (versão 1.1) da ida, gravado em <code>planejamento/ORIGEM-DESTINO.gpx</code> e mostrado inteiro num bloco de código, para o piloto copiar:
 <ul>
 <li>Um <code>&lt;rte&gt;</code> com um <code>&lt;rtept&gt;</code> por ponto, na ordem, com <code>lat</code> e <code>lon</code> em graus decimais (WGS-84, 6 casas) e <code>&lt;name&gt;</code> curto (até 12 caracteres, sem acento).</li>
 <li>Em cada <code>&lt;rtept&gt;</code>, um <code>&lt;desc&gt;</code> com a altitude e a frequência do trecho que sai dele.</li>
 <li>No <code>&lt;metadata&gt;</code>, um <code>&lt;name&gt;</code> com origem, destino e data, e um <code>&lt;desc&gt;</code> com, em texto simples: a hora em que o briefing foi feito, a aeronave, METAR e TAF crus com a hora, SIGMET/AIRMET, NOTAM com número, validade e texto, avisos e fontes. Escape os caracteres especiais do XML (&amp;amp; &amp;lt; &amp;gt;).</li>
 </ul></li>
-<li>Um segundo GPX da volta, no mesmo formato.</li>
+<li>Um segundo GPX da volta, no mesmo formato, em <code>planejamento/DESTINO-ORIGEM.gpx</code> e também num bloco de código.</li>
 </ol>
-<p>O piloto salva o GPX e abre no site pelo botão <b>Abrir rota</b> (aparece no mapa, com câmeras e METAR perto da rota e o briefing que veio no arquivo) e importa no NexAtlas.</p>
+<p>O piloto copia o bloco de código, cola no site em <b>Planejar com IA → Abrir rota → Colar GPX</b> (a rota aparece no mapa, com câmeras e METAR perto dela e o briefing que veio no arquivo) e baixa o arquivo para importar no NexAtlas.</p>
 <pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;gpx version="1.1" creator="Planejamento com IA" xmlns="http://www.topografix.com/GPX/1/1"&gt;
  &lt;metadata&gt;
@@ -156,6 +177,7 @@ li{margin:4px 0}
 <li>Não traga METAR ou NOTAM de fora da rota.</li>
 <li>Não liste câmeras: o site mostra as câmeras do corredor quando o piloto abre o GPX.</li>
 <li>Não use nome de pessoa nem dado pessoal no GPX.</li>
+<li>Não faça commit, push nem pull request no repositório do site.</li>
 </ul>
 
 <h2>7. Fontes oficiais</h2>

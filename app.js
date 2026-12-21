@@ -421,7 +421,7 @@ function iaDefaults() {
   const z = n => String(n).padStart(2, '0');
   if (!$('iaWhen').value) $('iaWhen').value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:00`;
 }
-const RULES = new URL('regras.html', location.href.split('#')[0].split('?')[0]).href;
+const RULES = new URL('regras.html', location.href.split('#')[0].split('?')[0]).href, REPO = 'wagnermarinho-mrn/Rotas-marte';
 function iaPrompt() {
   const o = $('iaO').value.trim().toUpperCase(), d = $('iaD').value.trim().toUpperCase();
   const heli = $('iaK').value === 'heli', v = +$('iaV').value || 110, w = $('iaWhen').value, ac = $('iaAc').value.trim().replace(/\s+/g, ' ').slice(0, 60);
@@ -434,10 +434,10 @@ function iaPrompt() {
   if (bad.length) return { err: 'Falta preencher ' + bad.join(', ') + '.' };
   const [dt, hr] = w.split('T'), [y, m, dd] = dt.split('-');
   const quando = `${dd}/${m}/${y} às ${hr} (hora de Brasília)`;
-  const txt = `Leia primeiro, inteira, a página de regras ${RULES} e siga-a à risca. Ela vale mais que qualquer costume seu.\n\n` +
+  const txt = `Leia primeiro, inteiro, o arquivo regras.html deste repositório (a mesma página está em ${RULES}) e siga-o à risca. Ele vale mais que qualquer costume seu. Não faça commit, push nem pull request.\n\n` +
     `Planeje um voo VFR de ${heli ? 'helicóptero (REH primeiro, depois REA, depois direto)' : 'avião (REA, depois direto; sem REH)'} de ${o} para ${d}. Aeronave: ${ac}. Decolagem: ${quando}. Velocidade de cruzeiro: ${v} kt.\n\n` +
-    `Use só fontes oficiais e normas em vigor, citando número e data de cada uma. Meteorologia e NOTAM só da rota e para a hora da decolagem, consultados agora. Se não achar um dado, escreva "não encontrado" em vez de supor. Separe o que foi lido na fonte do que foi inferido. Pesquise na web cada fonte oficial; não responda de memória.\n\n` +
-    `Entregue o que as regras pedem: resumo, tabela das pernas, briefing, NOTAM e o GPX da ida e da volta, com o briefing e os NOTAM dentro do <desc> do <metadata>.`;
+    `Use só fontes oficiais e normas em vigor, citando número e data de cada uma. Meteorologia e NOTAM só da rota e para a hora da decolagem, consultados agora. Se não achar um dado, escreva "não encontrado" em vez de supor. Separe o que foi lido na fonte do que foi inferido. Baixe cada fonte oficial com comandos e leia o conteúdo; não responda de memória. Consulte os NOTAM no AISWEB por localidade e por FIR, como diz a seção 4 das regras. Se a rede da sessão bloquear um site, diga qual domínio eu preciso liberar.\n\n` +
+    `Entregue o que as regras pedem: resumo, tabela das pernas, briefing, NOTAM e o GPX da ida e da volta, com o briefing e os NOTAM dentro do <desc> do <metadata>, cada GPX gravado em planejamento/ e mostrado inteiro num bloco de código.`;
   return { txt, o, d };
 }
 let iaTried = false;
@@ -445,11 +445,11 @@ function iaPreview() { const p = iaPrompt(); $('iaMsg').textContent = iaTried ? 
 ['iaO', 'iaD', 'iaK', 'iaAc', 'iaV', 'iaWhen'].forEach(id => $(id).addEventListener('input', iaPreview));
 $('iaGo').addEventListener('click', () => {
   iaTried = true; const p = iaPreview(); if (p.err) return;
-  window.open('https://claude.ai/new?q=' + encodeURIComponent(p.txt), '_blank', 'noopener');
+  window.open('https://claude.ai/code/new?repo=' + encodeURIComponent(REPO) + '&q=' + encodeURIComponent(p.txt), '_blank', 'noopener');
 });
 $('iaCopy').addEventListener('click', () => {
   iaTried = true; const p = iaPreview(); if (p.err) return;
-  const done = () => { $('iaMsg').textContent = 'Pergunta copiada. Cole no Claude.'; };
+  const done = () => { $('iaMsg').textContent = 'Pergunta copiada. Cole no Claude Code.'; };
   if (navigator.clipboard) navigator.clipboard.writeText(p.txt).then(done, () => { $('iaMsg').textContent = 'Não consegui copiar; selecione o texto abaixo.'; });
 });
 
@@ -519,12 +519,12 @@ function toRoute(c, P) {
 function iaFit() { if (gmap && G) gmap.fitBounds(L.latLngBounds(G.line.map(p => [p.lat, p.lon])), { padding: [30, 30], maxZoom: 13, animate: false }); }
 function iaLoad(txt, fname) {
   try { G = parseGpx(txt); } catch (e) { G = null; $('gOut').hidden = true; $('gMsg').textContent = e.message; return; }
-  $('gMsg').textContent = '';
+  $('gMsg').textContent = ''; gTxt = txt;
   const P = G.pts, A = P[0], B = P[P.length - 1], spdG = +$('iaV').value || 110;
   let tot = 0; for (let i = 1; i < P.length; i++) tot += dist(P[i - 1], P[i]);
   $('gOut').hidden = false;
   $('gTitle').textContent = G.name;
-  $('gFile').textContent = 'Arquivo: ' + fname + '. Lido só neste aparelho; nada foi enviado.';
+  $('gFile').textContent = (fname === 'texto colado' ? 'GPX colado' : 'Arquivo: ' + fname) + '. Lido só neste aparelho; nada foi enviado.';
   $('gKpi').innerHTML = `<div><b>${nm1(tot)} NM</b><span>distância total</span></div><div><b>${fm(tot / spdG * 60)}</b><span>a ${spdG} kt, sem vento</span></div><div><b>${P.length}</b><span>pontos</span></div>`;
   const drawLegs = CK => {
     const bad = CK.filter(c => c && c.ok === 0).length;
@@ -587,6 +587,19 @@ $('gPick').addEventListener('change', e => {
   e.target.value = '';
 });
 $('gRef').addEventListener('click', iaWx);
+let gTxt = '';
+$('gPasteGo').addEventListener('click', () => {
+  const t = $('gPaste').value.trim();
+  if (!t) { $('gMsg').textContent = 'Cole o texto do GPX na caixa antes.'; return; }
+  if (t.length > 5e6) { $('gMsg').textContent = 'Texto grande demais para um GPX de rota.'; return; }
+  iaLoad(t, 'texto colado');
+});
+$('gSave').addEventListener('click', () => {
+  if (!G || !gTxt) return;
+  const nm = (String(G.name || 'rota').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'rota') + '.gpx';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([gTxt], { type: 'application/gpx+xml' })); a.download = nm;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
 
 initMap();
 fromHash();

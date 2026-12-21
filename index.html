@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=202612211230">
+<link rel="stylesheet" href="style.css?v=202612211900">
 </head>
 <body>
 <header>
@@ -107,10 +107,22 @@
 </main>
 
 <main class="wrap" id="ia" hidden>
- <p class="warn"><b>Não é fonte oficial.</b> Esta área é um teste. O Claude monta um rascunho de rota e de briefing; o piloto em comando confere tudo no AISWEB, na REDEMET e nas cartas em vigor e decide o voo.</p>
+ <p class="warn"><b>Não é fonte oficial.</b> Esta área é um teste. O Claude Code monta um rascunho de rota e de briefing; o piloto em comando confere tudo no AISWEB, na REDEMET e nas cartas em vigor e decide o voo.</p>
  <section>
   <h2>Planejar com IA</h2>
-  <p class="nt">Abre o Claude (claude.ai) numa aba nova, com a pergunta pronta. <b>Precisa de uma conta no Claude</b>, de quem clicar; o site não usa conta nem chave nenhuma. A pergunta manda o Claude ler primeiro as <a href="regras.html" target="_blank" rel="noopener">regras de planejamento</a> deste site, que dizem quais fontes oficiais usar e proíbem completar dado faltante com suposição. Isso diminui o risco de erro do Claude, mas não elimina: confira tudo.</p>
+  <p class="nt">Abre o <b>Claude Code</b> (claude.ai/code no navegador, ou a aba Code do app Claude no celular) com a pergunta pronta e o repositório público deste site escolhido. O Claude Code roda comandos de verdade: consulta os NOTAM no AISWEB, lê a AIC e usa as cópias de meteorologia e da rede de corredores do site. A pergunta manda ele seguir as <a href="regras.html" target="_blank" rel="noopener">regras de planejamento</a>, que dizem quais fontes oficiais usar e proíbem completar dado faltante com suposição. Isso diminui o risco de erro, mas não elimina: confira tudo.</p>
+  <details class="how" open><summary>O que precisa para usar (configure uma vez)</summary>
+  <ol>
+   <li><b>Plano do Claude com Claude Code na nuvem</b>: Pro, Max, Ultra ou Team, ou Enterprise com Claude Code. Cada planejamento conta no limite do plano de quem usa; o site não usa conta nem chave nenhuma.</li>
+   <li><b>GitHub conectado ao Claude Code</b> (uma conta gratuita do GitHub basta). A sessão abre uma cópia do repositório público deste site, <code>wagnermarinho-mrn/Rotas-marte</code>; não precisa de permissão nele. Se ele não vier escolhido, procure por esse nome no seletor de repositório.</li>
+   <li><b>Liberar os sites oficiais na rede da sessão.</b> Por padrão a sessão só alcança GitHub e alguns outros domínios, e o AISWEB fica bloqueado. Em claude.ai/code, na tela de nova sessão, toque no primeiro controle abaixo da caixa de mensagem, abra o ambiente em uso (normalmente <b>Default</b>) pelo ícone de ajuste, entre em <b>Network access</b>, escolha <b>Limited</b>, deixe marcado <b>Allow package managers</b> e cole em <b>Allowed domains</b>:
+   <pre class="brief">aisweb.decea.mil.br
+publicacoes.decea.mil.br
+www.anac.gov.br
+www.gov.br</pre>Depois toque em <b>Save changes</b>.</li>
+   <li><b>Antes de enviar</b>, escolha no seletor de modelo o modelo mais capaz que aparecer para você.</li>
+  </ol>
+  </details>
   <form class="iaform" onsubmit="return false">
    <label>Origem (ICAO)<input id="iaO" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SBMT" value="SBMT"></label>
    <label>Destino (ICAO)<input id="iaD" list="iaList" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="SDCO"></label>
@@ -120,20 +132,24 @@
    <label>Velocidade (kt)<input id="iaV" type="number" inputmode="numeric" min="40" max="300" step="5" value="110"></label>
    <datalist id="iaList"></datalist>
   </form>
-  <p class="warn"><b>Antes de enviar a pergunta no Claude:</b> 1. escolha o modelo <b>Opus</b> (o mais preciso); 2. ligue a <b>pesquisa na web</b>; 3. ligue o <b>raciocínio estendido</b>, se aparecer. O link não consegue escolher isso sozinho.</p>
-  <div class="dl"><a href="#" id="iaGo" role="button" onclick="return false">Abrir no Claude</a><a href="#" class="alt" id="iaCopy" role="button" onclick="return false">Copiar pergunta</a></div>
+  <div class="dl"><a href="#" id="iaGo" role="button" onclick="return false">Abrir no Claude Code</a><a href="#" class="alt" id="iaCopy" role="button" onclick="return false">Copiar pergunta</a></div>
   <p class="kmsg2" id="iaMsg" role="status"></p>
-  <details class="how"><summary>Ver a pergunta que vai para o Claude</summary><pre class="brief" id="iaQ"></pre></details>
-  <p class="nt">Depois que o Claude entregar o GPX, salve o texto como arquivo .gpx e abra aqui embaixo. Revisão de rota por outra pessoa (fila de envio) fica para depois, porque precisa de um servidor.</p>
+  <details class="how"><summary>Ver a pergunta que vai para o Claude Code</summary><pre class="brief" id="iaQ"></pre></details>
+  <p class="nt">Se o Claude Code abrir com a caixa vazia, toque em <b>Copiar pergunta</b> e cole lá. No fim ele mostra o GPX da ida e o da volta em blocos de código: copie cada um e cole aqui embaixo, em <b>Colar GPX</b>. Revisão de rota por outra pessoa (fila de envio) fica para depois, porque precisa de um servidor.</p>
  </section>
  <section>
   <h2>Abrir rota</h2>
-  <p class="nt">Escolha um arquivo GPX do aparelho. Ele é lido só aqui no navegador e não é enviado para lugar nenhum.</p>
+  <p class="nt">Escolha um arquivo GPX do aparelho ou cole o texto do GPX. Ele é lido só aqui no navegador e não é enviado para lugar nenhum.</p>
   <label class="filebtn">Escolher arquivo GPX<input type="file" id="gPick" accept=".gpx,application/gpx+xml,application/xml,text/xml"></label>
+  <details class="how" id="gPasteBox"><summary>Colar GPX</summary>
+   <textarea id="gPaste" rows="6" spellcheck="false" autocapitalize="off" placeholder="Cole aqui o texto que começa com &lt;?xml ... &lt;gpx"></textarea>
+   <div class="dl"><a href="#" id="gPasteGo" role="button" onclick="return false">Abrir texto colado</a></div>
+  </details>
   <p class="kmsg2" id="gMsg" role="status"></p>
   <div id="gOut" hidden>
    <h2 id="gTitle"></h2>
    <p class="nt" id="gFile"></p>
+   <div class="dl"><a href="#" class="alt" id="gSave" role="button" onclick="return false">Baixar este GPX (para o NexAtlas)</a></div>
    <div class="kpi" id="gKpi"></div>
    <div class="map" id="gmap" role="region" aria-label="Mapa da rota do arquivo"></div>
    <h3>Pontos</h3>
@@ -157,12 +173,12 @@
  <p>Mapa: imagens de satélite Esri, ruas OpenStreetMap, radar RainViewer. METAR e TAF: a fonte de cada mensagem aparece ao lado dela (REDEMET/DECEA ou aviationweather.gov). Previsão: Windy. Rotas atualizadas em <span id="upd">20/12/2026</span>.</p>
 </footer>
 
-<script src="data/routes.js?v=202612211230"></script>
-<script src="data/litoral.js?v=202612211230"></script>
-<script src="data/minima.js?v=202612211230"></script>
-<script src="data/notam.js?v=202612211230"></script>
-<script src="data/stations.js?v=202612211230"></script>
+<script src="data/routes.js?v=202612211900"></script>
+<script src="data/litoral.js?v=202612211900"></script>
+<script src="data/minima.js?v=202612211900"></script>
+<script src="data/notam.js?v=202612211900"></script>
+<script src="data/stations.js?v=202612211900"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js?v=202612211230"></script>
+<script src="app.js?v=202612211900"></script>
 </body>
 </html>
