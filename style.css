@@ -1,4 +1,5 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1020);--ink:light-dark(#121826,#e8ecf5);--mut:light-dark(#4d5568,#a7b0c4);--band:#0b1f4b;--acc:#e0115f;--blue:light-dark(#1f4fbf,#7ea2ff);--line:light-dark(#d9dde6,#253049);--card:light-dark(#f3f5f9,#111a30);--warn:light-dark(#fff3d6,#2b2410);--ok:#1f8a5b}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
