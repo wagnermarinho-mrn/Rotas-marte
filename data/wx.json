@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T13:00:32Z",
+"updated": "2026-12-21T13:10:22Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -15,8 +15,8 @@
 },
 "SBJH": {
 "icaoId": "SBJH",
-"rawOb": "METAR SBJH 211200Z 32003KT 9999 FEW025 28/22 Q1020",
-"obsTime": 1797854400,
+"rawOb": "METAR SBJH 211300Z 34003KT 9999 BKN030 28/22 Q1019",
+"obsTime": 1797858000,
 "src": "REDEMET"
 },
 "SBKP": {
@@ -39,8 +39,8 @@
 },
 "SBSP": {
 "icaoId": "SBSP",
-"rawOb": "METAR SBSP 211200Z 32006KT CAVOK 28/20 Q1021",
-"obsTime": 1797854400,
+"rawOb": "METAR SBSP 211300Z VRB08KT 9999 FEW033 29/21 Q1020",
+"obsTime": 1797858000,
 "src": "REDEMET"
 },
 "SDCO": {
@@ -52,6 +52,12 @@
 "SBAE": {
 "icaoId": "SBAE",
 "rawOb": "METAR SBAE 211300Z 01005KT CAVOK 29/23 Q1018",
+"obsTime": 1797858000,
+"src": "REDEMET"
+},
+"SBAU": {
+"icaoId": "SBAU",
+"rawOb": "METAR SBAU 211300Z 03006KT CAVOK 31/22 Q1017",
 "obsTime": 1797858000,
 "src": "REDEMET"
 },
@@ -93,8 +99,8 @@
 },
 "SBAQ": {
 "icaoId": "SBAQ",
-"rawOb": "METAR SBAQ 211200Z VRB02KT CAVOK 28/28 Q1019",
-"obsTime": 1797854400,
+"rawOb": "METAR SBAQ 211300Z VRB02KT 9999 SCT030 28/25 Q1019",
+"obsTime": 1797858000,
 "src": "REDEMET"
 },
 "SBML": {
@@ -215,8 +221,7 @@
 }
 },
 "log": [
-"REDEMET chave: 32 caracteres, só letras e números",
-"REDEMET consulta metar SBAU: sem mensagem ('https://ajuda.decea.mil.br/base-de-conhecimento/api-redemet-o-que-e/')"
+"REDEMET chave: 32 caracteres, só letras e números"
 ],
 "source": "REDEMET",
 "note": "METAR e TAF da REDEMET (DECEA)."
