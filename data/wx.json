@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T02:30:27Z",
+"updated": "2026-12-21T02:40:23Z",
 "metar": {
 "SBGR": {
 "icaoId": "SBGR",
@@ -33,8 +33,8 @@
 },
 "SBSJ": {
 "icaoId": "SBSJ",
-"rawOb": "METAR SBSJ 210200Z VRB02KT 9999 FEW048 25/21 Q1018",
-"obsTime": 1797818400,
+"rawOb": "SPECI SBSJ 210230Z VRB03KT CAVOK 25/21 Q1018",
+"obsTime": 1797820200,
 "src": "REDEMET"
 },
 "SBSP": {
