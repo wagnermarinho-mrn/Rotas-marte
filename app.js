@@ -308,7 +308,7 @@ function fplParts(f) {
   const route = f.toks.length ? f.toks.map(t => t.c + (t.lvl ? '/' + v + t.lvl : '')).join(' ') : 'DCT';
   const a = $('fAlt') ? $('fAlt').value : 'MAX', seg = $('fSegp') && $('fSegp').checked;
   const rmk = [seg ? 'SEGP' : '', f.corr, f.alt.map(k => 'ALT ' + a + ' ' + k).join(' ')].filter(Boolean).join(' ');
-  const i18 = [seg ? 'STS/HUM' : '', rmk ? 'RMK/' + rmk : ''].filter(Boolean).join(' ');
+  const i18 = [seg ? 'STS/HUM' : '', f.x18 || '', rmk ? 'RMK/' + rmk : ''].filter(Boolean).join(' ');
   return { v, route, lvl: f.start, eet: hhmm(f.nm / spd), i18 };
 }
 function fplText(f) {

@@ -150,7 +150,8 @@ for r in out:
 NAMES = {'SBMT': 'Campo de Marte', 'SDCO': 'Sorocaba', 'SDPW': 'Piracicaba', 'SBBU': 'Bauru', 'SBDN': 'Presidente Prudente',
          'SBSR': 'São José do Rio Preto', 'SBAU': 'Araçatuba', 'SBRP': 'Ribeirão Preto', 'SDUB': 'Ubatuba',
          'SDYH': 'Heliponto da PM, Campinas', 'SJCI': 'Heliponto da PM, São José dos Campos', 'SJRX': 'Heliponto da PM, Praia Grande',
-         'SDPM': 'Palácio dos Bandeirantes', 'SDZB': 'ICS Guarujá (heliponto)', 'SJDO': 'Maroum, Ilhabela (heliponto)'}
+         'SDPM': 'Palácio dos Bandeirantes', 'SDZB': 'ICS Guarujá (heliponto)', 'SJDO': 'Maroum, Ilhabela (heliponto)',
+         'HPARK': 'Helipark (heliponto)', 'SBJH': 'São Roque-Catarina'}
 def nm_(c): return '%s – %s' % (c, NAMES.get(c, c))
 def opt(r):
     if r['kinds'] == ['dct']: return 'Direta (DCT)'
@@ -214,6 +215,13 @@ for r in out:
     for f in r['fpl']:
         if not re.match(r'^S[A-Z]{3}$', f['dep']): f['dep'] = r['o']
         if not re.match(r'^S[A-Z]{3}$', f['dest']): f['dest'] = r['d']
+        # local sem indicador OACI (ex.: Helipark): ZZZZ no item 13/16 e DEP/ ou DEST/ no item 18 com nome e coordenada (ICA 100-11)
+        x = []
+        for k, q, tag in (('dep', P[0], 'DEP'), ('dest', P[-1], 'DEST')):
+            if not re.match(r'^S[A-Z]{3}$', f[k]):
+                nmz = NAMES.get(f[k], f[k]).split(' (')[0]
+                f[k] = 'ZZZZ'; x.append('%s/%s %s' % (tag, _up(nmz), _co(q)))
+        if x: f['x18'] = ' '.join(x)
 
 js = 'window.ROUTES=' + json.dumps(out, ensure_ascii=False).replace('pelas REA de avião', 'pelas REA').replace('</', '<\\/') + ';\n'
 open('data/routes.js', 'w', encoding='utf-8').write(js)

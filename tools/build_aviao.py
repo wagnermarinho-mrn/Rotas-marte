@@ -466,6 +466,33 @@ for _o, _d, _seq, _sub, _conf in [
                     kinds=['dct'] if _dct else ['heli'], var='Direta' if _dct else 'REH + REA',
                     seq=_seq, sub=_sub, conf=_conf + ['Serra do Mar no caminho: neblina e teto baixo são comuns na descida para o litoral.']))
 
+# ROTA NOVA (22/12): Helipark (L-Park) para São Roque-Catarina (SBJH) e volta, a pedido do Wagner. Coordenadas: arquivo HPARK da rota antiga e ROTAER SBJH (AMDT 50/26).
+PT.update({
+ 'HPARK': (-23.564818, -46.830227, 'Helipark, coordenada do arquivo da rota'),
+ 'SBJH': (dms('23°25\'37"S'), dms('047°09\'57"W'), 'ROTAER, ARP'),
+})
+_JH = 'Aeródromo a 2549 ft. Pista 12/30 (2470 m), cabeceira 12 deslocada 173 m. Toque e arremetida proibidos, exceto aeronaves baseadas. Helicóptero só faz aproximação direta ao pátio com autorização da Rádio Catarina (ROTAER). Pássaros cruzando 08-10h e 19-21h (hora local). Telefone da rádio: (11) 4130-4874.'
+L.update({
+ 'HPARK>RODOANEL RAPOSO': dict(via='Saída do heliponto, DCT', alt='suba para entrar na REH RAPOSO a 3400-3600 ft', freq=CN,
+     note='Cerca de 2 NM até o Rodoanel na Raposo Tavares.'),
+ 'MAILASQUI>SBJH': dict(via='Portão MAILASQUI, depois conforme a Rádio Catarina', alt='conforme a Rádio Catarina; para o RNP X RWY 12 use a carta e a base de dados do equipamento',
+     freq='RÁDIO CATARINA 131,800 antes de entrar na FIZ-Catarina', note=_JH),
+ 'SBJH>MAILASQUI': dict(via='Saída conforme a Rádio Catarina, portão MAILASQUI', alt='chegue em MAILASQUI a 4000 ft (altitude da REH RAPOSO no sentido leste)',
+     freq='RÁDIO CATARINA 131,800 até MAILASQUI; depois FCA NORTE 135,675', note='Tráfego de SBJH entra e sai por ALUMÍNIO ou MAILASQUI.'),
+ 'RODOANEL RAPOSO>HPARK': dict(via='DCT ao heliponto', alt='desça a partir do Rodoanel', freq=CN, note='Cerca de 2 NM do Rodoanel ao heliponto.'),
+})
+NEW += [
+ dict(rid='hpark-sbjh', base='HPARK-SBJH-REH', o='HPARK', d='SBJH', mode='heli', kinds=['heli'], var='REH',
+      seq=['HPARK', 'RODOANEL RAPOSO', 'EXTRA COTIA', 'VARGEM GRANDE', 'MAILASQUI', 'SBJH'],
+      sub='Saída do Helipark para a REH RAPOSO no Rodoanel, oeste pela Raposo Tavares até o portão MAILASQUI e chegada conforme a Rádio Catarina.',
+      conf=['O trecho do heliponto até o Rodoanel e o trecho de MAILASQUI até SBJH não são REH: siga a Coordenação Helicóptero na saída e a Rádio Catarina na chegada.',
+            'Procedimento RNP X RWY 12: voe pela carta oficial em vigor no AISWEB e pela base de dados do equipamento. Este site não traz fixos, altitudes nem mínimos do procedimento.']),
+ dict(rid='sbjh-hpark', base='SBJH-HPARK-REH', o='SBJH', d='HPARK', mode='heli', kinds=['heli'], var='Volta',
+      seq=['SBJH', 'MAILASQUI', 'VARGEM GRANDE', 'EXTRA COTIA', 'RODOANEL RAPOSO', 'HPARK'],
+      sub='Volta: saída de SBJH pelo portão MAILASQUI, leste pela REH RAPOSO até o Rodoanel e direto ao Helipark.',
+      conf=['O trecho de SBJH até MAILASQUI e o do Rodoanel até o heliponto não são REH: siga a Rádio Catarina na saída e a Coordenação Helicóptero na chegada.']),
+]
+
 src = open('data/routes_heli.json', encoding='utf-8').read()
 HELI = json.loads(src)
 pool = {}

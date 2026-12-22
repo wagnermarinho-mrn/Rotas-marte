@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+<created>2026-12-22T13:53:37Z</created>
+<waypoint-table>
+<waypoint><identifier>HPARK</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.564818</lat><lon>-46.830227</lon><comment>HPARK</comment></waypoint>
+<waypoint><identifier>RODOA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.592222</lat><lon>-46.810278</lon><comment>RODOANEL RAPOSO</comment></waypoint>
+<waypoint><identifier>EXTRA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.602500</lat><lon>-46.912500</lon><comment>EXTRA COTIA</comment></waypoint>
+<waypoint><identifier>VARGE</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.605556</lat><lon>-47.016389</lon><comment>VARGEM GRANDE</comment></waypoint>
+<waypoint><identifier>MAILA</identifier><type>USER WAYPOINT</type><country-code></country-code><lat>-23.566944</lat><lon>-47.072222</lon><comment>MAILASQUI</comment></waypoint>
+<waypoint><identifier>SBJH</identifier><type>AIRPORT</type><country-code>SB</country-code><lat>-23.426944</lat><lon>-47.165833</lon><comment>SBJH</comment></waypoint>
+</waypoint-table>
+<route><route-name>HPARK-SBJH REH</route-name><flight-plan-index>1</flight-plan-index>
+<route-point><waypoint-identifier>HPARK</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+<route-point><waypoint-identifier>RODOA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>EXTRA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>VARGE</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>MAILA</waypoint-identifier><waypoint-type>USER WAYPOINT</waypoint-type><waypoint-country-code></waypoint-country-code></route-point>
+<route-point><waypoint-identifier>SBJH</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>SB</waypoint-country-code></route-point>
+</route>
+</flight-plan>

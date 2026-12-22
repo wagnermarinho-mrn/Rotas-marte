@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>SBJH-HPARK REH</name><desc>Volta: saída de SBJH pelo portão MAILASQUI, leste pela REH RAPOSO até o Rodoanel e direto ao Helipark. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>SBJH-HPARK REH</name>
+<rtept lat="-23.426944" lon="-47.165833"><name>SBJH</name><desc>chegue em MAILASQUI a 4000 ft (altitude da REH RAPOSO no sentido leste)</desc></rtept>
+<rtept lat="-23.566944" lon="-47.072222"><name>P01 MAILASQUI</name><desc>4000 ft (terreno alto)</desc></rtept>
+<rtept lat="-23.605556" lon="-47.016389"><name>P02 VARGEM GRANDE</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.602500" lon="-46.912500"><name>P03 EXTRA COTIA</name><desc>3600 ft (sem rótulo no sentido leste; no oeste 3600/3400)</desc></rtept>
+<rtept lat="-23.592222" lon="-46.810278"><name>P04 RODOANEL RAPOSO</name><desc>desça a partir do Rodoanel</desc></rtept>
+<rtept lat="-23.564818" lon="-46.830227"><name>HPARK</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>

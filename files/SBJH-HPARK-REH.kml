@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SBJH-HPARK REH</name>
+<Style id="r"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>
+<Placemark><name>Rota</name><styleUrl>#r</styleUrl><LineString><tessellate>1</tessellate><coordinates>-47.165833,-23.426944,0 -47.072222,-23.566944,0 -47.016389,-23.605556,0 -46.912500,-23.602500,0 -46.810278,-23.592222,0 -46.830227,-23.564818,0</coordinates></LineString></Placemark>
+<Placemark><name>1. SBJH</name><description>chegue em MAILASQUI a 4000 ft (altitude da REH RAPOSO no sentido leste) | RM 170 | 9.9 NM | RÁDIO CATARINA 131,800 até MAILASQUI; depois FCA NORTE 135,675 | Tráfego de SBJH entra e sai por ALUMÍNIO ou MAILASQUI.</description><Point><coordinates>-47.165833,-23.426944,0</coordinates></Point></Placemark>
+<Placemark><name>2. MAILASQUI</name><description>4000 ft (terreno alto) | RM 149 | 3.8 NM | FCA NORTE 135,675 | Aviões acima no cruzamento da REA OSCAR (VARGEM GRANDE).</description><Point><coordinates>-47.072222,-23.566944,0</coordinates></Point></Placemark>
+<Placemark><name>3. VARGEM GRANDE</name><description>3600 ft | RM 110 | 5.7 NM | FCA SUL 126,650 | Aeródromo SDNI à margem sul da rodovia entre VARGEM GRANDE e EXTRA COTIA. Aviões acima na REA PAPA (EXTRA COTIA).</description><Point><coordinates>-47.016389,-23.605556,0</coordinates></Point></Placemark>
+<Placemark><name>4. EXTRA COTIA</name><description>3600 ft (sem rótulo no sentido leste; no oeste 3600/3400) | RM 106 | 5.7 NM | FCA SUL 126,650; no Rodoanel, COORDENAÇÃO HELICÓPTERO 127,350 | </description><Point><coordinates>-46.912500,-23.602500,0</coordinates></Point></Placemark>
+<Placemark><name>5. RODOANEL RAPOSO</name><description>desça a partir do Rodoanel | RM 348 | 2.0 NM | COORDENAÇÃO HELICÓPTERO 127,350 | Cerca de 2 NM do Rodoanel ao heliponto.</description><Point><coordinates>-46.810278,-23.592222,0</coordinates></Point></Placemark>
+<Placemark><name>6. HPARK</name><description>Destino</description><Point><coordinates>-46.830227,-23.564818,0</coordinates></Point></Placemark>
+</Document></kml>

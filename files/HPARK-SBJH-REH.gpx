@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Briefing de Rotas SP" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>HPARK-SBJH REH</name><desc>Saída do Helipark para a REH RAPOSO no Rodoanel, oeste pela Raposo Tavares até o portão MAILASQUI e chegada conforme a Rádio Catarina. Conferir NOTAM e publicações vigentes.</desc></metadata>
+<rte>
+<name>HPARK-SBJH REH</name>
+<rtept lat="-23.564818" lon="-46.830227"><name>HPARK</name><desc>suba para entrar na REH RAPOSO a 3400-3600 ft</desc></rtept>
+<rtept lat="-23.592222" lon="-46.810278"><name>P01 RODOANEL RAPOSO</name><desc>máx 3600 / mín 3400 ft</desc></rtept>
+<rtept lat="-23.602500" lon="-46.912500"><name>P02 EXTRA COTIA</name><desc>3600 ft</desc></rtept>
+<rtept lat="-23.605556" lon="-47.016389"><name>P03 VARGEM GRANDE</name><desc>4000 ft (terreno alto)</desc></rtept>
+<rtept lat="-23.566944" lon="-47.072222"><name>P04 MAILASQUI</name><desc>conforme a Rádio Catarina; para o RNP X RWY 12 use a carta e a base de dados do equipamento</desc></rtept>
+<rtept lat="-23.426944" lon="-47.165833"><name>SBJH</name><desc>pouso</desc></rtept>
+</rte>
+</gpx>
