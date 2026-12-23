@@ -22,6 +22,9 @@ canvas{display:block;background:#000;image-rendering:auto}
 #bJ{right:calc(3vmin + env(safe-area-inset-right));bottom:calc(4vmin + env(safe-area-inset-bottom));width:19vmin;height:19vmin}
 #bA,#bD{font-size:min(17px,3.4vmin)}
 #bA{right:calc(24vmin + env(safe-area-inset-right));bottom:calc(3vmin + env(safe-area-inset-bottom));width:16vmin;height:16vmin}
+#bU small,#bDn small{font-size:10px;font-weight:600}
+#bU{right:calc(43vmin + env(safe-area-inset-right));bottom:calc(16vmin + env(safe-area-inset-bottom));width:12vmin;height:12vmin;font-size:18px}
+#bDn{right:calc(43vmin + env(safe-area-inset-right));bottom:calc(2vmin + env(safe-area-inset-bottom));width:12vmin;height:12vmin;font-size:18px}
 #bD{right:calc(14vmin + env(safe-area-inset-right));bottom:calc(25vmin + env(safe-area-inset-bottom));width:14vmin;height:14vmin}
 #bP{right:calc(2vmin + env(safe-area-inset-right));top:calc(2vmin + env(safe-area-inset-top));width:10vmin;height:10vmin;font-size:15px;border-radius:24%}
 </style>
@@ -34,6 +37,8 @@ canvas{display:block;background:#000;image-rendering:auto}
   <div class="tb" id="bR" data-act="right">▶</div>
   <div class="tb" id="bJ" data-act="jump">Pular</div>
   <div class="tb" id="bA" data-act="attack">Atacar</div>
+  <div class="tb" id="bU" data-act="atkup">▲<br><small>golpe</small></div>
+  <div class="tb" id="bDn" data-act="atkdown">▼<br><small>golpe</small></div>
   <div class="tb off" id="bD" data-act="dash">Ímpeto</div>
   <div class="tb" id="bP" data-act="pause">❚❚</div>
 </div>
@@ -63,7 +68,7 @@ const ROOMS = {
     IN, RIN, RIN, RIN,
     '#..S........T...........................',
     FULL, FULL],
-    tablet: 'Na forja apagada, uma única faísca ainda brilha. Siga para a direita, pelas ruas congeladas.',
+    tablet: 'Na bancada há uma lanterna velha com um nome gravado: LUME. Foi dentro dela que você acendeu. A saída da forja fica à direita.',
     exits: [{ side: 'right', a: 16, b: 19, to: 'R1', entry: 'R0' }],
     spawns: { start: [5, 19], R1: [37, 19] } },
 
@@ -71,9 +76,10 @@ const ROOMS = {
     FULL, ...rep(IN, 8), ...rep(RIN, 4),
     '#..........................#############',
     IN, IN, OPEN, OPEN, OPEN,
-    '..........T.........e...................',
+    '..........T...N.....e...................',
     FULL, FULL],
     tablet: 'Aviso da Guarda do Relógio: o caminho alto, à direita, só é alcançado por quem consegue saltar duas vezes.',
+    npc: 'Bento, o carteiro (quase congelado): "Psiu... aqui... Eu ia entregar as cartas da Lume ao Mestre Tibério quando o gelo chegou. O vento espalhou tudo pela cidade. Se achar as cartas, leve para ele... por favor."',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R0', entry: 'R1' },
             { side: 'right', a: 9, b: 12, to: 'R5', entry: 'R1' },
             { side: 'right', a: 16, b: 19, to: 'R2', entry: 'R1' }],
@@ -81,9 +87,9 @@ const ROOMS = {
 
   R2: { name: 'Galeria das Engrenagens', theme: 2, map: [
     FULL, ...rep(IN, 7),
-    '#.......................f..............#',
+    '#.......f..............................#',
     ...rep(IN, 7), OPEN, OPEN, OPEN,
-    '......T.........................e.......',
+    '......T.........................e...L...',
     '############...#####^^^^^^^^^###########',
     '############...#########################'],
     tablet: 'Diário de uma aprendiz: o vapor lá embaixo ainda ferve. Dizem que ele guarda um impulso antigo, capaz de atravessar abismos.',
@@ -96,7 +102,7 @@ const ROOMS = {
     '###############################...######',
     IN, IN,
     '#.............................######...#',
-    IN,
+    '#.......................L..............#',
     '#.....................######...........#',
     IN, IN,
     '#.............######...................#',
@@ -124,14 +130,15 @@ const ROOMS = {
     IN,
     '#...........f..........................#',
     '#.....................######...........#',
-    IN, IN,
+    IN,
+    '#...............L......................#',
     '#.............######...................#',
     IN, LIN,
     '.....######............................#',
     LIN,
     '...T.....................e.............#',
     FULL, FULL],
-    tablet: 'O sino desta torre não toca desde que o tempo parou. Lá no alto brilha algo morno.',
+    tablet: 'No sino da torre alguém riscou: "T. e L. — o tempo passa, a amizade fica." O sino não toca desde que o tempo parou. Lá no alto brilha algo morno.',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R2', entry: 'R4' }],
     spawns: { R2: [1, 19] } },
 
@@ -139,9 +146,9 @@ const ROOMS = {
     FULL, ...rep(IN, 11),
     '#...........................f..........#',
     IN, IN, IN, OPEN, OPEN, OPEN,
-    '......S.........T.......................',
+    '......S.........T.............L.........',
     FULL, FULL],
-    tablet: 'Bilhete do Relojoeiro: "Se nada mudar, nada se perde." Mas ninguém consegue viver dentro de um instante parado.',
+    tablet: 'Bilhete do Relojoeiro: "Se nada mudar, ninguém vai embora." Embaixo, numa letra tremida: "A Lume não voltou. Então que nada mais aconteça."',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R1', entry: 'R5' },
             { side: 'right', a: 16, b: 19, to: 'R6', entry: 'R5' }],
     spawns: { R1: [1, 19], R6: [38, 19] } },
@@ -154,6 +161,12 @@ const ROOMS = {
     FULL, FULL],
     exits: [{ side: 'left', a: 16, b: 19, to: 'R5', entry: 'R6' }],
     spawns: { R5: [2, 19] } },
+};
+const LETTERS = {
+  R2: '"Aprendi a consertar barcos, pontes e até um farol. Tudo o que sei, aprendi na sua oficina. O senhor dizia que um relógio só é bonito porque anda. Eu nunca esqueci."',
+  R3: '"Mestre Tibério, cheguei à cidade do porto! Aqui o mar nunca fica parado, e eu penso no senhor toda vez que ouço um sino. Cuide da chama do relógio por mim."',
+  R4: '"Fiquei doente na estrada, mas uma família me acolheu e já estou bem. Tenho saudade das engrenagens cantando de manhã... e do senhor resmungando com o chá frio."',
+  R5: '"Estou voltando para casa! Chego no primeiro dia de inverno. Deixe a chama do relógio acesa, como sempre, para eu achar o caminho no escuro. Com carinho, Lume."',
 };
 const MAPPOS = { R0: [0, 1], R1: [1, 1], R2: [2, 1], R3: [2, 2], R4: [3, 1], R5: [2, 0], R6: [3, 0] };
 const MAPLINKS = [['R0', 'R1'], ['R1', 'R2'], ['R2', 'R3'], ['R2', 'R4'], ['R1', 'R5'], ['R5', 'R6']];
@@ -193,23 +206,24 @@ resize();
 // ====== Entrada ======
 const kb = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0 };
 const th = { left: 0, right: 0, jump: 0, attack: 0, dash: 0 };
-const latch = { jump: 0, attack: 0, dash: 0, pause: 0, confirm: 0, up: 0, down: 0, back: 0 };
+const latch = { jump: 0, attack: 0, dash: 0, pause: 0, confirm: 0, up: 0, down: 0, back: 0, atkDir: '' };
 let tap = null;
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
-  ArrowDown: 'down', KeyS: 'down', Space: 'jump', KeyZ: 'jump', KeyK: 'jump', KeyX: 'attack', KeyJ: 'attack',
-  KeyC: 'dash', KeyL: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash' };
+  ArrowDown: 'down', KeyS: 'down', KeyZ: 'jump', Space: 'jump', KeyX: 'attack',
+  KeyC: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash' };
 function held(a) { return !!(kb[a] || th[a]); }
-function jumpHeld() { return held('jump') || held('up'); }
+function jumpHeld() { return held('jump'); }
 
 window.addEventListener('keydown', e => {
   initAudio();
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const a = KEYMAP[e.code];
   if (a || e.code === 'Enter' || e.code === 'Escape' || e.code === 'KeyP') e.preventDefault();
   if (e.repeat) return;
   if (a) {
     kb[a] = 1;
     if (a === 'jump' || a === 'attack' || a === 'dash') latch[a] = 1;
-    if (a === 'up') { latch.up = 1; latch.jump = 1; }
+    if (a === 'up') latch.up = 1;
     if (a === 'down') latch.down = 1;
     if (a === 'jump' || a === 'attack') latch.confirm = 1;
   }
@@ -225,6 +239,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { cle
 const touchEl = document.getElementById('touch');
 const tbtns = Array.from(document.querySelectorAll('.tb'));
 let touchOn = false, pauseTouchDown = false;
+const touchDirDown = { atkup: false, atkdown: false };
 function enableTouch() { if (!touchOn) { touchOn = true; touchEl.classList.add('on'); document.body.classList.add('touch'); } }
 if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) enableTouch();
 function onTouches(e) {
@@ -244,8 +259,13 @@ function onTouches(e) {
   if (onButton || active.size) e.preventDefault();
   for (const act of ['left', 'right', 'jump', 'attack', 'dash']) {
     const on = active.has(act);
-    if (on && !th[act]) { latch[act] = 1; if (act === 'jump' || act === 'attack') latch.confirm = 1; }
+    if (on && !th[act]) { latch[act] = 1; if (act === 'jump' || act === 'attack') { latch.confirm = 1; latch.atkDir = ''; } }
     th[act] = on ? 1 : 0;
+  }
+  for (const [act, d] of [['atkup', 'up'], ['atkdown', 'down']]) {
+    const on = active.has(act);
+    if (on && !touchDirDown[act]) { latch.attack = 1; latch.atkDir = d; }
+    touchDirDown[act] = on;
   }
   const p = active.has('pause');
   if (p && !pauseTouchDown) latch.pause = 1;
@@ -262,6 +282,11 @@ cv.addEventListener('pointerdown', e => {
   const r = cv.getBoundingClientRect();
   tap = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
 });
+cv.addEventListener('mousedown', e => {
+  if (state !== 'play') return;
+  if (e.button === 0) { latch.attack = 1; latch.atkDir = ''; }
+  else if (e.button === 2) latch.dash = 1;
+});
 
 document.addEventListener('pointerdown', e => {
   if (e.target === cv || (e.target.closest && e.target.closest('.tb'))) return;
@@ -269,8 +294,9 @@ document.addEventListener('pointerdown', e => {
   if (state === 'dialog' || state === 'dead' || state === 'ending') latch.confirm = 1;
 });
 function takeInput() {
-  const i = { jump: latch.jump, attack: latch.attack, dash: latch.dash, pause: latch.pause, confirm: latch.confirm, up: latch.up, down: latch.down, tap: tap };
+  const i = { jump: latch.jump, attack: latch.attack, atkDir: latch.atkDir, dash: latch.dash, pause: latch.pause, confirm: latch.confirm, up: latch.up, down: latch.down, tap: tap };
   for (const k in latch) latch[k] = 0;
+  latch.atkDir = '';
   tap = null;
   return i;
 }
@@ -328,11 +354,13 @@ let roomId = 'R0', room = ROOMS.R0, grid = [];
 let P = null, enemies = [], objs = [], hazards = [], parts = [], boss = null;
 let lastSafe = { x: 0, y: 0 }, trCool = 0, fadeIn = 0, shake = 0, banner = 0, toast = null, frameN = 0;
 let dlg = null, menuSel = 0, menuMode = 'main', deadT = 0, endT = 0, bossIntroSeen = false, nearTablet = null;
-let menuRects = [];
+let menuRects = [], bossLine = null;
+const LETTER_ROOMS = ['R2', 'R3', 'R4', 'R5'];
+function lettersFound() { return LETTER_ROOMS.filter(r => save.taken[r + ':L']).length; }
 
 function makePlayer() {
   return { x: 0, y: 0, w: 18, h: 26, vx: 0, vy: 0, face: 1, onGround: false, coyote: 0, jbuf: 0, airJumps: 0,
-    dashT: 0, dashCd: 0, canDash: true, atkT: 0, atkCd: 0, atkHits: new Set(), inv: 0, hurtLock: 0,
+    dashT: 0, dashCd: 0, canDash: true, atkT: 0, atkCd: 0, atkHits: new Set(), atkDir: 'side', bounce: false, safeT: 0, inv: 0, hurtLock: 0,
     hp: save.maxHp, maxHp: save.maxHp };
 }
 
@@ -389,18 +417,20 @@ function loadRoom(id, entry) {
     return a.slice(0, COLS);
   });
   while (grid.length < ROWS) grid.push(FULL.split(''));
-  enemies = []; objs = []; hazards = []; parts = []; boss = null; nearTablet = null;
+  enemies = []; objs = []; hazards = []; parts = []; boss = null; nearTablet = null; bossLine = null;
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     const c = grid[y][x];
-    if ('STPHefB'.indexOf(c) < 0) continue;
+    if ('STPHefBLN'.indexOf(c) < 0) continue;
     grid[y][x] = '.';
     const bx = x * T, by = y * T;
     if (c === 'S') objs.push({ t: 'save', x: bx - 4, y: by - 8, w: 32, h: 32, touching: false });
     else if (c === 'T') objs.push({ t: 'tablet', x: bx - 6, y: by - 12, w: 36, h: 36, text: room.tablet || '' });
+    else if (c === 'N') objs.push({ t: 'npc', x: bx - 14, y: by - 20, w: 52, h: 44, text: room.npc || '' });
+    else if (c === 'L') { if (!save.taken[id + ':L']) objs.push({ t: 'letter', x: bx + 2, y: by - 4, w: 20, h: 22, key: id + ':L' }); }
     else if (c === 'P') { if (!save.taken[id + ':P']) objs.push({ t: 'relic', ab: room.pickup, x: bx + 2, y: by - 8, w: 20, h: 20, key: id + ':P' }); }
     else if (c === 'H') { if (!save.taken[id + ':H']) objs.push({ t: 'heart', x: bx + 2, y: by + 2, w: 20, h: 20, key: id + ':H' }); }
     else if (c === 'e') enemies.push({ t: 'walker', x: bx + 1, y: by + T - 18, w: 22, h: 18, vx: 0, vy: 0, dir: -1, hp: 3, flash: 0, kb: 0, kvx: 0, onGround: false });
-    else if (c === 'f') enemies.push({ t: 'flyer', x: bx + 2, y: by + 4, w: 20, h: 16, hp: 2, flash: 0, kb: 0, kvx: 0, kvy: 0, tt: Math.random() * 100 });
+    else if (c === 'f') enemies.push({ t: 'flyer', x: bx, y: by + 2, w: 24, h: 20, hp: 2, flash: 0, kb: 0, kvx: 0, kvy: 0, tt: Math.random() * 100 });
     else if (c === 'B') { if (!save.boss) spawnBoss(bx); }
   }
   if (id === 'R6' && !save.boss) for (let r = 16; r <= 19; r++) grid[r][0] = '#';
@@ -419,29 +449,32 @@ function loadRoom(id, entry) {
   trCool = 10; fadeIn = 14; banner = 150;
   if (!save.visited[id]) { save.visited[id] = true; }
   if (id === 'R6' && boss) {
+    const nL = lettersFound();
     const pages = bossIntroSeen
-      ? [{ who: 'Relojoeiro Gélido', text: 'Você de novo, faísca? O tempo vai continuar parado!' }]
-      : [{ who: 'Relojoeiro Gélido', text: 'Pequena faísca... por que veio até aqui?' },
-         { who: 'Relojoeiro Gélido', text: 'Se o relógio voltar a andar, tudo muda. E o que muda, a gente perde. Eu não vou deixar!' },
-         { who: 'Brasa', text: 'Um mundo parado não é um mundo vivo. Eu vou devolver o calor ao Coração do Relógio.' }];
+      ? [{ who: 'Tibério', text: 'Você de novo, faísca? O tempo vai continuar parado!' }]
+      : [{ who: 'Tibério', text: 'Uma faísca... saindo da lanterna dela? Não. Não pode ser.' },
+         { who: 'Tibério', text: 'A Lume prometeu voltar no primeiro dia de inverno. O inverno veio, e ela não veio. Se o tempo andar, eu perco mais alguém. Então nada mais vai andar!' },
+         { who: 'Brasa', text: nL > 0 ? 'Ela não esqueceu o senhor! Eu achei cartas dela pela cidade.' : 'Um mundo parado não é um mundo vivo. Eu vou devolver o calor ao Coração do Relógio.' },
+         { who: 'Tibério', text: nL > 0 ? 'Mentira! Gelo, me proteja!' : 'Então venha, se tiver coragem!' }];
     bossIntroSeen = true;
     showDialog(pages, () => { if (boss) { boss.st = 'wait'; boss.t = 50; } });
   }
 }
 
 function spawnBoss(bx) {
-  boss = { x: Math.min(bx, W - T - 56), y: FLOOR_Y - 76, w: 56, h: 76, vx: 0, vy: 0, hp: 24, max: 24, st: 'idle', t: 0,
-    face: -1, flash: 0, last: '', streak: 0 };
+  boss = { x: Math.min(bx, W - T - 56), y: FLOOR_Y - 76, w: 56, h: 76, vx: 0, vy: 0, hp: 30, max: 30, st: 'idle', t: 0,
+    face: -1, flash: 0, last: '', streak: 0, phase: 1, tx: 0, secondLeap: false };
 }
 
 // ====== Diálogos ======
 function showDialog(pages, cb) {
-  dlg = { pages: pages.map(p => typeof p === 'string' ? { who: '', text: p } : p), i: 0, shown: 0, cb: cb || null, prev: state === 'dialog' ? 'play' : state };
+  dlg = { pages: pages.map(p => typeof p === 'string' ? { who: '', text: p } : p), i: 0, shown: 0, lock: 18, cb: cb || null, prev: state === 'dialog' ? 'play' : state };
   state = 'dialog';
 }
 function stepDialog(inp) {
   const pg = dlg.pages[dlg.i];
   if (dlg.shown < pg.text.length) dlg.shown = Math.min(pg.text.length, dlg.shown + 2);
+  if (dlg.lock > 0) { dlg.lock--; return; }
   if (inp.confirm || inp.tap) {
     if (dlg.shown < pg.text.length) { dlg.shown = pg.text.length; return; }
     dlg.i++; dlg.shown = 0; sfx(520, 0.05, 'triangle', 0.03);
@@ -458,29 +491,32 @@ function stepDialog(inp) {
 
 // ====== Jogo novo / continuar ======
 const INTRO = [
-  'Há muito tempo, a cidade de Vélia girava em volta de um grande relógio de bronze. No coração dele ardia uma chama que mantinha tudo aquecido e em movimento.',
-  'Numa noite sem estrelas, o Relojoeiro trocou a chama por um cristal de gelo. Ele achava que, se o tempo parasse, nada mais mudaria e ninguém mais iria embora.',
-  'O relógio parou. A geada cobriu as ruas, e os moradores ficaram imóveis como estátuas.',
-  'Mas na velha forja uma última faísca se acendeu. Você é BRASA. Suba até o Coração do Relógio e devolva o calor a Vélia.',
+  'A cidade de Vélia vivia em volta de um grande relógio de bronze. No coração dele ardia a Chama Primeira, que mantinha as ruas aquecidas e as engrenagens girando.',
+  'Quem cuidava do relógio era o Mestre Tibério. Ele tinha uma aprendiz, Lume, que um dia partiu para conhecer o mundo além das montanhas. Ela prometeu voltar no primeiro dia de inverno.',
+  'O inverno chegou, e Lume não apareceu. Nenhuma carta chegou. Com medo de que o tempo levasse mais alguém embora, Tibério trocou a chama por um cristal de gelo e parou o relógio.',
+  'A geada cobriu as ruas, e os moradores ficaram parados como estátuas. Ninguém sai, ninguém chega. Nada muda.',
+  'Mas na velha forja, dentro de uma lanterna esquecida, uma faísca se acendeu. Você é BRASA. Descubra o que aconteceu com Lume e devolva o calor ao Coração do Relógio.',
 ];
 function controlsText() {
   return touchOn
-    ? 'Controles: ◀ ▶ para andar, PULAR para pular e ATACAR para atacar. ❚❚ pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida.'
-    : 'Controles: setas ou A/D para andar, Z, Espaço ou ↑ para pular, X para atacar. Esc pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida.';
+    ? ['Controles: ◀ ▶ para andar, PULAR para pular e ATACAR para atacar. ▲ ataca para cima. ▼ ataca para baixo no ar: acerte um inimigo assim para quicar nele (pogo).',
+       '❚❚ pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.']
+    : ['Controles: setas (ou A/D) para andar, Z (ou Espaço) para pular, X (ou clique do mouse) para atacar. Segure ↑ e aperte X para atacar para cima. No ar, segure ↓ e aperte X para atacar para baixo e quicar no inimigo (pogo).',
+       'Esc pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.'];
 }
 function startNew() {
   save = newSave(); writeSave(); bossIntroSeen = false;
   P = makePlayer();
   state = 'play';
   loadRoom('R0', 'start');
-  showDialog([...INTRO, controlsText()], null);
+  showDialog([...INTRO, ...controlsText()], null);
 }
 function continueGame() {
   const s = loadSave(); if (!s) return;
   save = s; P = makePlayer();
   state = 'play';
   loadRoom(save.saveRoom, 'save');
-  toast = { text: 'Bem-vinda de volta, Brasa!', t: 120 };
+  toast = { text: save.won ? 'Vélia está aquecida. Ainda dá para procurar cartas e o coração.' : 'Bem-vinda de volta, Brasa!', t: 160 };
 }
 
 // ====== Partículas ======
@@ -493,8 +529,9 @@ function burst(x, y, n, color, spd = 3, life = 30, size = 3) {
 }
 
 // ====== Jogador ======
-function hurtPlayer(dmg, srcX) {
+function hurtPlayer(dmg, srcX, contact) {
   if (P.inv > 0 || state !== 'play') return;
+  if (contact && P.safeT > 0) return;
   P.hp -= dmg; P.inv = 70; P.hurtLock = 10; P.dashT = 0;
   P.vx = (P.x + P.w / 2 < srcX ? -1 : 1) * 5; P.vy = -5;
   shake = 8; sfx(140, 0.18, 'sawtooth', 0.05, -60);
@@ -502,6 +539,7 @@ function hurtPlayer(dmg, srcX) {
   if (P.hp <= 0) die();
 }
 function die() {
+  bossLine = null;
   P.hp = 0; state = 'dead'; deadT = 0; hazards = [];
   burst(P.x + P.w / 2, P.y + P.h / 2, 40, '#ffb04a', 4, 50);
   sfx(200, 0.6, 'triangle', 0.05, -150);
@@ -517,6 +555,7 @@ function updatePlayer(inp) {
   const dir = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
   if (inp.jump) P.jbuf = 7;
   if (P.inv > 0) P.inv--;
+  if (P.safeT > 0) P.safeT--;
   if (P.dashCd > 0) P.dashCd--;
   if (P.atkCd > 0) P.atkCd--;
 
@@ -545,7 +584,8 @@ function updatePlayer(inp) {
         burst(P.x + P.w / 2, P.y + P.h, 10, '#d9ccff', 2.5, 22);
       }
     }
-    if (!jumpHeld() && P.vy < -3.5) P.vy = -3.5;
+    if (P.vy >= 0 || P.onGround) P.bounce = false;
+    if (!jumpHeld() && !P.bounce && P.vy < -3.5) P.vy = -3.5;
     P.vy = Math.min(P.vy + GRAV, MAXFALL);
     if (inp.dash && save.abilities.dash && P.dashCd <= 0 && P.canDash && P.hurtLock <= 0) {
       if (dir !== 0) P.face = dir;
@@ -555,7 +595,12 @@ function updatePlayer(inp) {
     }
   }
   // ataque
-  if (inp.attack && P.atkCd <= 0) { P.atkT = 10; P.atkCd = 18; P.atkHits = new Set(); sfx(900, 0.06, 'square', 0.025, -500); }
+  if (inp.attack && P.atkCd <= 0) {
+    let d = inp.atkDir || (held('up') ? 'up' : held('down') ? 'down' : 'side');
+    if (d === 'down' && P.onGround) d = 'side';
+    P.atkDir = d; P.atkT = 12; P.atkCd = 18; P.atkHits = new Set();
+    sfx(220, 0.14, 'sawtooth', 0.03, 500); sfx(900, 0.06, 'square', 0.02, -500);
+  }
 
   moveX(P, P.vx);
   moveY(P, P.vy);
@@ -563,17 +608,36 @@ function updatePlayer(inp) {
   if (P.atkT > 0) {
     P.atkT--;
     const hb = attackBox();
+    // brasas soltas pelo golpe de fogo
+    const tip = slashTip();
+    for (let k = 0; k < 2; k++) parts.push({ x: tip.x + (Math.random() - 0.5) * 10, y: tip.y + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 1.5, vy: -0.8 - Math.random() * 1.2, life: 22, max: 22, color: ['#ff6a1a', '#ffb347', '#ffe08a'][Math.floor(Math.random() * 3)], size: 3 + Math.random() * 2 });
+    let pogo = false;
+    const kx = P.atkDir === 'side' ? P.face * 4.5 : 0, ky = P.atkDir === 'up' ? -3.5 : P.atkDir === 'down' ? 3 : -1.5;
     for (const e of enemies) {
       if (e.hp > 0 && !P.atkHits.has(e) && overlap(hb, e)) {
-        P.atkHits.add(e); e.hp--; e.flash = 8; e.kb = 8; e.kvx = P.face * 4.5; e.kvy = -1.5;
-        burst(e.x + e.w / 2, e.y + e.h / 2, 8, '#ffd27a', 3, 20); sfx(300, 0.07, 'square', 0.04, -120);
-        if (e.hp <= 0) { burst(e.x + e.w / 2, e.y + e.h / 2, 22, e.t === 'flyer' ? '#8a8aa0' : '#bfe9ff', 4, 34); sfx(180, 0.2, 'triangle', 0.05, -100); }
+        P.atkHits.add(e); e.hp--; e.flash = 8; e.kb = 8; e.kvx = kx; e.kvy = ky;
+        fireHit(e.x + e.w / 2, e.y + e.h / 2); sfx(300, 0.07, 'square', 0.04, -120);
+        if (P.atkDir === 'down') pogo = true;
+        if (e.hp <= 0) { burst(e.x + e.w / 2, e.y + e.h / 2, 22, e.t === 'flyer' ? '#b9a6e8' : '#bfe9ff', 4, 34); sfx(180, 0.2, 'triangle', 0.05, -100); }
       }
     }
-    if (boss && boss.st !== 'down' && boss.st !== 'idle' && !P.atkHits.has(boss) && overlap(hb, boss)) {
+    if (boss && bossHittable() && !P.atkHits.has(boss) && overlap(hb, boss)) {
       P.atkHits.add(boss); boss.hp--; boss.flash = 6; shake = 3;
-      burst(boss.x + boss.w / 2, boss.y + boss.h / 2, 10, '#bff4ff', 3, 22); sfx(260, 0.08, 'square', 0.045, -80);
-      if (boss.hp <= 0) defeatBoss();
+      fireHit(boss.x + boss.w / 2, Math.max(boss.y + 10, Math.min(boss.y + boss.h - 10, P.y + P.h / 2))); sfx(260, 0.08, 'square', 0.045, -80);
+      if (P.atkDir === 'down') pogo = true;
+      if (boss.hp <= 0) defeatBoss(); else bossCheckPhase();
+    }
+    if (P.atkDir === 'down') {
+      for (const h of hazards) {
+        if (!h.dead && (h.t === 'wave' || (h.t === 'ice' && h.warn <= 0) || h.t === 'shard') && !P.atkHits.has(h) && overlap(hb, h)) {
+          P.atkHits.add(h); pogo = true; if (h.t !== 'wave') { h.dead = true; burst(h.x + h.w / 2, h.y + h.h / 2, 10, '#dff6ff', 3, 22); }
+        }
+      }
+    }
+    if (pogo) {
+      P.vy = -9.5; P.bounce = true; P.jbuf = 0; P.dashT = 0; P.safeT = 12;
+      P.airJumps = save.abilities.double ? 1 : 0; P.canDash = true;
+      burst(P.x + P.w / 2, P.y + P.h + 8, 14, '#ffb347', 3, 22); sfx(640, 0.1, 'triangle', 0.04, 300);
     }
   }
   enemies = enemies.filter(e => e.hp > 0 && e.y < H + 40);
@@ -614,7 +678,18 @@ function updatePlayer(inp) {
   }
 }
 function attackBox() {
-  return P.face > 0 ? { x: P.x + P.w - 2, y: P.y - 5, w: 36, h: P.h + 10 } : { x: P.x - 34, y: P.y - 5, w: 36, h: P.h + 10 };
+  if (P.atkDir === 'up') return { x: P.x - 10, y: P.y - 36, w: P.w + 20, h: 40 };
+  if (P.atkDir === 'down') return { x: P.x - 9, y: P.y + P.h - 4, w: P.w + 18, h: 38 };
+  return P.face > 0 ? { x: P.x + P.w - 2, y: P.y - 5, w: 38, h: P.h + 10 } : { x: P.x - 36, y: P.y - 5, w: 38, h: P.h + 10 };
+}
+function slashAngle() { return P.atkDir === 'up' ? -Math.PI / 2 : P.atkDir === 'down' ? Math.PI / 2 : (P.face > 0 ? 0 : Math.PI); }
+function slashTip() {
+  const prog = 1 - P.atkT / 12, a = slashAngle() - 1.3 + 2.6 * Math.min(1, prog * 1.7);
+  const cx = P.x + P.w / 2, cy = P.y + P.h / 2;
+  return { x: cx + Math.cos(a) * 30, y: cy + Math.sin(a) * 30 };
+}
+function fireHit(x, y) {
+  burst(x, y, 10, '#ff7a2a', 3.5, 24, 4); burst(x, y, 8, '#ffe08a', 2.5, 18, 3); burst(x, y, 4, 'rgba(60,40,40,.8)', 1.5, 30, 5);
 }
 
 // ====== Objetos ======
@@ -629,15 +704,30 @@ function updateObjects() {
         burst(o.x + o.w / 2, o.y + 8, 24, '#ffb04a', 3, 40); sfx(660, 0.25, 'triangle', 0.04, 330);
       }
       o.touching = ov;
-    } else if (o.t === 'tablet') {
+    } else if (o.t === 'tablet' || o.t === 'npc') {
       if (ov) nearTablet = o;
+    } else if (o.t === 'letter' && ov && !o.gone) {
+      o.gone = true; save.taken[o.key] = true; writeSave();
+      burst(o.x + 10, o.y + 10, 24, '#ffe9b0', 3, 40); sfx(587, 0.15, 'triangle', 0.04); setTimeout(() => sfx(880, 0.25, 'triangle', 0.04), 120);
+      const n = lettersFound(), rid = o.key.split(':')[0];
+      const pages = [{ who: 'Carta da Lume (' + n + ' de 4)', text: LETTERS[rid] }];
+      if (n === 1) pages.push({ who: 'Brasa', text: 'Lume... é o nome gravado na lanterna onde eu nasci. Ela escreveu para o Mestre Tibério!' });
+      if (n === 4 && save.won) {
+        pages.push({ who: 'Brasa', text: 'A última carta! Vou levar todas ao Tibério.' },
+          { who: '', text: 'Brasa levou as quatro cartas ao Coração do Relógio. Tibério leu uma por uma, sorrindo e chorando ao mesmo tempo.' },
+          { who: 'Tibério', text: '"Deixe a chama acesa, para eu achar o caminho no escuro"... Agora ela está acesa. A Lume vai ver a luz do relógio lá das montanhas.' });
+        showDialog(pages, () => { state = 'ending'; endT = 0; });
+      } else {
+        if (n === 4) pages.push({ who: 'Brasa', text: 'Ela estava voltando para casa... e o caminho dela ficou escuro quando a chama do relógio apagou. Preciso mostrar estas cartas ao Tibério.' });
+        showDialog(pages, null);
+      }
     } else if (o.t === 'relic' && ov && !o.gone) {
       o.gone = true;
       save.abilities[o.ab] = true; save.taken[o.key] = true; writeSave();
       if (o.ab === 'double' && !P.onGround) P.airJumps = 1;
       burst(o.x + 10, o.y + 10, 40, ABIL[o.ab].color, 4, 50); sfx(523, 0.15, 'triangle', 0.05); setTimeout(() => sfx(784, 0.3, 'triangle', 0.05), 140);
       const txt = o.ab === 'dash'
-        ? [{ who: '', text: 'Você despertou o ÍMPETO!' }, { who: '', text: touchOn ? 'Toque em ÍMPETO para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' : 'Aperte C (ou Shift) para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' }, { who: 'Brasa', text: 'Agora consigo cruzar o abismo de espinhos lá em cima, na galeria.' }]
+        ? [{ who: '', text: 'Você despertou o ÍMPETO!' }, { who: '', text: touchOn ? 'Toque em ÍMPETO para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' : 'Aperte C (ou Shift, ou o botão direito do mouse) para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' }, { who: 'Brasa', text: 'Agora consigo cruzar o abismo de espinhos lá em cima, na galeria.' }]
         : [{ who: '', text: 'Você despertou o SALTO DO SINO!' }, { who: '', text: 'Aperte pular de novo enquanto estiver no ar para dar um segundo salto.' }, { who: 'Brasa', text: 'O caminho alto das Ruas Congeladas leva ao Coração do Relógio.' }];
       showDialog(txt, null);
     } else if (o.t === 'heart' && ov && !o.gone) {
@@ -680,114 +770,173 @@ function updateEnemies() {
       else if (d < 250 && d > 1) { e.x += dx / d * 1.1; e.y += dy / d * 1.1 + Math.sin(e.tt * 0.15) * 0.4; }
       else e.y += Math.sin(e.tt * 0.05) * 0.6;
       e.x = Math.max(T, Math.min(W - T - e.w, e.x));
+      if (roomId === 'R2') e.x = Math.min(e.x, 11 * T); // não pairar sobre o abismo (evita pular o Ímpeto)
       e.y = Math.max(T, Math.min(FLOOR_Y - e.h - 2, e.y));
     }
-    if (overlap(P, e)) hurtPlayer(1, e.x + e.w / 2);
+    if (overlap(P, e)) hurtPlayer(1, e.x + e.w / 2, true);
     if (state !== 'play') return;
   }
 }
 
 // ====== Chefe ======
+function bossPhaseOf(hp) { return hp > 20 ? 1 : hp > 10 ? 2 : 3; }
+function bossHittable() { return boss && boss.st !== 'down' && boss.st !== 'idle' && boss.st !== 'roar'; }
+const BOSS_LINES = {
+  2: 'Tibério: "Você não entende! Todo mundo que eu amo vai embora!"',
+  3: 'Tibério: "Se o relógio andar... ela nunca mais vai voltar!"',
+};
+function bossCheckPhase() {
+  const ph = bossPhaseOf(boss.hp);
+  if (ph > boss.phase) {
+    boss.phase = ph; boss.st = 'roar'; boss.t = 80; boss.vx = 0; boss.vy = 0; boss.y = FLOOR_Y - boss.h;
+    hazards = []; shake = 14; boss.streak = 0;
+    bossLine = { text: BOSS_LINES[ph], t: 220 };
+    burst(boss.x + boss.w / 2, boss.y + 40, 40, ph === 3 ? '#e8fbff' : '#b9a6ff', 5, 50);
+    sfx(90, 0.6, 'sawtooth', 0.05, 200); sfx(1300, 0.4, 'sine', 0.03, -700);
+  }
+}
 function bossChoose() {
-  const opts = ['charge', 'leap', 'ice'];
-  let pick = opts[Math.floor(Math.random() * 3)];
-  if (pick === boss.last && boss.streak >= 1) pick = opts[(opts.indexOf(pick) + 1 + Math.floor(Math.random() * 2)) % 3];
+  const ph = boss.phase;
+  const opts = ph === 1 ? ['charge', 'leap', 'ice'] : ph === 2 ? ['charge', 'leap', 'ice', 'shards'] : ['charge', 'leap', 'ice', 'shards', 'bell'];
+  let pick = opts[Math.floor(Math.random() * opts.length)];
+  if (pick === boss.last && boss.streak >= 1) { const rest = opts.filter(o => o !== pick); pick = rest[Math.floor(Math.random() * rest.length)]; }
   boss.streak = pick === boss.last ? boss.streak + 1 : 0; boss.last = pick;
-  const p2 = boss.hp <= boss.max / 2;
   const pcx = P.x + P.w / 2, bcx = boss.x + boss.w / 2;
   boss.face = pcx < bcx ? -1 : 1;
-  if (pick === 'charge') { boss.st = 'tell'; boss.t = p2 ? 26 : 36; sfx(110, 0.3, 'sawtooth', 0.03, 60); }
-  else if (pick === 'leap') {
-    boss.st = 'leaptell'; boss.t = p2 ? 18 : 26;
-    boss.tx = Math.max(-7, Math.min(7, (pcx - bcx) / 44));
-  } else {
+  boss.secondLeap = false;
+  if (pick === 'charge') { boss.st = 'tell'; boss.t = [0, 36, 30, 28][ph]; sfx(110, 0.3, 'sawtooth', 0.03, 60); }
+  else if (pick === 'leap') { boss.st = 'leaptell'; boss.t = [0, 26, 22, 18][ph]; boss.tx = Math.max(-7, Math.min(7, (pcx - bcx) / 44)); }
+  else if (pick === 'shards') { boss.st = 'shardtell'; boss.t = ph === 3 ? 22 : 28; sfx(1500, 0.25, 'sine', 0.025, 400); }
+  else if (pick === 'bell') { boss.st = 'bell'; boss.t = 112; sfx(330, 0.9, 'triangle', 0.05, -100); }
+  else {
     boss.st = 'icecast'; boss.t = 30;
-    const n = p2 ? 6 : 4;
+    const n = [0, 4, 6, 7][ph];
     const xs = [Math.max(36, Math.min(W - 48, pcx - 6))];
     let guard = 0;
-    while (xs.length < n && guard++ < 100) {
+    while (xs.length < n && guard++ < 200) {
       const x = 36 + Math.random() * (W - 84);
-      if (xs.every(v => Math.abs(v - x) > 70)) xs.push(x);
+      if (xs.every(v => Math.abs(v - x) > 64)) xs.push(x);
     }
     xs.forEach((x, i) => hazards.push({ t: 'ice', x, y: T, w: 12, h: 22, vy: 0, warn: 45 + i * 6 }));
     sfx(1200, 0.3, 'sine', 0.03, -600);
   }
 }
+function bossWaves(speed) {
+  const c = boss.x + boss.w / 2;
+  hazards.push({ t: 'wave', x: c - 7 - 20, y: FLOOR_Y - 20, w: 14, h: 20, vx: -speed });
+  hazards.push({ t: 'wave', x: c - 7 + 20, y: FLOOR_Y - 20, w: 14, h: 20, vx: speed });
+  burst(c, FLOOR_Y - 4, 24, '#cfeaff', 4, 30);
+}
 function updateBoss() {
   if (!boss) return;
   if (boss.flash > 0) boss.flash--;
-  const p2 = boss.hp <= boss.max / 2;
+  if (bossHittable() && bossPhaseOf(boss.hp) > boss.phase) bossCheckPhase();
+  const ph = boss.phase;
   switch (boss.st) {
     case 'idle': break;
     case 'wait':
       boss.face = (P.x + P.w / 2) < (boss.x + boss.w / 2) ? -1 : 1;
       if (--boss.t <= 0) bossChoose();
       break;
+    case 'roar':
+      if (frameN % 4 === 0) burst(boss.x + boss.w / 2, boss.y + 40, 4, ph === 3 ? '#e8fbff' : '#b9a6ff', 4, 30);
+      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = 30; P.safeT = Math.max(P.safeT, 20); }
+      break;
     case 'tell':
-      if (--boss.t <= 0) { boss.st = 'charge'; boss.vx = boss.face * (p2 ? 8.5 : 7); }
+      if (--boss.t <= 0) { boss.st = 'charge'; boss.vx = boss.face * [0, 7, 8, 9][ph]; }
       break;
     case 'leaptell':
       if (--boss.t <= 0) { boss.st = 'leap'; boss.vy = -12; boss.vx = boss.tx; sfx(160, 0.2, 'triangle', 0.04, 200); }
       break;
     case 'charge':
       boss.x += boss.vx;
+      if (frameN % 2 === 0) parts.push({ x: boss.x + boss.w / 2 - boss.vx * 4, y: FLOOR_Y - 6, vx: 0, vy: -0.5, life: 16, max: 16, color: '#cfeaff', size: 4 });
       if (boss.x <= T || boss.x + boss.w >= W - T) {
         boss.x = Math.max(T, Math.min(W - T - boss.w, boss.x)); boss.vx = 0;
-        boss.st = 'wait'; boss.t = p2 ? 34 : 50; shake = 7; sfx(90, 0.25, 'square', 0.05, -30);
+        boss.st = 'stun'; boss.t = [0, 60, 50, 40][ph]; shake = 8; sfx(90, 0.25, 'square', 0.05, -30);
         burst(boss.face > 0 ? W - T : T, FLOOR_Y - 30, 18, '#cfeaff', 4, 30);
       }
+      break;
+    case 'stun':
+      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = 25; }
       break;
     case 'leap':
       boss.vy += GRAV; boss.x += boss.vx; boss.y += boss.vy;
       boss.x = Math.max(T, Math.min(W - T - boss.w, boss.x));
       if (boss.y + boss.h >= FLOOR_Y && boss.vy > 0) {
-        boss.y = FLOOR_Y - boss.h; boss.vy = 0; boss.vx = 0;
-        boss.st = 'wait'; boss.t = p2 ? 40 : 55; shake = 10; sfx(70, 0.35, 'sawtooth', 0.05, -20);
-        const c = boss.x + boss.w / 2;
-        hazards.push({ t: 'wave', x: c - 7 - 20, y: FLOOR_Y - 20, w: 14, h: 20, vx: -(p2 ? 6 : 5) });
-        hazards.push({ t: 'wave', x: c - 7 + 20, y: FLOOR_Y - 20, w: 14, h: 20, vx: (p2 ? 6 : 5) });
-        burst(c, FLOOR_Y - 4, 24, '#cfeaff', 4, 30);
+        boss.y = FLOOR_Y - boss.h; boss.vy = 0; boss.vx = 0; shake = 10; sfx(70, 0.35, 'sawtooth', 0.05, -20);
+        bossWaves([0, 5, 5.5, 6][ph]);
+        if (ph === 3 && !boss.secondLeap) {
+          boss.secondLeap = true; boss.st = 'leaptell'; boss.t = 16;
+          boss.tx = Math.max(-7, Math.min(7, ((P.x + P.w / 2) - (boss.x + boss.w / 2)) / 44));
+        } else { boss.st = 'wait'; boss.t = [0, 55, 45, 40][ph]; }
       }
       break;
     case 'icecast':
-      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = p2 ? 60 : 80; }
+      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = [0, 80, 70, 60][ph]; }
+      break;
+    case 'shardtell':
+      if (--boss.t <= 0) {
+        const sx = boss.x + boss.w / 2, sy = boss.y + 40;
+        const a = Math.atan2((P.y + P.h / 2) - sy, (P.x + P.w / 2) - sx);
+        for (const da of (ph === 3 ? [-0.3, 0, 0.3] : [-0.22, 0.22])) hazards.push({ t: 'shard', x: sx - 5, y: sy - 5, w: 10, h: 10, vx: Math.cos(a + da) * 5.5, vy: Math.sin(a + da) * 5.5 });
+        sfx(1800, 0.15, 'square', 0.03, -1200);
+        boss.st = 'wait'; boss.t = 50;
+      }
+      break;
+    case 'bell':
+      boss.t--;
+      if (boss.t === 96 || boss.t === 62 || boss.t === 28) { bossWaves(5); shake = 6; sfx(260, 0.5, 'triangle', 0.05, -60); }
+      if (boss.t <= 0) { boss.st = 'wait'; boss.t = 40; }
       break;
     case 'down':
       boss.t++;
       if (boss.t % 6 === 0 && boss.t < 80) burst(boss.x + boss.w / 2, boss.y + 30, 6, '#9ff0ff', 3, 30);
       if (boss.t === 90) {
-        showDialog([
-          { who: 'Relojoeiro Gélido', text: 'O calor... eu tinha me esquecido de como é.' },
-          { who: 'Relojoeiro Gélido', text: 'Eu parei o tempo porque tinha medo de perder as pessoas que eu amo. Mas, parado, eu já tinha perdido todas elas.' },
-          { who: 'Brasa', text: 'As coisas mudam, sim. Mas é mudando que elas crescem. Vamos acender o relógio juntos.' },
-          { who: '', text: 'O cristal de gelo se partiu, e a chama voltou ao Coração do Relógio. Os sinos de Vélia tocaram de novo.' },
-        ], () => { state = 'ending'; endT = 0; save.boss = true; save.won = true; writeSave(); for (let r = 16; r <= 19; r++) grid[r][0] = '.'; });
+        const n = lettersFound();
+        const pages = [{ who: 'Tibério', text: 'O calor... eu tinha me esquecido de como é.' }];
+        if (n >= 4) pages.push(
+          { who: 'Brasa', text: 'Estas são as cartas da Lume. O carteiro nunca conseguiu entregar. Ela nunca esqueceu o senhor.' },
+          { who: 'Tibério', text: '"Deixe a chama acesa, para eu achar o caminho no escuro"... Eu apaguei justamente a luz que ia trazer ela de volta.' },
+          { who: 'Brasa', text: 'Então vamos acender de novo. Bem forte, para ela ver lá das montanhas.' });
+        else pages.push(
+          { who: 'Brasa', text: n === 0 ? 'A Lume escreveu cartas para o senhor, mas elas se perderam pela cidade quando o gelo chegou. Ela não esqueceu o senhor.' : 'A Lume escreveu para o senhor. Eu achei ' + (n === 1 ? 'uma carta' : ['', '', 'duas', 'três'][n] + ' cartas') + ' dela. Ela não esqueceu o senhor.' },
+          { who: 'Tibério', text: 'Então eu parei o tempo por nada... Me ajude a consertar isso, pequena faísca.' });
+        pages.push({ who: '', text: 'O cristal de gelo se partiu, e a chama voltou ao Coração do Relógio. Os sinos de Vélia tocaram de novo.' });
+        showDialog(pages, () => { state = 'ending'; endT = 0; save.boss = true; save.won = true; writeSave(); for (let r = 16; r <= 19; r++) grid[r][0] = '.'; });
       }
       break;
   }
-  if (boss.st !== 'down' && boss.st !== 'idle' && overlap(P, boss)) hurtPlayer(1, boss.x + boss.w / 2);
+  const harmless = boss.st === 'down' || boss.st === 'idle' || boss.st === 'roar';
+  if (!harmless && overlap(P, boss)) hurtPlayer(1, boss.x + boss.w / 2, true);
 }
 function defeatBoss() {
   boss.st = 'down'; boss.t = 0; boss.vx = 0; boss.vy = 0; boss.y = FLOOR_Y - boss.h;
-  hazards = [];
+  hazards = []; bossLine = null;
   shake = 14; sfx(500, 0.6, 'triangle', 0.05, -300);
   burst(boss.x + boss.w / 2, boss.y + boss.h / 2, 60, '#9ff0ff', 5, 60);
   P.inv = 90;
 }
 function updateHazards() {
   for (const h of hazards) {
+    if (h.dead) continue;
     if (h.t === 'wave') {
       h.x += h.vx;
       if (h.x < T || h.x + h.w > W - T) h.dead = true;
       if (frameN % 3 === 0) parts.push({ x: h.x + h.w / 2, y: h.y + h.h, vx: 0, vy: -1, life: 12, max: 12, color: '#cfeaff', size: 3 });
-      if (overlap(P, h)) hurtPlayer(1, h.x + h.w / 2 - h.vx * 10);
+      if (overlap(P, h)) hurtPlayer(1, h.x + h.w / 2 - h.vx * 10, true);
     } else if (h.t === 'ice') {
       if (h.warn > 0) { h.warn--; continue; }
       h.vy = Math.min(h.vy + 0.45, 12); h.y += h.vy;
       const by = h.y + h.h;
       if (solid(Math.floor((h.x + h.w / 2) / T), Math.floor(by / T)) || by >= FLOOR_Y) {
         h.dead = true; burst(h.x + h.w / 2, Math.min(by, FLOOR_Y), 10, '#dff6ff', 3, 22); sfx(1500, 0.05, 'square', 0.02, -900);
-      } else if (overlap(P, h)) { hurtPlayer(1, h.x + h.w / 2); h.dead = true; }
+      } else if (overlap(P, h)) { hurtPlayer(1, h.x + h.w / 2, true); h.dead = true; }
+    } else if (h.t === 'shard') {
+      h.x += h.vx; h.y += h.vy;
+      if (frameN % 2 === 0) parts.push({ x: h.x + 5, y: h.y + 5, vx: 0, vy: 0, life: 10, max: 10, color: '#bff4ff', size: 3 });
+      if (h.x < 0 || h.x > W || h.y < 0 || h.y > H || solid(Math.floor((h.x + 5) / T), Math.floor((h.y + 5) / T))) { h.dead = true; burst(h.x + 5, h.y + 5, 6, '#dff6ff', 2, 16); }
+      else if (overlap(P, h)) { hurtPlayer(1, h.x + 5, true); h.dead = true; }
     }
     if (state !== 'play') break;
   }
@@ -800,6 +949,7 @@ function step() {
   frameN++;
   const inp = takeInput();
   if (toast && --toast.t <= 0) toast = null;
+  if (bossLine && --bossLine.t <= 0) bossLine = null;
   if (banner > 0) banner--;
   if (fadeIn > 0) fadeIn--;
   if (shake > 0) shake--;
@@ -939,6 +1089,21 @@ function drawObjects() {
       ctx.fillStyle = '#5a5566'; rr(bx, by - 30, 24, 30, 4); ctx.fill();
       ctx.fillStyle = '#3a3644'; ctx.fillRect(bx + 4, by - 24, 16, 2); ctx.fillRect(bx + 4, by - 18, 12, 2); ctx.fillRect(bx + 4, by - 12, 14, 2);
       if (nearTablet === o) { ctx.fillStyle = '#ffd9a8'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('…', bx + 12, by - 36); }
+    } else if (o.t === 'letter') {
+      const cx = o.x + 10, cy = o.y + 10 + Math.sin(frameN * 0.08) * 3;
+      const rg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 30); rg.addColorStop(0, 'rgba(255,230,160,.5)'); rg.addColorStop(1, 'rgba(255,230,160,0)');
+      ctx.fillStyle = rg; ctx.fillRect(cx - 30, cy - 30, 60, 60);
+      ctx.fillStyle = '#f6ead0'; ctx.fillRect(cx - 10, cy - 7, 20, 14);
+      ctx.strokeStyle = '#b08a58'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - 10, cy - 7); ctx.lineTo(cx, cy + 1); ctx.lineTo(cx + 10, cy - 7); ctx.stroke();
+      ctx.fillStyle = '#d0503a'; ctx.beginPath(); ctx.arc(cx, cy + 1, 2.5, 0, 7); ctx.fill();
+    } else if (o.t === 'npc') {
+      const cx = o.x + o.w / 2, by = FLOOR_Y;
+      ctx.fillStyle = '#9cc6dc'; rr(cx - 11, by - 34, 22, 34, 6); ctx.fill();
+      ctx.fillStyle = '#b9dcef'; ctx.beginPath(); ctx.arc(cx, by - 40, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = '#7aa9c2'; ctx.fillRect(cx - 12, by - 50, 24, 5); ctx.fillRect(cx - 7, by - 56, 14, 7);
+      ctx.fillStyle = '#c9a06a'; rr(cx + 6, by - 26, 12, 14, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(cx - 6, by - 30, 2, 14);
+      if (nearTablet === o) { ctx.fillStyle = '#ffd9a8'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('…', cx, by - 64); }
     } else if (o.t === 'relic') {
       const cx = o.x + 10, cy = o.y + 10 + Math.sin(frameN * 0.06) * 4, col = ABIL[o.ab].color;
       const rg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 40); rg.addColorStop(0, col + 'aa'); rg.addColorStop(1, col + '00');
@@ -965,40 +1130,63 @@ function drawEnemies() {
       for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(e.x + 3 + k * 6, e.y + 6); ctx.lineTo(e.x + 6 + k * 6, e.y - 2); ctx.lineTo(e.x + 9 + k * 6, e.y + 6); ctx.fill(); }
       ctx.fillStyle = '#16202e'; ctx.fillRect(face > 0 ? e.x + e.w - 8 : e.x + 4, e.y + 9, 4, 4);
     } else {
-      const cx = e.x + e.w / 2, cy = e.y + e.h / 2, wing = Math.sin(e.tt * 0.4) * 5;
-      ctx.fillStyle = fl ? '#fff' : '#2a2a36';
-      ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx - 16, cy - 4 + wing); ctx.lineTo(cx - 8, cy + 4); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + 16, cy - 4 + wing); ctx.lineTo(cx + 8, cy + 4); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ffcf6a'; ctx.fillRect(cx - 5, cy - 2, 3, 3); ctx.fillRect(cx + 2, cy - 2, 3, 3);
+      const cx = e.x + e.w / 2, cy = e.y + e.h / 2, wing = Math.sin(e.tt * 0.4) * 7;
+      const rg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 34); rg.addColorStop(0, 'rgba(190,150,255,.45)'); rg.addColorStop(1, 'rgba(160,120,255,0)');
+      ctx.fillStyle = rg; ctx.fillRect(cx - 34, cy - 34, 68, 68);
+      ctx.fillStyle = fl ? '#fff' : '#7a64a8'; ctx.strokeStyle = fl ? '#fff' : '#efe6ff'; ctx.lineWidth = 2;
+      for (const sd of [-1, 1]) {
+        ctx.beginPath(); ctx.moveTo(cx + sd * 6, cy - 2); ctx.lineTo(cx + sd * 20, cy - 8 + wing); ctx.lineTo(cx + sd * 15, cy + 2 + wing * 0.4); ctx.lineTo(cx + sd * 9, cy + 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.fillStyle = fl ? '#fff' : '#5b4a86';
+      ctx.beginPath(); ctx.arc(cx, cy, 10, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffef6a'; ctx.beginPath(); ctx.arc(cx - 4, cy - 2, 2.6, 0, 7); ctx.arc(cx + 4, cy - 2, 2.6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ff5a3a'; ctx.fillRect(cx - 5, cy - 3, 1.5, 1.5); ctx.fillRect(cx + 3, cy - 3, 1.5, 1.5);
     }
   }
 }
 function drawBoss() {
   if (!boss) return;
-  const b = boss, fl = b.flash > 0;
+  const b = boss, fl = b.flash > 0, ph = b.phase;
   let ox = 0;
-  if (b.st === 'tell') ox = Math.sin(frameN * 1.7) * 3;
-  const crouch = b.st === 'leaptell' ? 10 : 0;
+  if (b.st === 'tell' || b.st === 'roar') ox = Math.sin(frameN * 1.7) * 3;
+  const crouch = b.st === 'leaptell' ? 10 : b.st === 'stun' ? 6 : 0;
   const x = b.x + ox, y = b.y + crouch, cx = x + b.w / 2;
-  if (b.st === 'down') {
-    ctx.globalAlpha = Math.max(0.35, 1 - b.t / 120);
-  }
-  // manto
-  ctx.fillStyle = fl ? '#ffffff' : (b.st === 'tell' || b.st === 'leaptell' ? '#5a7fb8' : '#2c3f66');
-  ctx.beginPath(); ctx.moveTo(cx - 12, y + 14); ctx.lineTo(cx + 12, y + 14); ctx.lineTo(x + b.w + 4, b.y + b.h); ctx.lineTo(x - 4, b.y + b.h); ctx.closePath(); ctx.fill();
-  // cabeça (mostrador de relógio)
-  ctx.fillStyle = fl ? '#fff' : '#dfe8f2'; ctx.beginPath(); ctx.arc(cx, y + 12, 15, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#2c3f66'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, y + 12, 15, 0, 7); ctx.stroke();
-  const a1 = b.st === 'down' ? -Math.PI / 2 + b.t * 0.05 : -Math.PI / 2, a2 = b.st === 'down' ? b.t * 0.2 : 0.4;
-  ctx.beginPath(); ctx.moveTo(cx, y + 12); ctx.lineTo(cx + Math.cos(a1) * 11, y + 12 + Math.sin(a1) * 11); ctx.moveTo(cx, y + 12); ctx.lineTo(cx + Math.cos(a2) * 7, y + 12 + Math.sin(a2) * 7); ctx.stroke();
-  // cristal no peito
-  const glow = b.st === 'down' ? '#ffb04a' : '#8ff2ff';
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.moveTo(cx, y + 30); ctx.lineTo(cx + 8, y + 42); ctx.lineTo(cx, y + 54); ctx.lineTo(cx - 8, y + 42); ctx.closePath(); ctx.fill();
+  if (b.st === 'down') ctx.globalAlpha = Math.max(0.35, 1 - b.t / 120);
+  // aura gelada
+  const auraCol = ph === 3 ? 'rgba(230,250,255,' : ph === 2 ? 'rgba(180,160,255,' : 'rgba(140,220,255,';
+  const ar = ctx.createRadialGradient(cx, y + 40, 10, cx, y + 40, 90 + (b.st === 'roar' ? 30 : 0));
+  ar.addColorStop(0, auraCol + (b.st === 'down' ? '0' : '0.28') + ')'); ar.addColorStop(1, auraCol + '0)');
+  ctx.fillStyle = ar; ctx.fillRect(cx - 130, y - 90, 260, 260);
+  // manto com capuz
+  const tellish = b.st === 'tell' || b.st === 'leaptell' || b.st === 'shardtell';
+  const robe = fl ? '#ffffff' : tellish ? '#6a8fd0' : ['#000', '#2c3f66', '#3b2f6e', '#1d5873'][ph];
+  ctx.fillStyle = robe;
+  ctx.beginPath(); ctx.moveTo(cx - 16, y + 6); ctx.lineTo(cx + 16, y + 6); ctx.lineTo(x + b.w + 6, b.y + b.h); ctx.lineTo(x - 6, b.y + b.h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = fl ? '#fff' : 'rgba(255,255,255,.12)';
+  for (let i = 0; i < 4; i++) ctx.fillRect(x - 2 + i * 16, b.y + b.h - 6, 10, 3);
+  // rosto: mostrador de relógio dentro do capuz
+  ctx.fillStyle = fl ? '#fff' : '#1a2238'; ctx.beginPath(); ctx.arc(cx, y + 12, 18, Math.PI, 0); ctx.lineTo(cx + 18, y + 22); ctx.lineTo(cx - 18, y + 22); ctx.fill();
+  ctx.fillStyle = fl ? '#fff' : '#e4ecf5'; ctx.beginPath(); ctx.arc(cx, y + 13, 13, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#2c3f66'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, y + 13, 13, 0, 7); ctx.stroke();
+  const spin = b.st === 'bell' ? frameN * 0.5 : b.st === 'down' ? b.t * 0.05 : 0;
+  const a1 = -Math.PI / 2 + spin, a2 = 0.4 + spin * 3;
+  ctx.beginPath(); ctx.moveTo(cx, y + 13); ctx.lineTo(cx + Math.cos(a1) * 10, y + 13 + Math.sin(a1) * 10); ctx.moveTo(cx, y + 13); ctx.lineTo(cx + Math.cos(a2) * 6, y + 13 + Math.sin(a2) * 6); ctx.stroke();
+  // barba branca
+  ctx.fillStyle = fl ? '#fff' : '#eef3f8'; ctx.beginPath(); ctx.moveTo(cx - 10, y + 24); ctx.lineTo(cx + 10, y + 24); ctx.lineTo(cx, y + 40); ctx.closePath(); ctx.fill();
+  // cristal no peito, com rachaduras a cada fase
+  const glow = b.st === 'down' ? '#ffb04a' : b.st === 'shardtell' ? '#ffffff' : '#8ff2ff';
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.moveTo(cx, y + 36); ctx.lineTo(cx + 9, y + 48); ctx.lineTo(cx, y + 60); ctx.lineTo(cx - 9, y + 48); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(20,40,60,.8)'; ctx.lineWidth = 1.5;
+  if (ph >= 2 || b.st === 'down') { ctx.beginPath(); ctx.moveTo(cx - 3, y + 40); ctx.lineTo(cx + 2, y + 48); ctx.lineTo(cx - 1, y + 55); ctx.stroke(); }
+  if (ph >= 3 || b.st === 'down') { ctx.beginPath(); ctx.moveTo(cx + 5, y + 44); ctx.lineTo(cx, y + 50); ctx.lineTo(cx + 4, y + 57); ctx.stroke(); }
   // braços
   ctx.fillStyle = fl ? '#fff' : '#22324f';
-  const armY = b.st === 'icecast' ? y + 4 : y + 30;
-  ctx.fillRect(x - 6, armY, 8, 26); ctx.fillRect(x + b.w - 2, armY, 8, 26);
+  const up = b.st === 'icecast' || b.st === 'shardtell' || b.st === 'bell';
+  const armY = up ? y - 2 : y + 30;
+  ctx.fillRect(x - 8, armY, 9, 28); ctx.fillRect(x + b.w - 1, armY, 9, 28);
+  if (b.st === 'shardtell') { ctx.fillStyle = '#dffaff'; ctx.beginPath(); ctx.arc(cx, y + 48, 14 + Math.sin(frameN) * 3, 0, 7); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
+  // atordoado: engrenagens girando sobre a cabeça
+  if (b.st === 'stun') for (let i = 0; i < 3; i++) { const a = frameN * 0.12 + i * 2.1; gear(cx + Math.cos(a) * 22, y - 12 + Math.sin(a) * 6, 5, 6, frameN * 0.2, '#ffd27a'); }
   ctx.globalAlpha = 1;
 }
 function drawHazards() {
@@ -1012,6 +1200,10 @@ function drawHazards() {
         ctx.fillStyle = 'rgba(255,120,120,.12)'; ctx.fillRect(h.x, T, h.w, FLOOR_Y - T);
       }
       ctx.fillStyle = '#e6f8ff'; ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(h.x + h.w, h.y); ctx.lineTo(h.x + h.w / 2, h.y + h.h); ctx.fill();
+    } else if (h.t === 'shard') {
+      ctx.save(); ctx.translate(h.x + 5, h.y + 5); ctx.rotate(Math.atan2(h.vy, h.vx));
+      ctx.fillStyle = '#f2fdff'; ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-6, -5); ctx.lineTo(-3, 0); ctx.lineTo(-6, 5); ctx.closePath(); ctx.fill();
+      ctx.restore();
     }
   }
 }
@@ -1028,18 +1220,34 @@ function drawPlayer() {
   ctx.fillStyle = '#3a2824'; ctx.beginPath(); ctx.arc(cx, y + 9, 8, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff6e0'; ctx.fillRect(cx + P.face * 2 - 1, y + 7, 3, 4); ctx.fillRect(cx + P.face * 6 - 1, y + 7, 2, 4);
   // chama
-  const f = Math.sin(frameN * 0.35) * 2;
-  ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.moveTo(cx - 6, y + 3); ctx.quadraticCurveTo(cx - P.face * 4 + f, y - 16, cx + 6, y + 3); ctx.fill();
+  const f = Math.sin(frameN * 0.35) * 2, big = P.atkT > 0 ? 8 : 0;
+  ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.moveTo(cx - 6, y + 3); ctx.quadraticCurveTo(cx - P.face * 4 + f, y - 16 - big, cx + 6, y + 3); ctx.fill();
   ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(cx - 3, y + 3); ctx.quadraticCurveTo(cx - P.face * 2 + f, y - 8, cx + 3, y + 3); ctx.fill();
-  // golpe
-  if (P.atkT > 0) {
-    const hb = attackBox(); const prog = 1 - P.atkT / 10;
-    ctx.strokeStyle = `rgba(255,190,90,${0.9 - prog * 0.6})`; ctx.lineWidth = 5;
-    ctx.beginPath();
-    const ax = P.face > 0 ? hb.x + 4 : hb.x + hb.w - 4;
-    ctx.arc(ax, y + P.h / 2, 26, P.face > 0 ? -1.2 : Math.PI - 1.2 + 2.4 - 2.4, P.face > 0 ? 1.2 : Math.PI + 1.2);
-    ctx.stroke();
+  // golpe de fogo
+  if (P.atkT > 0) drawFireSlash();
+}
+function drawFireSlash() {
+  const prog = 1 - P.atkT / 12, base = slashAngle();
+  const a0 = base - 1.3, a1 = a0 + 2.6 * Math.min(1, prog * 1.7);
+  const cx = P.x + P.w / 2, cy = P.y + P.h / 2, fade = Math.max(0, 1 - Math.max(0, prog - 0.55) / 0.45);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  const rg = ctx.createRadialGradient(cx + Math.cos(base) * 26, cy + Math.sin(base) * 26, 2, cx + Math.cos(base) * 26, cy + Math.sin(base) * 26, 50);
+  rg.addColorStop(0, `rgba(255,120,30,${0.45 * fade})`); rg.addColorStop(1, 'rgba(255,80,20,0)');
+  ctx.fillStyle = rg; ctx.fillRect(cx - 80, cy - 80, 160, 160);
+  const layers = [[36, 14, `rgba(255,70,10,${0.55 * fade})`], [33, 9, `rgba(255,140,40,${0.8 * fade})`], [31, 5, `rgba(255,220,120,${0.95 * fade})`], [30, 2, `rgba(255,255,230,${fade})`]];
+  for (const [r, wdt, col] of layers) {
+    ctx.strokeStyle = col; ctx.lineWidth = wdt;
+    ctx.beginPath(); ctx.arc(cx, cy, r + Math.sin(frameN * 0.9 + r) * 1.5, a0, a1); ctx.stroke();
   }
+  // línguas de fogo na borda do arco
+  ctx.fillStyle = `rgba(255,170,60,${0.7 * fade})`;
+  for (let i = 0; i < 6; i++) {
+    const a = a0 + (a1 - a0) * (i + 0.5) / 6, fl = 8 + Math.sin(frameN * 0.7 + i * 1.9) * 5;
+    const bx = cx + Math.cos(a) * 36, by = cy + Math.sin(a) * 36;
+    ctx.beginPath(); ctx.moveTo(bx + Math.cos(a + 1.57) * 4, by + Math.sin(a + 1.57) * 4);
+    ctx.lineTo(bx + Math.cos(a) * fl, by + Math.sin(a) * fl - 3); ctx.lineTo(bx - Math.cos(a + 1.57) * 4, by - Math.sin(a + 1.57) * 4); ctx.fill();
+  }
+  ctx.restore();
 }
 function drawParts() {
   for (const p of parts) { ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.fillStyle = p.color; ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size); }
@@ -1061,8 +1269,15 @@ function drawHUD() {
   }
   if (boss && boss.st !== 'idle' && boss.st !== 'down') {
     ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(W / 2 - 200, H - 30, 400, 12);
-    ctx.fillStyle = '#8ff2ff'; ctx.fillRect(W / 2 - 198, H - 28, 396 * Math.max(0, boss.hp) / boss.max, 8);
-    ctx.fillStyle = '#e8f6ff'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Relojoeiro Gélido', W / 2, H - 36);
+    ctx.fillStyle = ['#8ff2ff', '#8ff2ff', '#b9a6ff', '#f2fdff'][boss.phase]; ctx.fillRect(W / 2 - 198, H - 28, 396 * Math.max(0, boss.hp) / boss.max, 8);
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(W / 2 - 198 + 396 / 3 - 1, H - 30, 2, 12); ctx.fillRect(W / 2 - 198 + 396 * 2 / 3 - 1, H - 30, 2, 12);
+    ctx.fillStyle = '#e8f6ff'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Tibério, o Relojoeiro Gélido', W / 2, H - 36);
+  }
+  if (bossLine) {
+    ctx.globalAlpha = Math.min(1, bossLine.t / 30); ctx.font = 'italic bold 18px system-ui,sans-serif'; ctx.textAlign = 'center';
+    const w = Math.min(880, ctx.measureText(bossLine.text).width + 40);
+    ctx.fillStyle = 'rgba(10,10,30,.85)'; rr(W / 2 - w / 2, 78, w, 34, 10); ctx.fill();
+    ctx.fillStyle = '#dff4ff'; ctx.fillText(bossLine.text, W / 2, 101); ctx.globalAlpha = 1;
   }
   if (nearTablet && state === 'play') textPanel(nearTablet.text, 90);
   if (toast) {
@@ -1148,7 +1363,9 @@ function drawPause() {
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 30px Georgia,serif'; ctx.fillText('Pausa', W / 2, 44);
   ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('Mapa (lugares visitados; chama = lareira para salvar)', W / 2, 66);
   drawMap(W / 2 - (4 * 120 + 3 * 26) / 2, 80);
-  drawMenu(pauseItems(), 370);
+  ctx.textAlign = 'center'; ctx.font = 'bold 15px system-ui,sans-serif'; ctx.fillStyle = '#ffe9b0';
+  ctx.fillText('Cartas da Lume encontradas: ' + lettersFound() + ' de 4', W / 2, 336);
+  drawMenu(pauseItems(), 382);
 }
 function drawDead() {
   ctx.fillStyle = `rgba(0,0,0,${Math.min(0.75, deadT / 50)})`; ctx.fillRect(0, 0, W, H);
@@ -1162,15 +1379,18 @@ function drawEnding() {
   for (let i = 0; i < 40; i++) { ctx.fillStyle = 'rgba(255,200,120,.5)'; ctx.fillRect((hash(i, 3) * W + Math.sin(frameN * 0.02 + i) * 10 + W) % W, (hash(3, i) * H - frameN * 0.5 + H * 10) % H, 2, 2); }
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 44px Georgia,serif'; ctx.fillText('Vélia voltou a andar', W / 2, 110);
   ctx.font = '19px system-ui,sans-serif'; ctx.fillStyle = '#f7e9d8';
+  const nL = lettersFound();
   const lines = ['Os moradores acordaram, as ruas derreteram e o grande relógio voltou a contar as horas.',
-    'O Relojoeiro aprendeu que o tempo que passa também traz coisas novas.',
-    'E Brasa, a pequena faísca, virou a chama que aquece a cidade.'];
-  let y = 170;
+    'Tibério aprendeu que o tempo que passa leva coisas, mas também traz gente de volta.'];
+  if (nL >= 4) lines.push('Poucos dias depois, uma lanterna apareceu na estrada das montanhas. Era Lume, voltando para casa, guiada pela luz do relógio.');
+  else lines.push('Dizem que ainda há cartas perdidas em Vélia... (você achou ' + nL + ' de 4). Ache todas para ver o final completo.');
+  lines.push('E Brasa, a pequena faísca, virou a chama que aquece a cidade.');
+  let y = 160;
   for (const l of lines) for (const w of wrap(l, 760)) { ctx.fillText(w, W / 2, y); y += 28; }
   ctx.font = 'bold 22px system-ui,sans-serif'; ctx.fillStyle = '#ffcf8a';
   ctx.fillText('Tempo de jogo: ' + fmtTime(save.time), W / 2, y + 30);
-  ctx.fillText('Vida máxima: ' + save.maxHp + (save.maxHp >= 6 ? ' (achou o coração escondido!)' : ''), W / 2, y + 62);
-  ctx.font = 'bold 26px Georgia,serif'; ctx.fillStyle = '#fff'; ctx.fillText('Obrigado por jogar!', W / 2, y + 120);
+  ctx.fillText('Vida máxima: ' + save.maxHp + (save.maxHp >= 6 ? ' (achou o coração escondido!)' : '') + '  ·  Cartas: ' + nL + ' de 4', W / 2, y + 62);
+  ctx.font = 'bold 26px Georgia,serif'; ctx.fillStyle = '#fff'; ctx.fillText('Obrigado por jogar!', W / 2, y + 112);
   if (endT > 90) { ctx.font = '16px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(touchOn ? 'Toque para voltar ao menu' : 'Enter para voltar ao menu', W / 2, H - 30); }
 }
 function render() {
@@ -1195,6 +1415,8 @@ function render() {
   else if (state === 'pause') drawPause();
   else if (state === 'dead') drawDead();
   ctx.restore();
+  const hideTouch = state === 'title' || state === 'ending';
+  if (touchEl.style.visibility !== (hideTouch ? 'hidden' : '')) touchEl.style.visibility = hideTouch ? 'hidden' : '';
   // botão de ímpeto apagado até ganhar a habilidade
   const bD = document.getElementById('bD');
   const want = !save.abilities.dash;
