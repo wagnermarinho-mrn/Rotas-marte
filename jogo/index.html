@@ -17,7 +17,7 @@ canvas{display:block;background:#000;image-rendering:auto}
 .tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,180,100,.55);color:#ffe2bd;font:bold 17px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;box-sizing:border-box;text-align:center;line-height:1.05}
 .tb.down{background:rgba(255,140,50,.40)}
 .tb.off{opacity:.30}
-#stick{position:absolute;left:calc(19vmin + env(safe-area-inset-left));top:calc(100% - 20vmin - env(safe-area-inset-bottom));transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,180,100,.38);background:radial-gradient(circle,rgba(255,150,60,.16),rgba(255,150,60,.05) 70%);opacity:.6;pointer-events:none}
+#stick{position:absolute;left:calc(26vmin + env(safe-area-inset-left));top:calc(100% - 23vmin - env(safe-area-inset-bottom));transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;border:3px solid rgba(255,180,100,.55);background:radial-gradient(circle,rgba(255,150,60,.16),rgba(255,150,60,.05) 70%);opacity:.62;pointer-events:none}
 #stick.on{opacity:1;border-color:rgba(255,190,110,.8)}
 #knob{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 58%,#ffe9a0 0 20%,#ff9a3a 48%,rgba(224,80,24,.85) 100%);box-shadow:0 0 14px rgba(255,140,50,.6)}
 #bJ{right:calc(2vmin + env(safe-area-inset-right));bottom:calc(2vmin + env(safe-area-inset-bottom));width:20vmin;height:20vmin}
@@ -33,7 +33,7 @@ canvas{display:block;background:#000;image-rendering:auto}
 <div id="wrap"><canvas id="c" width="960" height="528"></canvas></div>
 <div id="rot">Gire o celular para jogar deitado</div>
 <div id="touch">
-  <div id="stick"><div id="knob"></div></div>
+  <div id="stick"><div id="knob"><svg viewBox="0 0 40 40" width="100%" height="100%"><g fill="#7a2c0c" fill-opacity=".75"><path d="M20 5q4 5 0 9q-4-4 0-9z"/><path d="M20 35q4-5 0-9q-4 4 0 9z"/><path d="M5 20q5-4 9 0q-4 4-9 0z"/><path d="M35 20q-5-4-9 0q4 4 9 0z"/></g></svg></div></div>
   <div class="tb" id="bJ" data-act="jump">Pular</div>
   <div class="tb" id="bA" data-act="attack">Atacar</div>
   <div class="tb off" id="bD" data-act="dash">Ímpeto</div>
@@ -470,7 +470,7 @@ const stickEl = document.getElementById('stick'), knobEl = document.getElementBy
 const stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, jump: false };
 const btnTouches = new Set(); // dedos que começaram num botão: nunca viram direcional
 let btnDown = new Set();
-function stickR() { return Math.max(34, Math.min(64, Math.min(window.innerWidth, window.innerHeight) * 0.13)); }
+function stickR() { return Math.max(36, Math.min(72, Math.min(window.innerWidth, window.innerHeight) * 0.145)); }
 function stickZone(x) { return x < window.innerWidth * 0.5; }
 function btnAt(t) { const el = document.elementFromPoint(t.clientX, t.clientY); return el && el.closest ? el.closest('.tb') : null; }
 function stickMove(x, y) {
@@ -2337,6 +2337,7 @@ function drawMenu(items, y0, gap = 56) {
 function drawBackgroundUI() { ctx.save(); ctx.translate(-offX, 0); drawBackground(THEMES[1], true); ctx.restore(); }
 function drawTitle() {
   drawBackgroundUI();
+  ctx.font = '12px system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText('versão ' + VERSION + (newVersion ? ' (há uma nova: recarregue a página)' : ''), 14, 22);
   const cx = W / 2;
   const rg = ctx.createRadialGradient(cx, 150, 5, cx, 150, 140); rg.addColorStop(0, 'rgba(255,150,60,.5)'); rg.addColorStop(1, 'rgba(255,120,40,0)');
   ctx.fillStyle = rg; ctx.fillRect(0, 0, W, 320);
@@ -2503,6 +2504,26 @@ function render() {
   ctx.restore();
 }
 
+// ====== Versão nova ======
+// O navegador pode guardar uma cópia antiga. O jogo pergunta qual é a versão publicada e se troca sozinho no menu.
+const VERSION = '6.3';
+let newVersion = '', verT = 0, verTold = false;
+function checkVersion() {
+  if (typeof window.fetch !== 'function' || Date.now() - verT < 60000) return;
+  verT = Date.now();
+  window.fetch('versao.txt?t=' + verT, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    t = t.trim(); if (/^\d+(\.\d+)*$/.test(t) && t !== VERSION) newVersion = t;
+  }).catch(() => { });
+}
+function stepVersion() {
+  if (frameN % 3600 === 10) checkVersion();
+  if (!newVersion) return;
+  if (state === 'title' && menuMode === 'main') {
+    let tried = ''; try { tried = sessionStorage.getItem('brasa_v') || ''; sessionStorage.setItem('brasa_v', newVersion); } catch (e) { tried = newVersion; }
+    if (tried !== newVersion) window.location.replace(window.location.pathname + '?v=' + newVersion); // só uma tentativa por versão
+  } else if (state === 'play' && !verTold && !toast && !boss) { verTold = true; toast = { text: 'Há uma versão nova do jogo. Ela entra quando você voltar ao menu.', t: 240 }; }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
 // ====== Laço ======
 let acc = 0, last = performance.now();
 function frame(now) {
@@ -2513,7 +2534,7 @@ function frame(now) {
     while (acc >= 1000 / 60 && n < 5) { step(); acc -= 1000 / 60; n++; }
     if (n >= 5) acc = 0;
   }
-  updateMusic();
+  updateMusic(); stepVersion();
   try { render(); } catch (e) { console.error(e); }
   requestAnimationFrame(frame);
 }
