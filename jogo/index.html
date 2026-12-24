@@ -211,7 +211,38 @@ let tap = null;
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
   ArrowDown: 'down', KeyS: 'down', KeyZ: 'jump', Space: 'jump', KeyX: 'attack',
   KeyC: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash' };
-function held(a) { return !!(kb[a] || th[a]); }
+// Controle (PlayStation, Xbox ou outro no mapeamento padrão do navegador)
+const gp = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0 };
+let padOn = false, padPrev = {};
+window.addEventListener('gamepadconnected', () => { padOn = true; initAudio(); toast = { text: 'Controle conectado!', t: 140 }; });
+window.addEventListener('gamepaddisconnected', () => { for (const k in gp) gp[k] = 0; padPrev = {};
+  try { padOn = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).some(x => x && x.connected); } catch (e) { padOn = false; } toast = { text: 'Controle desconectado.', t: 140 }; });
+function pollPad() {
+  let pads = [];
+  try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()) : []; } catch (e) { pads = []; }
+  const live = pads.filter(x => x && x.connected !== false && x.buttons && x.buttons.length);
+  const pad = live.find(x => x.mapping === 'standard') || live[0];
+  if (!pad) { for (const k in gp) gp[k] = 0; return; }
+  padOn = true;
+  const b = i => !!(pad.buttons[i] && (pad.buttons[i].pressed || pad.buttons[i].value > 0.5));
+  const ax = pad.axes || [], x = ax[0] || 0, y = ax[1] || 0;
+  const now = {
+    left: b(14) || x < -0.4, right: b(15) || x > 0.4,
+    up: b(12) || y < (padPrev.up ? -0.3 : -0.6), down: b(13) || y > (padPrev.down ? 0.3 : 0.6),
+    jump: b(0), attack: b(2), dash: b(1) || b(5) || b(7), pause: b(9) || b(8),
+  };
+  for (const k of ['left', 'right', 'up', 'down', 'jump', 'attack', 'dash']) gp[k] = now[k] ? 1 : 0;
+  const edge = k => now[k] && !padPrev[k];
+  if (edge('jump')) { latch.jump = 1; latch.confirm = 1; }
+  if (edge('attack')) { latch.attack = 1; latch.atkDir = ''; }
+  if (edge('dash')) latch.dash = 1;
+  if (edge('pause')) latch.pause = 1;
+  if (edge('dash') && state === 'pause') latch.pause = 1; // bolinha também fecha a pausa
+  if (edge('up')) latch.up = 1;
+  if (edge('down')) latch.down = 1;
+  padPrev = now;
+}
+function held(a) { return !!(kb[a] || th[a] || gp[a]); }
 function jumpHeld() { return held('jump'); }
 
 window.addEventListener('keydown', e => {
@@ -231,7 +262,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'Escape' || e.code === 'KeyP') latch.pause = 1;
 });
 window.addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) kb[a] = 0; });
-function clearHeld() { for (const k in kb) kb[k] = 0; for (const k in th) th[k] = 0; tbtns.forEach(b => b.classList.remove('down')); }
+function clearHeld() { for (const k in kb) kb[k] = 0; for (const k in th) th[k] = 0; for (const k in gp) gp[k] = 0; tbtns.forEach(b => b.classList.remove('down')); }
 window.addEventListener('blur', () => { clearHeld(); if (state === 'play') openPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { clearHeld(); if (state === 'play') openPause(); } });
 
@@ -498,6 +529,8 @@ const INTRO = [
   'Mas na velha forja, dentro de uma lanterna esquecida, uma faísca se acendeu. Você é BRASA. Descubra o que aconteceu com Lume e devolva o calor ao Coração do Relógio.',
 ];
 function controlsText() {
+  if (padOn) return ['Controle: analógico esquerdo ou direcional para andar, X para pular, quadrado para atacar. Segure para cima e aperte quadrado para atacar para cima. No ar, segure para baixo e aperte quadrado para quicar no inimigo (pogo).',
+    'Options pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.'];
   return touchOn
     ? ['Controles: ◀ ▶ para andar, PULAR para pular e ATACAR para atacar. ▲ ataca para cima. ▼ ataca para baixo no ar: acerte um inimigo assim para quicar nele (pogo).',
        '❚❚ pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.']
@@ -727,7 +760,7 @@ function updateObjects() {
       if (o.ab === 'double' && !P.onGround) P.airJumps = 1;
       burst(o.x + 10, o.y + 10, 40, ABIL[o.ab].color, 4, 50); sfx(523, 0.15, 'triangle', 0.05); setTimeout(() => sfx(784, 0.3, 'triangle', 0.05), 140);
       const txt = o.ab === 'dash'
-        ? [{ who: '', text: 'Você despertou o ÍMPETO!' }, { who: '', text: touchOn ? 'Toque em ÍMPETO para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' : 'Aperte C (ou Shift, ou o botão direito do mouse) para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' }, { who: 'Brasa', text: 'Agora consigo cruzar o abismo de espinhos lá em cima, na galeria.' }]
+        ? [{ who: '', text: 'Você despertou o ÍMPETO!' }, { who: '', text: padOn ? 'Aperte bolinha (ou R1) para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' : touchOn ? 'Toque em ÍMPETO para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' : 'Aperte C (ou Shift, ou o botão direito do mouse) para disparar para frente, no chão ou no ar. Ele atravessa abismos largos.' }, { who: 'Brasa', text: 'Agora consigo cruzar o abismo de espinhos lá em cima, na galeria.' }]
         : [{ who: '', text: 'Você despertou o SALTO DO SINO!' }, { who: '', text: 'Aperte pular de novo enquanto estiver no ar para dar um segundo salto.' }, { who: 'Brasa', text: 'O caminho alto das Ruas Congeladas leva ao Coração do Relógio.' }];
       showDialog(txt, null);
     } else if (o.t === 'heart' && ov && !o.gone) {
@@ -947,6 +980,7 @@ function updateHazards() {
 let manual = false;
 function step() {
   frameN++;
+  pollPad();
   const inp = takeInput();
   if (toast && --toast.t <= 0) toast = null;
   if (bossLine && --bossLine.t <= 0) bossLine = null;
@@ -1309,7 +1343,7 @@ function drawDialog() {
   wrap(text, bw - 48).forEach((l, i) => ctx.fillText(l, bx + 24, ty + i * 26));
   if (dlg.shown >= pg.text.length && Math.floor(frameN / 20) % 2 === 0) {
     ctx.font = 'bold 15px system-ui,sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = '#ffcf8a';
-    ctx.fillText(touchOn ? 'toque para continuar ▶' : 'Enter / Z para continuar ▶', bx + bw - 20, by + bh - 16);
+    ctx.fillText(padOn ? 'X para continuar ▶' : touchOn ? 'toque para continuar ▶' : 'Enter / Z para continuar ▶', bx + bw - 20, by + bh - 16);
   }
 }
 function drawMenu(items, y0) {
@@ -1337,7 +1371,8 @@ function drawTitle() {
   if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 310); }
   drawMenu(titleItems(), 355);
   ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.45)';
-  ctx.fillText(touchOn ? 'Toque numa opção' : '↑ ↓ para escolher, Enter para confirmar', cx, H - 22);
+  if (padOn && (!actx || actx.state !== 'running')) { ctx.fillStyle = 'rgba(255,220,180,.7)'; ctx.fillText('Para ter som, clique na tela ou aperte uma tecla do notebook uma vez', cx, H - 44); ctx.fillStyle = 'rgba(255,255,255,.45)'; }
+  ctx.fillText(padOn ? 'Direcional para escolher, X para confirmar' : touchOn ? 'Toque numa opção' : '↑ ↓ para escolher, Enter para confirmar', cx, H - 22);
 }
 function drawMap(x0, y0) {
   const cw = 120, ch = 60, gap = 26;
@@ -1370,7 +1405,7 @@ function drawPause() {
 function drawDead() {
   ctx.fillStyle = `rgba(0,0,0,${Math.min(0.75, deadT / 50)})`; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffb04a'; ctx.font = 'bold 34px Georgia,serif'; ctx.fillText('Sua chama se apagou...', W / 2, H / 2 - 10);
-  if (deadT > 50) { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.fillText(touchOn ? 'Toque para acender de novo na última lareira' : 'Aperte Enter para acender de novo na última lareira', W / 2, H / 2 + 30); }
+  if (deadT > 50) { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.fillText(padOn ? 'Aperte X para acender de novo na última lareira' : touchOn ? 'Toque para acender de novo na última lareira' : 'Aperte Enter para acender de novo na última lareira', W / 2, H / 2 + 30); }
 }
 function fmtTime(s) { s = Math.floor(s); const m = Math.floor(s / 60), r = s % 60; return m + ':' + String(r).padStart(2, '0'); }
 function drawEnding() {
@@ -1391,7 +1426,7 @@ function drawEnding() {
   ctx.fillText('Tempo de jogo: ' + fmtTime(save.time), W / 2, y + 30);
   ctx.fillText('Vida máxima: ' + save.maxHp + (save.maxHp >= 6 ? ' (achou o coração escondido!)' : '') + '  ·  Cartas: ' + nL + ' de 4', W / 2, y + 62);
   ctx.font = 'bold 26px Georgia,serif'; ctx.fillStyle = '#fff'; ctx.fillText('Obrigado por jogar!', W / 2, y + 112);
-  if (endT > 90) { ctx.font = '16px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(touchOn ? 'Toque para voltar ao menu' : 'Enter para voltar ao menu', W / 2, H - 30); }
+  if (endT > 90) { ctx.font = '16px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(padOn ? 'X para voltar ao menu' : touchOn ? 'Toque para voltar ao menu' : 'Enter para voltar ao menu', W / 2, H - 30); }
 }
 function render() {
   ctx.save();
