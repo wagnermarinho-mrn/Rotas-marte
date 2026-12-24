@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Brasa e o Relógio de Vélia</title>
 <style>
-html,body{margin:0;height:100%;background:#05060c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overscroll-behavior:none;height:100%;background:#05060c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;background:#000;image-rendering:auto}
 #rot{position:fixed;left:0;right:0;top:calc(4vmin + env(safe-area-inset-top));text-align:center;color:#ffd9a8;font:600 16px system-ui,sans-serif;display:none;z-index:6;pointer-events:none}
@@ -17,10 +17,9 @@ canvas{display:block;background:#000;image-rendering:auto}
 .tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,180,100,.55);color:#ffe2bd;font:bold 17px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;box-sizing:border-box;text-align:center;line-height:1.05}
 .tb.down{background:rgba(255,140,50,.40)}
 .tb.off{opacity:.30}
-#bL{left:calc(1.5vmin + env(safe-area-inset-left));bottom:calc(3vmin + env(safe-area-inset-bottom));width:18vmin;height:18vmin;font-size:24px}
-#bR{left:calc(24vmin + env(safe-area-inset-left));bottom:calc(3vmin + env(safe-area-inset-bottom));width:18vmin;height:18vmin;font-size:24px}
-#bU{left:calc(2vmin + env(safe-area-inset-left));bottom:calc(24vmin + env(safe-area-inset-bottom));width:13vmin;height:13vmin;font-size:20px}
-#bDn{left:calc(17vmin + env(safe-area-inset-left));bottom:calc(24vmin + env(safe-area-inset-bottom));width:13vmin;height:13vmin;font-size:20px}
+#stick{position:absolute;left:calc(19vmin + env(safe-area-inset-left));top:calc(100% - 20vmin - env(safe-area-inset-bottom));transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,180,100,.38);background:radial-gradient(circle,rgba(255,150,60,.16),rgba(255,150,60,.05) 70%);opacity:.6;pointer-events:none}
+#stick.on{opacity:1;border-color:rgba(255,190,110,.8)}
+#knob{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 58%,#ffe9a0 0 20%,#ff9a3a 48%,rgba(224,80,24,.85) 100%);box-shadow:0 0 14px rgba(255,140,50,.6)}
 #bJ{right:calc(2vmin + env(safe-area-inset-right));bottom:calc(2vmin + env(safe-area-inset-bottom));width:20vmin;height:20vmin}
 #bA,#bD{font-size:min(17px,3.6vmin)}
 #bA{right:calc(24vmin + env(safe-area-inset-right));bottom:calc(2.5vmin + env(safe-area-inset-bottom));width:18.5vmin;height:18.5vmin}
@@ -34,12 +33,9 @@ canvas{display:block;background:#000;image-rendering:auto}
 <div id="wrap"><canvas id="c" width="960" height="528"></canvas></div>
 <div id="rot">Gire o celular para jogar deitado</div>
 <div id="touch">
-  <div class="tb" id="bL" data-act="left">◀</div>
-  <div class="tb" id="bR" data-act="right">▶</div>
+  <div id="stick"><div id="knob"></div></div>
   <div class="tb" id="bJ" data-act="jump">Pular</div>
   <div class="tb" id="bA" data-act="attack">Atacar</div>
-  <div class="tb" id="bU" data-act="up">▲</div>
-  <div class="tb" id="bDn" data-act="down">▼</div>
   <div class="tb off" id="bD" data-act="dash">Ímpeto</div>
   <div class="tb" id="bH" data-act="heal">Fogo</div>
   <div class="tb" id="bP" data-act="pause">❚❚</div>
@@ -445,7 +441,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyM' || e.code === 'Tab') latch.map = 1;
 });
 window.addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) kb[a] = 0; });
-function clearHeld() { if (P) P.healHold = 0; for (const k in kb) kb[k] = 0; for (const k in th) th[k] = 0; for (const k in gp) gp[k] = 0; tbtns.forEach(b => b.classList.remove('down')); }
+function clearHeld() { if (P) P.healHold = 0; for (const k in kb) kb[k] = 0; for (const k in th) th[k] = 0; for (const k in gp) gp[k] = 0; tbtns.forEach(b => b.classList.remove('down')); stickEnd(); stickDraw(); }
 window.addEventListener('blur', () => { clearHeld(); if (state === 'play') openPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { clearHeld(); if (state === 'play') openPause(); } });
 
@@ -453,7 +449,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { cle
 const touchEl = document.getElementById('touch');
 const tbtns = Array.from(document.querySelectorAll('.tb'));
 let touchOn = false, pauseTouchDown = false, mapTouchDown = false;
-const touchDirDown = { atkup: false, atkdown: false };
 function enableTouch() { if (!touchOn) { touchOn = true; touchEl.classList.add('on'); document.body.classList.add('touch'); resize(); } }
 // tela cheia no celular: some a barra do navegador e a tela fica toda para o jogo
 let fsTry = 0;
@@ -470,40 +465,68 @@ function tryFullscreen() {
 document.addEventListener('fullscreenchange', () => setTimeout(resize, 150));
 document.addEventListener('webkitfullscreenchange', () => setTimeout(resize, 150));
 if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) enableTouch();
+// Direcional de deslizar: encostou o dedo no lado esquerdo, a base nasce ali e segue o dedo.
+const stickEl = document.getElementById('stick'), knobEl = document.getElementById('knob');
+const stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, jump: false };
+const btnTouches = new Set(); // dedos que começaram num botão: nunca viram direcional
+let btnDown = new Set();
+function stickR() { return Math.max(34, Math.min(64, Math.min(window.innerWidth, window.innerHeight) * 0.13)); }
+function stickZone(x) { return x < window.innerWidth * 0.5; }
+function btnAt(t) { const el = document.elementFromPoint(t.clientX, t.clientY); return el && el.closest ? el.closest('.tb') : null; }
+function stickMove(x, y) {
+  const R = stickR(); let dx = x - stick.ox, dy = y - stick.oy; const d = Math.hypot(dx, dy);
+  if (d > R) { stick.ox += dx * (1 - R / d); stick.oy += dy * (1 - R / d); dx *= R / d; dy *= R / d; } // a base vem junto: virar é sempre um movimento curto
+  stick.dx = dx / R; stick.dy = dy / R;
+}
+function stickEnd() { stick.id = null; stick.dx = stick.dy = 0; stick.jump = false; }
+function stickDraw() {
+  if (!stickEl) return;
+  const on = stick.id !== null, R = stickR();
+  stickEl.classList.toggle('on', on);
+  stickEl.style.left = on ? stick.ox + 'px' : ''; stickEl.style.top = on ? stick.oy + 'px' : ''; stickEl.style.bottom = on ? 'auto' : '';
+  stickEl.style.width = stickEl.style.height = R * 2 + 'px';
+  knobEl.style.transform = 'translate(-50%,-50%) translate(' + (stick.dx * R).toFixed(1) + 'px,' + (stick.dy * R).toFixed(1) + 'px)';
+}
 function onTouches(e) {
   initAudio();
   enableTouch();
   if (e.type === 'touchend') tryFullscreen();
-  const active = new Set();
-  for (const t of Array.from(e.touches)) {
-    const el = document.elementFromPoint(t.clientX, t.clientY);
-    const b = el && el.closest ? el.closest('.tb') : null;
-    if (b) active.add(b.dataset.act);
+  const active = new Set(), list = Array.from(e.touches), ids = new Set(list.map(t => t.identifier));
+  let mine = false;
+  if (e.type === 'touchstart') for (const t of Array.from(e.changedTouches || [])) if (btnAt(t)) btnTouches.add(t.identifier);
+  for (const t of Array.from(e.changedTouches || [])) if (btnTouches.has(t.identifier) || t.identifier === stick.id) mine = true;
+  for (const id of Array.from(btnTouches)) if (!ids.has(id)) btnTouches.delete(id);
+  if (stick.id !== null && !ids.has(stick.id)) stickEnd();
+  for (const t of list) {
+    if (stick.id === null && state === 'play' && !btnTouches.has(t.identifier) && stickZone(t.clientX)) { stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; mine = true; }
+    if (t.identifier === stick.id) { stickMove(t.clientX, t.clientY); continue; }
+    const b = btnAt(t); if (b) active.add(b.dataset.act);
   }
-  let onButton = false;
-  for (const t of Array.from(e.changedTouches || [])) {
-    const el = document.elementFromPoint(t.clientX, t.clientY);
-    if (el && el.closest && el.closest('.tb')) onButton = true;
-  }
-  if (onButton || active.size) e.preventDefault();
-  for (const act of ['left', 'right', 'up', 'down', 'jump', 'attack', 'dash', 'heal']) {
+  if ((mine || active.size) && e.cancelable !== false) e.preventDefault();
+  for (const act of ['jump', 'attack', 'dash', 'heal']) {
     const on = active.has(act);
-    if (on && !th[act]) { latch[act] = 1; if (act === 'jump' || act === 'attack') { latch.confirm = 1; latch.atkDir = ''; } }
+    if (on && !btnDown.has(act)) { latch[act] = 1; if (act === 'jump' || act === 'attack') { latch.confirm = 1; latch.atkDir = ''; } }
     th[act] = on ? 1 : 0;
   }
-  for (const [act, d] of [['atkup', 'up'], ['atkdown', 'down']]) {
-    const on = active.has(act);
-    if (on && !touchDirDown[act]) { latch.attack = 1; latch.atkDir = d; }
-    touchDirDown[act] = on;
-  }
+  // direções: esquerda e direita andam, cima pula e mira para cima, baixo desce mais depressa e mira para baixo
+  th.left = stick.dx < -0.28 ? 1 : 0; th.right = stick.dx > 0.28 ? 1 : 0;
+  th.up = stick.dy < -0.5 ? 1 : 0; th.down = stick.dy > 0.5 ? 1 : 0;
+  if (!stick.jump && stick.dy < -0.66) { stick.jump = true; if (state === 'play') latch.jump = 1; }
+  else if (stick.jump && stick.dy > -0.42) stick.jump = false;
+  if (stick.jump) th.jump = 1;
+  if (stick.id !== null && state === 'play' && P && (th.left || th.right)) tipDone('slide');
   const p = active.has('pause');
   if (p && !pauseTouchDown) latch.pause = 1;
   pauseTouchDown = p;
   const mp = active.has('map');
   if (mp && !mapTouchDown) latch.map = 1;
   mapTouchDown = mp;
+  btnDown = active;
   tbtns.forEach(b => b.classList.toggle('down', active.has(b.dataset.act)));
+  stickDraw();
 }
+stickDraw();
+window.addEventListener('resize', stickDraw);
 ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, onTouches, { passive: false }));
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault());
@@ -963,26 +986,29 @@ function drawCutArt(k, t) {
 }
 function kn(a) { // nome do botão em cada aparelho
   if (padOn) return { walk: 'analógico ou direcional', jump: 'X', attack: 'quadrado', dash: 'bolinha', heal: 'triângulo', up: '↑', down: '↓', map: 'touchpad', pause: 'Options' }[a];
-  if (touchOn) return { walk: '◀ ▶', jump: 'PULAR', attack: 'ATACAR', dash: 'ÍMPETO', heal: 'FOGO', up: '▲', down: '▼', map: 'Mapa', pause: '❚❚' }[a];
+  if (touchOn) return { walk: 'o dedo, deslizando', jump: 'PULAR', attack: 'ATACAR', dash: 'ÍMPETO', heal: 'FOGO', up: 'o dedo para cima', down: 'o dedo para baixo', map: 'Mapa', pause: '❚❚' }[a];
   return { walk: 'as setas (ou A e D)', jump: 'Z (ou espaço)', attack: 'X (ou clique)', dash: 'C (ou Shift)', heal: 'V', up: '↑', down: '↓', map: 'M', pause: 'Esc' }[a];
 }
+const byTouch = () => touchOn && !padOn;
 const TIPS = {
-  walk: () => 'Ande com ' + kn('walk'),
-  jump: () => 'Pule com ' + kn('jump') + '. Segure para ir mais alto',
+  slide: () => 'Deslize o dedo no lado esquerdo da tela para andar',
+  walk: () => byTouch() ? 'Deslize o dedo para os lados e segure para andar' : 'Ande com ' + kn('walk'),
+  jump: () => byTouch() ? 'Deslize para cima ou toque em PULAR. Segure para ir mais alto' : 'Pule com ' + kn('jump') + '. Segure para ir mais alto',
   attack: () => 'Ataque com ' + kn('attack') + '. O fogo quebra este gelo',
   warm: () => 'Acerte o gelo do morador para aquecê-lo',
-  pogo: () => 'No ar, segure ' + kn('down') + ' e ataque para quicar no inimigo',
+  pogo: () => byTouch() ? 'No ar, deslize para baixo e ataque para quicar no inimigo' : 'No ar, segure ' + kn('down') + ' e ataque para quicar no inimigo',
   heal: () => 'Pare e segure ' + kn('heal') + ' para trocar brasas por vida',
   spark: () => 'Toque rápido em ' + kn('heal') + ' para lançar uma fagulha',
 };
 function tipDone(k) { if (!save.tips[k]) save.tips[k] = true; }
 function updateTips() {
   tipNow = null;
+  if (byTouch() && !save.tips.slide) { tipNow = 'slide'; return; }
   if (P.hp < P.maxHp && P.embers >= D().healCost && !save.tips.heal && enemies.every(e => Math.abs(e.x - P.x) > 200) && !boss) { tipNow = 'heal'; return; }
   for (const [x, k] of room.tips || []) if (!save.tips[k] && k !== 'heal' && Math.abs(P.x - x * T) < 130 && (k !== 'spark' || save.abilities.spark)) { tipNow = k; return; }
 }
 function helpPages() {
-  return [{ who: 'Controles', text: 'Andar: ' + kn('walk') + '.  Pular: ' + kn('jump') + '.  Atacar: ' + kn('attack') + '. Segure ' + kn('up') + ' ou ' + kn('down') + ' para mirar o golpe.' },
+  return [{ who: 'Controles', text: byTouch() ? 'Deslize o dedo no lado esquerdo da tela: para os lados anda, para cima pula, para baixo desce mais rápido. Com o dedo para cima ou para baixo, ATACAR mira o golpe.' : 'Andar: ' + kn('walk') + '.  Pular: ' + kn('jump') + '.  Atacar: ' + kn('attack') + '. Segure ' + kn('up') + ' ou ' + kn('down') + ' para mirar o golpe.' },
     { who: 'Controles', text: 'Cada acerto dá uma brasa. Segure ' + kn('heal') + ' parado para curar.' + (save.abilities.spark ? ' Toque rápido para lançar uma fagulha.' : '') + (save.abilities.dash ? ' Ímpeto: ' + kn('dash') + '.' : '') },
     { who: 'Controles', text: 'Mapa: ' + kn('map') + '. Pausa: ' + kn('pause') + '. As lareiras curam e guardam o ponto de volta.' }];
 }
@@ -1163,7 +1189,8 @@ function updatePlayer(inp) {
     }
     if (P.vy >= 0 || P.onGround) P.bounce = false;
     if (!jumpHeld() && !P.bounce && P.vy < -3.5) P.vy = -3.5;
-    P.vy = Math.min(P.vy + GRAV, MAXFALL);
+    if (th.down && P.onGround && dir === 0) P.squash = Math.max(P.squash, 5); // abaixa (só o desenho)
+    P.vy = Math.min(P.vy + GRAV * (th.down && !P.onGround && P.vy > 0 ? 1.8 : 1), MAXFALL);
     if (C().glide && !P.onGround && P.vy > 1.8 && P.glideT > 0 && jumpHeld()) { P.vy = 1.8; P.glideT--; P.glide = true; }
     if (inJet()) { P.vy = Math.max(P.vy - 1.35, -7); P.ride = null; P.canDash = true; P.glideT = 55; }
     if (inp.dash && save.abilities.dash && P.dashCd <= 0 && P.canDash && P.hurtLock <= 0) {
