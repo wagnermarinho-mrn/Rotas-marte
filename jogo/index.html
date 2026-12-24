@@ -17,15 +17,16 @@ canvas{display:block;background:#000;image-rendering:auto}
 .tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,180,100,.55);color:#ffe2bd;font:bold 17px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;box-sizing:border-box;text-align:center;line-height:1.05}
 .tb.down{background:rgba(255,140,50,.40)}
 .tb.off{opacity:.30}
-#bL{left:calc(2vmin + env(safe-area-inset-left));bottom:calc(4vmin + env(safe-area-inset-bottom));width:17vmin;height:17vmin;font-size:26px}
-#bR{left:calc(21vmin + env(safe-area-inset-left));bottom:calc(4vmin + env(safe-area-inset-bottom));width:17vmin;height:17vmin;font-size:26px}
+#bL{left:calc(2vmin + env(safe-area-inset-left));bottom:calc(13vmin + env(safe-area-inset-bottom));width:15vmin;height:15vmin;font-size:24px}
+#bR{left:calc(28vmin + env(safe-area-inset-left));bottom:calc(13vmin + env(safe-area-inset-bottom));width:15vmin;height:15vmin;font-size:24px}
+#bU{left:calc(15.5vmin + env(safe-area-inset-left));bottom:calc(27vmin + env(safe-area-inset-bottom));width:14vmin;height:14vmin;font-size:22px}
+#bDn{left:calc(15.5vmin + env(safe-area-inset-left));bottom:calc(1vmin + env(safe-area-inset-bottom));width:14vmin;height:14vmin;font-size:22px}
 #bJ{right:calc(3vmin + env(safe-area-inset-right));bottom:calc(4vmin + env(safe-area-inset-bottom));width:19vmin;height:19vmin}
 #bA,#bD{font-size:min(17px,3.4vmin)}
-#bA{right:calc(24vmin + env(safe-area-inset-right));bottom:calc(3vmin + env(safe-area-inset-bottom));width:16vmin;height:16vmin}
-#bU small,#bDn small{font-size:10px;font-weight:600}
-#bU{right:calc(43vmin + env(safe-area-inset-right));bottom:calc(16vmin + env(safe-area-inset-bottom));width:12vmin;height:12vmin;font-size:18px}
-#bDn{right:calc(43vmin + env(safe-area-inset-right));bottom:calc(2vmin + env(safe-area-inset-bottom));width:12vmin;height:12vmin;font-size:18px}
-#bD{right:calc(14vmin + env(safe-area-inset-right));bottom:calc(25vmin + env(safe-area-inset-bottom));width:14vmin;height:14vmin}
+#bA{right:calc(24vmin + env(safe-area-inset-right));bottom:calc(3vmin + env(safe-area-inset-bottom));width:17vmin;height:17vmin}
+#bD{right:calc(25.5vmin + env(safe-area-inset-right));bottom:calc(23vmin + env(safe-area-inset-bottom));width:14vmin;height:14vmin}
+#bH{right:calc(5vmin + env(safe-area-inset-right));bottom:calc(26vmin + env(safe-area-inset-bottom));width:13vmin;height:13vmin;font-size:min(14px,3vmin)}
+#bM{right:calc(14vmin + env(safe-area-inset-right));top:calc(2vmin + env(safe-area-inset-top));width:12vmin;height:10vmin;font-size:min(14px,3vmin);border-radius:24%}
 #bP{right:calc(2vmin + env(safe-area-inset-right));top:calc(2vmin + env(safe-area-inset-top));width:10vmin;height:10vmin;font-size:15px;border-radius:24%}
 </style>
 </head>
@@ -37,10 +38,12 @@ canvas{display:block;background:#000;image-rendering:auto}
   <div class="tb" id="bR" data-act="right">▶</div>
   <div class="tb" id="bJ" data-act="jump">Pular</div>
   <div class="tb" id="bA" data-act="attack">Atacar</div>
-  <div class="tb" id="bU" data-act="atkup">▲<br><small>golpe</small></div>
-  <div class="tb" id="bDn" data-act="atkdown">▼<br><small>golpe</small></div>
+  <div class="tb" id="bU" data-act="up">▲</div>
+  <div class="tb" id="bDn" data-act="down">▼</div>
   <div class="tb off" id="bD" data-act="dash">Ímpeto</div>
+  <div class="tb" id="bH" data-act="heal">Curar</div>
   <div class="tb" id="bP" data-act="pause">❚❚</div>
+  <div class="tb" id="bM" data-act="map">Mapa</div>
 </div>
 <script>
 (() => {
@@ -68,7 +71,7 @@ const ROOMS = {
     IN, RIN, RIN, RIN,
     '#..S........T...........................',
     FULL, FULL],
-    tablet: 'Na bancada há uma lanterna velha com um nome gravado: LUME. Foi dentro dela que você acendeu. A saída da forja fica à direita.',
+    tablet: 'Na bancada há uma lanterna velha com um nome gravado: LUME. A tampa ainda está morna, foi por ela que você chegou. A saída da forja fica à direita.',
     exits: [{ side: 'right', a: 16, b: 19, to: 'R1', entry: 'R0' }],
     spawns: { start: [5, 19], R1: [37, 19] } },
 
@@ -79,7 +82,7 @@ const ROOMS = {
     '..........T...N.....e...................',
     FULL, FULL],
     tablet: 'Aviso da Guarda do Relógio: o caminho alto, à direita, só é alcançado por quem consegue saltar duas vezes.',
-    npc: 'Bento, o carteiro (quase congelado): "Psiu... aqui... Eu ia entregar as cartas da Lume ao Mestre Tibério quando o gelo chegou. O vento espalhou tudo pela cidade. Se achar as cartas, leve para ele... por favor."',
+    npc: 'Bento, o carteiro (quase congelado): "Psiu, faísca... As cartas que a Lume mandou pelo vento caíram pela cidade quando tudo congelou. São quatro. Ela escreveu para você... e tem coisa ali que o Mestre Tibério precisa saber."',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R0', entry: 'R1' },
             { side: 'right', a: 9, b: 12, to: 'R5', entry: 'R1' },
             { side: 'right', a: 16, b: 19, to: 'R2', entry: 'R1' }],
@@ -122,7 +125,7 @@ const ROOMS = {
 
   R4: { name: 'Torre do Sino', theme: 4, pickup: 'double', map: [
     FULL, IN, IN, IN,
-    '#.......................H..............#',
+    '#.......f...............H..............#',
     '#.....................######...........#',
     IN,
     '#...............................P......#',
@@ -131,14 +134,14 @@ const ROOMS = {
     '#...........f..........................#',
     '#.....................######...........#',
     IN,
-    '#...............L......................#',
+    '#...............L.............f........#',
     '#.............######...................#',
     IN, LIN,
     '.....######............................#',
     LIN,
-    '...T.....................e.............#',
+    '...T.....................e......g......#',
     FULL, FULL],
-    tablet: 'No sino da torre alguém riscou: "T. e L. — o tempo passa, a amizade fica." O sino não toca desde que o tempo parou. Lá no alto brilha algo morno.',
+    tablet: 'No sino da torre alguém riscou: "T. e L. — o tempo passa, a amizade fica." Lá no alto, numa gaiola de gelo, brilha algo morno. A gaiola só se abre quando todos os guardiões da torre caírem.',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R2', entry: 'R4' }],
     spawns: { R2: [1, 19] } },
 
@@ -148,7 +151,7 @@ const ROOMS = {
     IN, IN, IN, OPEN, OPEN, OPEN,
     '......S.........T.............L.........',
     FULL, FULL],
-    tablet: 'Bilhete do Relojoeiro: "Se nada mudar, ninguém vai embora." Embaixo, numa letra tremida: "A Lume não voltou. Então que nada mais aconteça."',
+    tablet: 'Diário do Relojoeiro: "A Chama Primeira diminui um pouco a cada dia. Se eu parar o tempo, ela nunca vai acabar." Mais embaixo, numa letra tremida: "Nem que a cidade inteira tenha que dormir."',
     exits: [{ side: 'left', a: 16, b: 19, to: 'R1', entry: 'R5' },
             { side: 'right', a: 16, b: 19, to: 'R6', entry: 'R5' }],
     spawns: { R1: [1, 19], R6: [38, 19] } },
@@ -162,11 +165,30 @@ const ROOMS = {
     exits: [{ side: 'left', a: 16, b: 19, to: 'R5', entry: 'R6' }],
     spawns: { R5: [2, 19] } },
 };
+const LETTERS_SEQ = [
+  '"Pequena faísca, se você está lendo isto, chegou a Vélia. Estou presa na nevasca das montanhas, então deixei cartas pelo caminho, como migalhas de luz. Siga até o Coração do Relógio. — Lume"',
+  '"O Mestre Tibério não é mau. Ele parou o tempo porque tem medo: medo de ver a Chama Primeira morrer, e medo de perder mais alguém. Seja paciente com ele."',
+  '"Descobri o segredo da Chama Primeira! O coração do relógio não queima quem entra nele. Ele divide o fogo. Quem acende o relógio continua sendo quem é."',
+  '"Tibério acha que o relógio vai engolir você, como engoliu a Chama Primeira. Mostre estas cartas para ele. A nevasca está passando. Estou voltando para casa."',
+];
 const LETTERS = {
   R2: '"Aprendi a consertar barcos, pontes e até um farol. Tudo o que sei, aprendi na sua oficina. O senhor dizia que um relógio só é bonito porque anda. Eu nunca esqueci."',
   R3: '"Mestre Tibério, cheguei à cidade do porto! Aqui o mar nunca fica parado, e eu penso no senhor toda vez que ouço um sino. Cuide da chama do relógio por mim."',
   R4: '"Fiquei doente na estrada, mas uma família me acolheu e já estou bem. Tenho saudade das engrenagens cantando de manhã... e do senhor resmungando com o chá frio."',
   R5: '"Estou voltando para casa! Chego no primeiro dia de inverno. Deixe a chama do relógio acesa, como sempre, para eu achar o caminho no escuro. Com carinho, Lume."',
+};
+const THOUGHTS = {
+  R1: [{ who: 'Brasa', text: 'Tanta gente parada no meio do passo... Eles nem sabem que o tempo parou. Quanto mais tempo assim, mais frio eles ficam.' }],
+  R3: [{ who: 'Brasa', text: 'Este vapor ainda está quente. Nem tudo em Vélia desistiu.' }],
+  R4: [{ who: 'Brasa', text: 'Um sino que não toca... e guardiões de gelo vigiando uma gaiola lá no alto.' }, { who: 'Brasa', text: 'Se eu derrotar todos eles de uma vez, a gaiola deve abrir.' }],
+  R5: [{ who: 'Brasa', text: 'Atrás daquela porta fica o Coração do Relógio. E o Mestre Tibério.' },
+       { who: 'Brasa', text: 'E se ele estiver certo? E se eu entrar lá e me apagar para sempre, como a Chama Primeira?' },
+       { who: 'Brasa', text: 'Uma chama que nunca arrisca nunca ilumina nada. Eu vou.' }],
+};
+const BOSS_TAUNTS = {
+  1: ['Tibério: "Volte para a lanterna, faísca! Lá você está segura!"', 'Tibério: "Eu cuido deste relógio há cinquenta invernos!"'],
+  2: ['Tibério: "Eu vi a Chama Primeira morrer um pouco por dia!"', 'Tibério: "A Lume te mandou para o fogo, e eu não vou deixar!"'],
+  3: ['Tibério: "O frio dói menos do que perder!"', 'Tibério: "Por que você não desiste?!"'],
 };
 const MAPPOS = { R0: [0, 1], R1: [1, 1], R2: [2, 1], R3: [2, 2], R4: [3, 1], R5: [2, 0], R6: [3, 0] };
 const MAPLINKS = [['R0', 'R1'], ['R1', 'R2'], ['R2', 'R3'], ['R2', 'R4'], ['R1', 'R5'], ['R5', 'R6']];
@@ -189,30 +211,35 @@ const ABIL = {
 // ====== Canvas e escala ======
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
-let viewScale = 1;
+let viewScale = 1, VW = 960, offX = 0, baseScale = 1;
 function resize() {
   const vw = window.innerWidth, vh = window.innerHeight;
-  viewScale = Math.max(0.1, Math.min(vw / W, vh / H));
-  const cw = Math.floor(W * viewScale), ch = Math.floor(H * viewScale);
+  const wide = document.body.classList.contains('touch') && vw > vh;
+  VW = wide ? Math.min(W * 1.5, Math.max(W, H * vw / vh)) : W;
+  offX = (VW - W) / 2;
+  viewScale = Math.max(0.1, Math.min(vw / VW, vh / H));
+  const cw = Math.floor(VW * viewScale), ch = Math.floor(H * viewScale);
   cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.max(1, Math.floor(cw * dpr)); cv.height = Math.max(1, Math.floor(ch * dpr));
-  ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  baseScale = cv.width / VW;
+  ctx.setTransform(baseScale, 0, 0, cv.height / H, offX * baseScale, 0);
 }
+function toLogical(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW - offX, y: (e.clientY - r.top) / r.height * H }; }
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 resize();
 
 // ====== Entrada ======
-const kb = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0 };
-const th = { left: 0, right: 0, jump: 0, attack: 0, dash: 0 };
-const latch = { jump: 0, attack: 0, dash: 0, pause: 0, confirm: 0, up: 0, down: 0, back: 0, atkDir: '' };
+const kb = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0, heal: 0 };
+const th = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0, heal: 0 };
+const latch = { jump: 0, attack: 0, dash: 0, pause: 0, confirm: 0, up: 0, down: 0, back: 0, map: 0, atkDir: '' };
 let tap = null;
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up',
   ArrowDown: 'down', KeyS: 'down', KeyZ: 'jump', Space: 'jump', KeyX: 'attack',
-  KeyC: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash' };
+  KeyC: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash', KeyV: 'heal' };
 // Controle (PlayStation, Xbox ou outro no mapeamento padrão do navegador)
-const gp = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0 };
+const gp = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, dash: 0, heal: 0 };
 let padOn = false, padPrev = {};
 window.addEventListener('gamepadconnected', () => { padOn = true; });
 window.addEventListener('gamepaddisconnected', () => { for (const k in gp) gp[k] = 0; padPrev = {};
@@ -226,9 +253,9 @@ function padKind(pad) {
 }
 // mapa de botões por tipo de controle
 const PADMAPS = {
-  standard: { jump: [0], attack: [2], dash: [1, 5, 7], pause: [9, 8] },
-  ps4raw: { jump: [1], attack: [0], dash: [2, 5, 7], pause: [9, 8] }, // PS4 lido sem o padrão (Mac antigo): quadrado 0, X 1, bolinha 2
-  generic: { jump: [0], attack: [2], dash: [1, 5, 7], pause: [9, 8] },
+  standard: { jump: [0], attack: [2], dash: [1, 5, 7], pause: [9], heal: [3], map: [8, 17] },
+  ps4raw: { jump: [1], attack: [0], dash: [2, 5, 7], pause: [9], heal: [3], map: [8, 13] }, // PS4 lido sem o padrão (Mac antigo): quadrado 0, X 1, bolinha 2
+  generic: { jump: [0], attack: [2], dash: [1, 5, 7], pause: [9], heal: [3], map: [8] },
 };
 const PADKEY = 'brasa_pad_map_v1';
 let padCustom = {};
@@ -269,7 +296,7 @@ function pollPad() {
   const now = {
     left: dl || x < -0.4, right: dr || x > 0.4,
     up: du || y < (padPrev.up ? -0.3 : -0.6), down: dd || y > (padPrev.down ? 0.3 : 0.6),
-    jump: any(map.jump), attack: any(map.attack), dash: any(map.dash), pause: any(map.pause),
+    jump: any(map.jump), attack: any(map.attack), dash: any(map.dash), pause: any(map.pause), heal: any(map.heal), map: any(map.map),
   };
   padPrevRawEdges = raw.map((v, i) => v && !padRawPrev[i]);
   padRawPrev = raw;
@@ -286,12 +313,14 @@ function pollPad() {
     padPrev = now; return;
   }
   padHoldX = 0;
-  for (const k of ['left', 'right', 'up', 'down', 'jump', 'attack', 'dash']) gp[k] = now[k] ? 1 : 0;
+  for (const k of ['left', 'right', 'up', 'down', 'jump', 'attack', 'dash', 'heal']) gp[k] = now[k] ? 1 : 0;
   const edge = k => now[k] && !padPrev[k];
   if (edge('jump')) { latch.jump = 1; latch.confirm = 1; }
   if (edge('attack')) { latch.attack = 1; latch.atkDir = ''; }
   if (edge('dash')) latch.dash = 1;
   if (edge('pause')) latch.pause = 1;
+  if (edge('map')) latch.map = 1;
+  if (edge('dash') && state === 'map') latch.map = 1; // bolinha fecha o mapa
   if (edge('dash') && state === 'pause') latch.pause = 1; // bolinha também fecha a pausa
   if (edge('up')) latch.up = 1;
   if (edge('down')) latch.down = 1;
@@ -305,7 +334,7 @@ window.addEventListener('keydown', e => {
   initAudio();
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const a = KEYMAP[e.code];
-  if (a || e.code === 'Enter' || e.code === 'Escape' || e.code === 'KeyP') e.preventDefault();
+  if (a || e.code === 'Enter' || e.code === 'Escape' || e.code === 'KeyP' || e.code === 'KeyM' || e.code === 'Tab') e.preventDefault();
   if (e.repeat) return;
   if (a) {
     kb[a] = 1;
@@ -316,6 +345,7 @@ window.addEventListener('keydown', e => {
   }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') latch.confirm = 1;
   if (e.code === 'Escape' || e.code === 'KeyP') latch.pause = 1;
+  if (e.code === 'KeyM' || e.code === 'Tab') latch.map = 1;
 });
 window.addEventListener('keyup', e => { const a = KEYMAP[e.code]; if (a) kb[a] = 0; });
 function clearHeld() { for (const k in kb) kb[k] = 0; for (const k in th) th[k] = 0; for (const k in gp) gp[k] = 0; tbtns.forEach(b => b.classList.remove('down')); }
@@ -325,13 +355,28 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { cle
 // Toque
 const touchEl = document.getElementById('touch');
 const tbtns = Array.from(document.querySelectorAll('.tb'));
-let touchOn = false, pauseTouchDown = false;
+let touchOn = false, pauseTouchDown = false, mapTouchDown = false;
 const touchDirDown = { atkup: false, atkdown: false };
-function enableTouch() { if (!touchOn) { touchOn = true; touchEl.classList.add('on'); document.body.classList.add('touch'); } }
+function enableTouch() { if (!touchOn) { touchOn = true; touchEl.classList.add('on'); document.body.classList.add('touch'); resize(); } }
+// tela cheia no celular: some a barra do navegador e a tela fica toda para o jogo
+let fsTry = 0;
+function tryFullscreen() {
+  const d = document.documentElement, req = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (document.fullscreenElement || document.webkitFullscreenElement || !req || Date.now() - fsTry < 4000) return;
+  fsTry = Date.now();
+  try {
+    const pr = req.call(d, { navigationUI: 'hide' });
+    const after = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } setTimeout(resize, 250); };
+    if (pr && pr.then) pr.then(after).catch(() => { }); else after();
+  } catch (e) { }
+}
+document.addEventListener('fullscreenchange', () => setTimeout(resize, 150));
+document.addEventListener('webkitfullscreenchange', () => setTimeout(resize, 150));
 if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) enableTouch();
 function onTouches(e) {
   initAudio();
   enableTouch();
+  if (e.type === 'touchend') tryFullscreen();
   const active = new Set();
   for (const t of Array.from(e.touches)) {
     const el = document.elementFromPoint(t.clientX, t.clientY);
@@ -344,7 +389,7 @@ function onTouches(e) {
     if (el && el.closest && el.closest('.tb')) onButton = true;
   }
   if (onButton || active.size) e.preventDefault();
-  for (const act of ['left', 'right', 'jump', 'attack', 'dash']) {
+  for (const act of ['left', 'right', 'up', 'down', 'jump', 'attack', 'dash', 'heal']) {
     const on = active.has(act);
     if (on && !th[act]) { latch[act] = 1; if (act === 'jump' || act === 'attack') { latch.confirm = 1; latch.atkDir = ''; } }
     th[act] = on ? 1 : 0;
@@ -357,6 +402,9 @@ function onTouches(e) {
   const p = active.has('pause');
   if (p && !pauseTouchDown) latch.pause = 1;
   pauseTouchDown = p;
+  const mp = active.has('map');
+  if (mp && !mapTouchDown) latch.map = 1;
+  mapTouchDown = mp;
   tbtns.forEach(b => b.classList.toggle('down', active.has(b.dataset.act)));
 }
 ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, onTouches, { passive: false }));
@@ -366,10 +414,15 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   initAudio();
   if (e.pointerType === 'touch') enableTouch();
-  const r = cv.getBoundingClientRect();
-  tap = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  const { x: tx, y: ty } = toLogical(e);
+  if (e.pointerType === 'mouse' && inMapBtn(tx, ty)) return;
+  tap = { x: tx, y: ty };
 });
+const MAPBTN = { x: 960 - 116, y: 8, w: 104, h: 30 };
+function inMapBtn(x, y) { return !touchOn && (state === 'play' || state === 'map') && x >= MAPBTN.x && x <= MAPBTN.x + MAPBTN.w && y >= MAPBTN.y && y <= MAPBTN.y + MAPBTN.h; }
 cv.addEventListener('mousedown', e => {
+  const { x: mx, y: my } = toLogical(e);
+  if (e.button === 0 && (state === 'play' || state === 'map') && inMapBtn(mx, my)) { latch.map = 1; tap = null; return; }
   if (state !== 'play') return;
   if (e.button === 0) { latch.attack = 1; latch.atkDir = ''; }
   else if (e.button === 2) latch.dash = 1;
@@ -381,7 +434,7 @@ document.addEventListener('pointerdown', e => {
   if (state === 'dialog' || state === 'dead' || state === 'ending') latch.confirm = 1;
 });
 function takeInput() {
-  const i = { jump: latch.jump, attack: latch.attack, atkDir: latch.atkDir, dash: latch.dash, pause: latch.pause, confirm: latch.confirm, up: latch.up, down: latch.down, tap: tap };
+  const i = { jump: latch.jump, attack: latch.attack, atkDir: latch.atkDir, dash: latch.dash, pause: latch.pause, confirm: latch.confirm, up: latch.up, down: latch.down, map: latch.map, tap: tap };
   for (const k in latch) latch[k] = 0;
   latch.atkDir = '';
   tap = null;
@@ -409,8 +462,15 @@ function sfx(f, d = 0.08, type = 'square', v = 0.04, slide = 0) {
 
 // ====== Salvar ======
 let storageOk = true;
-function newSave() {
-  return { v: 1, saveRoom: 'R0', abilities: { dash: false, double: false }, maxHp: 5, taken: {}, boss: false, visited: { R0: true }, time: 0, won: false };
+const DIFFS = {
+  easy: { name: 'Fácil', desc: 'Começa com 7 de vida, cura mais barata, inimigos mais lentos e chefe mais calmo.', hp: 7, healCost: 2, healTime: 30, bossHp: 22, bossSpd: 0.8, bossTime: 1.35, enemySpd: 0.75, enemyHp: 0, inv: 100 },
+  normal: { name: 'Médio', desc: 'O jogo como foi pensado: 5 de vida e um chefe justo.', hp: 5, healCost: 3, healTime: 40, bossHp: 30, bossSpd: 1, bossTime: 1, enemySpd: 1, enemyHp: 0, inv: 70 },
+  hard: { name: 'Difícil', desc: 'Inimigos mais fortes e rápidos, cura mais lenta e chefe mais rápido e resistente.', hp: 5, healCost: 3, healTime: 55, bossHp: 36, bossSpd: 1.2, bossTime: 0.78, enemySpd: 1.3, enemyHp: 1, inv: 60 },
+};
+function D() { return DIFFS[save && save.diff] || DIFFS.normal; }
+function newSave(diff) {
+  diff = DIFFS[diff] ? diff : 'normal';
+  return { v: 1, diff, saveRoom: 'R0', abilities: { dash: false, double: false }, maxHp: DIFFS[diff].hp, taken: {}, boss: false, visited: { R0: true }, time: 0, won: false, seen: {} };
 }
 function loadSave() {
   try {
@@ -424,7 +484,7 @@ function loadSave() {
       abilities: { dash: !!(s.abilities && s.abilities.dash), double: !!(s.abilities && s.abilities.double) },
       maxHp: Math.min(9, Math.max(5, s.maxHp | 0 || 5)), taken: s.taken && typeof s.taken === 'object' ? s.taken : {},
       boss: !!s.boss, visited: s.visited && typeof s.visited === 'object' ? s.visited : d.visited,
-      time: +s.time || 0, won: !!s.won,
+      time: +s.time || 0, won: !!s.won, diff: DIFFS[s.diff] ? s.diff : 'normal', seen: s.seen && typeof s.seen === 'object' && !Array.isArray(s.seen) ? s.seen : {},
     };
   } catch (e) { return null; }
 }
@@ -447,7 +507,7 @@ function lettersFound() { return LETTER_ROOMS.filter(r => save.taken[r + ':L']).
 
 function makePlayer() {
   return { x: 0, y: 0, w: 18, h: 26, vx: 0, vy: 0, face: 1, onGround: false, coyote: 0, jbuf: 0, airJumps: 0,
-    dashT: 0, dashCd: 0, canDash: true, atkT: 0, atkCd: 0, atkHits: new Set(), atkDir: 'side', bounce: false, safeT: 0, inv: 0, hurtLock: 0,
+    dashT: 0, dashCd: 0, canDash: true, atkT: 0, atkCd: 0, atkHits: new Set(), atkDir: 'side', bounce: false, safeT: 0, inv: 0, hurtLock: 0, embers: 0, healT: 0,
     hp: save.maxHp, maxHp: save.maxHp };
 }
 
@@ -507,17 +567,18 @@ function loadRoom(id, entry) {
   enemies = []; objs = []; hazards = []; parts = []; boss = null; nearTablet = null; bossLine = null;
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     const c = grid[y][x];
-    if ('STPHefBLN'.indexOf(c) < 0) continue;
+    if ('STPHefgBLN'.indexOf(c) < 0) continue;
     grid[y][x] = '.';
     const bx = x * T, by = y * T;
     if (c === 'S') objs.push({ t: 'save', x: bx - 4, y: by - 8, w: 32, h: 32, touching: false });
     else if (c === 'T') objs.push({ t: 'tablet', x: bx - 6, y: by - 12, w: 36, h: 36, text: room.tablet || '' });
     else if (c === 'N') objs.push({ t: 'npc', x: bx - 14, y: by - 20, w: 52, h: 44, text: room.npc || '' });
     else if (c === 'L') { if (!save.taken[id + ':L']) objs.push({ t: 'letter', x: bx + 2, y: by - 4, w: 20, h: 22, key: id + ':L' }); }
-    else if (c === 'P') { if (!save.taken[id + ':P']) objs.push({ t: 'relic', ab: room.pickup, x: bx + 2, y: by - 8, w: 20, h: 20, key: id + ':P' }); }
+    else if (c === 'P') { if (!save.taken[id + ':P']) objs.push({ t: 'relic', ab: room.pickup, x: bx + 2, y: by - 8, w: 20, h: 20, key: id + ':P', locked: room.pickup === 'double' }); }
     else if (c === 'H') { if (!save.taken[id + ':H']) objs.push({ t: 'heart', x: bx + 2, y: by + 2, w: 20, h: 20, key: id + ':H' }); }
-    else if (c === 'e') enemies.push({ t: 'walker', x: bx + 1, y: by + T - 18, w: 22, h: 18, vx: 0, vy: 0, dir: -1, hp: 3, flash: 0, kb: 0, kvx: 0, onGround: false });
-    else if (c === 'f') enemies.push({ t: 'flyer', x: bx, y: by + 2, w: 24, h: 20, hp: 2, flash: 0, kb: 0, kvx: 0, kvy: 0, tt: Math.random() * 100 });
+    else if (c === 'e') enemies.push({ t: 'walker', x: bx + 1, y: by + T - 18, w: 22, h: 18, vx: 0, vy: 0, dir: -1, hp: 3 + D().enemyHp, flash: 0, kb: 0, kvx: 0, onGround: false });
+    else if (c === 'g') enemies.push({ t: 'walker', big: true, x: bx - 4, y: by + T - 26, w: 30, h: 26, vx: 0, vy: 0, dir: -1, hp: 6 + D().enemyHp * 2, flash: 0, kb: 0, kvx: 0, onGround: false });
+    else if (c === 'f') enemies.push({ t: 'flyer', x: bx, y: by + 2, w: 24, h: 20, hp: 2 + D().enemyHp, flash: 0, kb: 0, kvx: 0, kvy: 0, tt: Math.random() * 100 });
     else if (c === 'B') { if (!save.boss) spawnBoss(bx); }
   }
   if (id === 'R6' && !save.boss) for (let r = 16; r <= 19; r++) grid[r][0] = '#';
@@ -535,21 +596,28 @@ function loadRoom(id, entry) {
   lastSafe = { x: P.x, y: P.y };
   trCool = 10; fadeIn = 14; banner = 150;
   if (!save.visited[id]) { save.visited[id] = true; }
+  if (!boss && THOUGHTS[id] && !save.seen[id] && state === 'play') {
+    save.seen[id] = true; writeSave();
+    showDialog(THOUGHTS[id], null);
+  }
+  if (id === 'R6' && save.boss) objs.push({ t: 'npc', look: 'tiberio', x: 30 * T - 14, y: FLOOR_Y - 44, w: 52, h: 44,
+    text: 'Tibério: "Obrigado, Brasa. Vou consertar o sino da torre. Quando a Lume chegar, ele vai tocar de novo, e a cidade inteira vai saber."' });
   if (id === 'R6' && boss) {
     const nL = lettersFound();
     const pages = bossIntroSeen
-      ? [{ who: 'Tibério', text: 'Você de novo, faísca? O tempo vai continuar parado!' }]
-      : [{ who: 'Tibério', text: 'Uma faísca... saindo da lanterna dela? Não. Não pode ser.' },
-         { who: 'Tibério', text: 'A Lume prometeu voltar no primeiro dia de inverno. O inverno veio, e ela não veio. Se o tempo andar, eu perco mais alguém. Então nada mais vai andar!' },
-         { who: 'Brasa', text: nL > 0 ? 'Ela não esqueceu o senhor! Eu achei cartas dela pela cidade.' : 'Um mundo parado não é um mundo vivo. Eu vou devolver o calor ao Coração do Relógio.' },
-         { who: 'Tibério', text: nL > 0 ? 'Mentira! Gelo, me proteja!' : 'Então venha, se tiver coragem!' }];
+      ? [{ who: 'Tibério', text: 'Você de novo? Eu não vou deixar o relógio te engolir!' }]
+      : [{ who: 'Tibério', text: 'Pare aí, faísca. Eu sei o que a Lume mandou você fazer.' },
+         { who: 'Tibério', text: 'O Coração do Relógio consumiu a Chama Primeira até o último fio. Se você entrar lá, vai ser a próxima a se apagar.' },
+         { who: 'Tibério', text: 'Eu parei o tempo para ninguém mais se perder. Nem a cidade... nem você!' },
+         { who: 'Brasa', text: nL >= 3 ? 'A Lume descobriu o segredo: o coração não queima quem entra, ele divide o fogo! Eu não vou sumir.' : 'Uma cidade congelada não está salva, Mestre. Está só esperando. Eu vou acender o coração.' },
+         { who: 'Tibério', text: nL >= 3 ? 'Palavras bonitas não trazem ninguém de volta! Gelo, me ajude!' : 'Então vai ter que passar por mim!' }];
     bossIntroSeen = true;
     showDialog(pages, () => { if (boss) { boss.st = 'wait'; boss.t = 50; } });
   }
 }
 
 function spawnBoss(bx) {
-  boss = { x: Math.min(bx, W - T - 56), y: FLOOR_Y - 76, w: 56, h: 76, vx: 0, vy: 0, hp: 30, max: 30, st: 'idle', t: 0,
+  boss = { x: Math.min(bx, W - T - 56), y: FLOOR_Y - 76, w: 56, h: 76, vx: 0, vy: 0, hp: D().bossHp, max: D().bossHp, st: 'idle', t: 0,
     face: -1, flash: 0, last: '', streak: 0, phase: 1, tx: 0, secondLeap: false };
 }
 
@@ -577,6 +645,107 @@ function stepDialog(inp) {
 }
 
 // ====== Jogo novo / continuar ======
+const INTRO_CUT = [
+  { art: 'city', text: 'Vélia era a cidade das engrenagens. No alto dela, o Grande Relógio fazia as estações girarem, movido pela Chama Primeira.' },
+  { art: 'dying', text: 'Um dia, a Chama Primeira começou a enfraquecer. Sem ela, o inverno chegaria e nunca mais iria embora.' },
+  { art: 'freeze', text: 'O Mestre Tibério, guardião do relógio, fez uma escolha desesperada: parou o tempo para a chama não gastar o último pedaço. A cidade inteira congelou junto.' },
+  { art: 'mountain', text: 'Longe dali, presa numa nevasca nas montanhas, sua aprendiz Lume achou uma faísca nova e viva. E soprou essa faísca para casa, de dentro da sua lanterna.' },
+  { art: 'spark', text: 'Essa faísca é você. Seu nome é BRASA.' },
+];
+function endingCut(n) {
+  const c = [
+    { art: 'heart', text: 'Brasa entrou no Coração do Relógio. Por um instante, tudo ficou branco.' },
+    { art: 'thaw', text: 'Então as engrenagens giraram. A neve derreteu nas ruas, e Vélia acordou no meio do passo.' },
+    { art: 'spark', text: 'E a pequena chama saiu do coração inteira, mais forte do que entrou. A Lume estava certa: o fogo não acaba quando é dividido.' },
+  ];
+  c.push(n >= 4 ? { art: 'return', text: 'Dias depois, uma lanterna desceu a estrada das montanhas. Lume voltou para casa, e Tibério foi o primeiro a correr até o portão.' }
+    : { art: 'mountain', text: 'Lá longe, a nevasca começou a abrir. Mas ainda há cartas perdidas em Vélia...' });
+  return c;
+}
+let cut = null;
+const CUTSKIP = { x: 960 - 150, y: 12, w: 138, h: 34 };
+function playCutscene(panels, done) { cut = { panels, i: 0, t: 0, done }; state = 'cutscene'; clearHeld(); for (const k in latch) latch[k] = 0; }
+function endCut() { const d = cut && cut.done; cut = null; if (d) d(); else state = 'play'; }
+function stepCutscene(inp) {
+  if (!cut) { state = 'play'; return; }
+  cut.t++;
+  const onSkip = inp.tap && inp.tap.x >= CUTSKIP.x && inp.tap.x <= CUTSKIP.x + CUTSKIP.w && inp.tap.y >= CUTSKIP.y && inp.tap.y <= CUTSKIP.y + CUTSKIP.h;
+  if (inp.pause || inp.dash || onSkip) { sfx(330, 0.08, 'triangle', 0.03); endCut(); return; }
+  if (cut.t > 18 && (inp.confirm || inp.tap)) { cut.i++; cut.t = 0; sfx(520, 0.05, 'triangle', 0.02); if (cut.i >= cut.panels.length) endCut(); }
+}
+function drawCutscene() {
+  const pn = cut.panels[cut.i], t = cut.t + 40;
+  drawCutArt(pn.art, t);
+  ctx.fillStyle = `rgba(0,0,0,${Math.max(0, 1 - cut.t / 18)})`; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(8,6,14,.82)'; rr(50, 392, W - 100, 118, 14); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,190,120,.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#f7ecdc'; ctx.font = '20px Georgia,serif'; ctx.textAlign = 'center';
+  wrap(pn.text, W - 160).forEach((l, i) => ctx.fillText(l, W / 2, 428 + i * 28));
+  ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.textAlign = 'right';
+  ctx.fillText((cut.i + 1) + ' de ' + cut.panels.length + '   ·   ' + (padOn ? 'X continua' : touchOn ? 'toque para continuar' : 'Enter ou clique continua'), W - 66, 502);
+  ctx.fillStyle = 'rgba(10,8,18,.7)'; rr(CUTSKIP.x, CUTSKIP.y, CUTSKIP.w, CUTSKIP.h, 9); ctx.fill(); ctx.strokeStyle = 'rgba(255,200,140,.6)'; ctx.stroke();
+  ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Pular ▸▸ ' + (padOn ? '(Options)' : touchOn ? '' : '(Esc)'), CUTSKIP.x + CUTSKIP.w / 2, CUTSKIP.y + 22);
+}
+function cutSky(a, b) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function cutCity(col, lit) {
+  ctx.fillStyle = col;
+  for (let i = 0; i < 16; i++) { const w = 46 + hash(i, 5) * 40, h = 60 + hash(5, i) * 90, x = i * 62 - 20; ctx.fillRect(x, 392 - h, w, h); ctx.beginPath(); ctx.moveTo(x - 4, 392 - h); ctx.lineTo(x + w / 2, 392 - h - 26); ctx.lineTo(x + w + 4, 392 - h); ctx.fill();
+    if (lit) { ctx.fillStyle = 'rgba(255,200,110,.75)'; ctx.fillRect(x + 12, 392 - h + 20, 8, 10); ctx.fillRect(x + w - 20, 392 - h + 44, 8, 10); ctx.fillStyle = col; } }
+}
+function cutTower(flame, t, stopped) {
+  const cx = W / 2;
+  ctx.fillStyle = '#1b1520'; ctx.fillRect(cx - 54, 110, 108, 290); ctx.beginPath(); ctx.moveTo(cx - 64, 110); ctx.lineTo(cx, 40); ctx.lineTo(cx + 64, 110); ctx.fill();
+  ctx.fillStyle = '#e9dcc0'; ctx.beginPath(); ctx.arc(cx, 170, 38, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = 4; const a = stopped ? -1.2 : t * 0.03;
+  ctx.beginPath(); ctx.moveTo(cx, 170); ctx.lineTo(cx + Math.cos(a) * 26, 170 + Math.sin(a) * 26); ctx.moveTo(cx, 170); ctx.lineTo(cx + Math.cos(a / 12 - 1.6) * 18, 170 + Math.sin(a / 12 - 1.6) * 18); ctx.stroke();
+  if (flame > 0) {
+    const rg = ctx.createRadialGradient(cx, 270, 3, cx, 270, 90 * flame); rg.addColorStop(0, 'rgba(255,170,70,.8)'); rg.addColorStop(1, 'rgba(255,120,40,0)');
+    ctx.fillStyle = rg; ctx.fillRect(cx - 100, 170, 200, 200);
+    const f = Math.sin(t * 0.3) * 3 * flame;
+    ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.moveTo(cx - 18 * flame, 300); ctx.quadraticCurveTo(cx + f, 300 - 70 * flame, cx + 18 * flame, 300); ctx.fill();
+    ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(cx - 8 * flame, 300); ctx.quadraticCurveTo(cx + f / 2, 300 - 38 * flame, cx + 8 * flame, 300); ctx.fill();
+  }
+}
+function cutSnow(t, n, sp) { ctx.fillStyle = 'rgba(235,245,255,.75)'; for (let i = 0; i < n; i++) ctx.fillRect((hash(i, 9) * W + t * sp * (0.5 + (i % 3) * 0.3)) % W, (hash(9, i) * H + t * (1 + (i % 4) * 0.4)) % H, 2.5, 2.5); }
+function cutFigure(x, y, sc, body, headC, lantern) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.fillStyle = body; ctx.beginPath(); ctx.moveTo(-8, -30); ctx.lineTo(8, -30); ctx.lineTo(14, 0); ctx.lineTo(-14, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = headC; ctx.beginPath(); ctx.arc(0, -36, 8, 0, 7); ctx.fill();
+  if (lantern) { ctx.strokeStyle = '#c9a06a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(12, -22); ctx.lineTo(18, -16); ctx.stroke();
+    const rg = ctx.createRadialGradient(18, -10, 1, 18, -10, 22); rg.addColorStop(0, 'rgba(255,210,120,.9)'); rg.addColorStop(1, 'rgba(255,180,80,0)'); ctx.fillStyle = rg; ctx.fillRect(-4, -32, 44, 44);
+    ctx.fillStyle = '#ffd88a'; ctx.fillRect(15, -14, 7, 9); }
+  ctx.restore();
+}
+function cutMountains(col) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 400); const pk = [[90, 210], [200, 300], [330, 150], [470, 280], [600, 190], [740, 300], [860, 170], [960, 260]]; for (const [x, y] of pk) ctx.lineTo(x, y); ctx.lineTo(W, 400); ctx.closePath(); ctx.fill(); }
+function cutBrasa(x, y, sc, t) {
+  const S = curSkin();
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const rg = ctx.createRadialGradient(0, -20, 2, 0, -20, 60); rg.addColorStop(0, `rgba(${S.glow},.55)`); rg.addColorStop(1, `rgba(${S.glow},0)`); ctx.fillStyle = rg; ctx.fillRect(-60, -80, 120, 120);
+  ctx.fillStyle = S.cape; ctx.beginPath(); ctx.moveTo(-6, -16); ctx.lineTo(6, -16); ctx.lineTo(13, 10); ctx.lineTo(-13, 10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = S.head; ctx.beginPath(); ctx.arc(0, -17, 8, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff6e0'; ctx.fillRect(1, -19, 3, 4); ctx.fillRect(5, -19, 2, 4);
+  const f = Math.sin(t * 0.3) * 2;
+  [[1, S.flame[0]], [0.7, S.flame[1]], [0.45, S.flame[2]]].forEach(([k, c]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-7 * k, -23); ctx.quadraticCurveTo(f * k, -23 - 26 * k, 7 * k, -23); ctx.fill(); });
+  ctx.restore();
+}
+function drawCutArt(k, t) {
+  if (k === 'city') { cutSky('#ff9a5a', '#4a2a4a'); const sg = ctx.createRadialGradient(W / 2, 330, 10, W / 2, 330, 300); sg.addColorStop(0, 'rgba(255,220,140,.6)'); sg.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H); cutCity('#2a1a26', true); cutTower(1, t, false); ctx.fillStyle = '#1b1218'; ctx.fillRect(0, 392, W, H); for (let i = 0; i < 4; i++) gear(120 + i * 240, 90 + (i % 2) * 40, 30, 10, t * 0.01 * (i % 2 ? 1 : -1), 'rgba(255,230,190,.12)'); }
+  else if (k === 'dying') { cutSky('#5a6a8a', '#1a2030'); cutCity('#141a26', false); cutTower(0.4 + Math.sin(t * 0.05) * 0.08, t, false); ctx.fillStyle = '#d8e6f2'; ctx.fillRect(0, 392, W, H); cutSnow(t, 80, 0.3); }
+  else if (k === 'freeze') { cutSky('#9fc6e6', '#2a3e5a'); cutCity('#1e2c40', false); cutTower(0.25, t, true); ctx.fillStyle = '#e6f2fb'; ctx.fillRect(0, 392, W, H);
+    ctx.strokeStyle = 'rgba(220,245,255,.8)'; ctx.lineWidth = 2; for (let i = 0; i < 14; i++) { const x = 120 + i * 55, l = 20 + hash(i, 2) * Math.min(60, t * 0.6); ctx.beginPath(); ctx.moveTo(x, 392); ctx.lineTo(x + 8, 392 - l); ctx.lineTo(x + 16, 392); ctx.stroke(); }
+    cutFigure(W / 2 + 160, 392, 2.4, '#3a4f7a', '#e4ecf5', false); ctx.strokeStyle = '#e4ecf5'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(W / 2 + 160, 330); ctx.lineTo(W / 2 + 110, 290); ctx.stroke(); cutSnow(t, 30, 0.1); }
+  else if (k === 'mountain') { cutSky('#2a2448', '#0c0a18'); cutMountains('#1a1830'); ctx.fillStyle = '#e8eef8'; ctx.beginPath(); ctx.moveTo(300, 175); ctx.lineTo(330, 150); ctx.lineTo(360, 175); ctx.fill(); cutFigure(330, 152, 1.3, '#6a3a2a', '#f0c8a0', true);
+    const pr = Math.min(1, t / 160); const sx = 352 - pr * 260, sy = 140 - Math.sin(pr * Math.PI) * 90; ctx.strokeStyle = 'rgba(255,170,80,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(352, 140); ctx.quadraticCurveTo(250, 20, sx, sy); ctx.stroke(); cutBrasa(sx, sy + 10, 0.8, t);
+    ctx.strokeStyle = 'rgba(230,240,255,.35)'; ctx.lineWidth = 1.5; for (let i = 0; i < 60; i++) { const x = (hash(i, 4) * W + t * 5) % W, y = (hash(4, i) * H + t * 3) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 14, y - 8); ctx.stroke(); } }
+  else if (k === 'spark') { cutSky('#2a140c', '#120808'); for (let i = 0; i < 30; i++) { ctx.fillStyle = 'rgba(255,190,110,.6)'; ctx.fillRect((hash(i, 6) * W + Math.sin(t * 0.02 + i) * 20 + W) % W, (hash(6, i) * H - t * 0.6 + H * 10) % H, 2, 2); } cutBrasa(W / 2, 330, 4.2, t); }
+  else if (k === 'heart') { cutSky('#0a0810', '#1a1020'); const cx = W / 2, cy = 210; ctx.strokeStyle = '#6a5040'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, 130, 0, 7); ctx.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + t * 0.004; ctx.fillStyle = '#8a6a50'; ctx.fillRect(cx + Math.cos(a) * 130 - 6, cy + Math.sin(a) * 130 - 6, 12, 12); }
+    const pr = Math.min(1, t / 140); cutBrasa(cx, cy + 120 - pr * 110, 1.6 - pr * 0.6, t); const wf = Math.max(0, (t - 120) / 60); ctx.fillStyle = `rgba(255,250,235,${Math.min(0.95, wf)})`; ctx.fillRect(0, 0, W, H); }
+  else if (k === 'thaw') { cutSky('#ffd08a', '#ff8a5a'); const sg = ctx.createRadialGradient(W / 2, 120, 10, W / 2, 120, 380); sg.addColorStop(0, 'rgba(255,250,210,.9)'); sg.addColorStop(1, 'rgba(255,220,160,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H); cutCity('#5a3030', true); cutTower(1, t, false); ctx.fillStyle = '#6a8a4a'; ctx.fillRect(0, 392, W, H);
+    for (let i = 0; i < 9; i++) cutFigure(((i * 113 + t * (i % 2 ? 0.6 : -0.6)) % (W + 40) + W + 40) % (W + 40) - 20, 392, 1, ['#7a4a3a', '#3a5a7a', '#6a6a3a'][i % 3], '#f0d0b0', false); }
+  else if (k === 'return') { cutSky('#ffb070', '#6a3a5a'); cutMountains('#3a2a40'); ctx.strokeStyle = '#c9a070'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(330, 160); ctx.quadraticCurveTo(500, 300, 640, 392); ctx.stroke(); ctx.fillStyle = '#5a4a3a'; ctx.fillRect(0, 392, W, H);
+    const pr = Math.min(1, t / 200); cutFigure(560 + pr * 60, 392, 2, '#6a3a2a', '#f0c8a0', true); cutFigure(780 - pr * 40, 392, 2.3, '#3a4f7a', '#e4ecf5', false); cutBrasa(700, 300 + Math.sin(t * 0.05) * 6, 1.4, t); }
+}
 const INTRO = [
   'A cidade de Vélia vivia em volta de um grande relógio de bronze. No coração dele ardia a Chama Primeira, que mantinha as ruas aquecidas e as engrenagens girando.',
   'Quem cuidava do relógio era o Mestre Tibério. Ele tinha uma aprendiz, Lume, que um dia partiu para conhecer o mundo além das montanhas. Ela prometeu voltar no primeiro dia de inverno.',
@@ -586,19 +755,19 @@ const INTRO = [
 ];
 function controlsText() {
   if (padOn) return ['Controle: analógico esquerdo ou direcional para andar, X para pular, quadrado para atacar. Segure para cima e aperte quadrado para atacar para cima. No ar, segure para baixo e aperte quadrado para quicar no inimigo (pogo).',
-    'Options pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.'];
+    'Cada golpe que acerta dá uma brasa (as bolinhas embaixo da vida). Com 3 brasas, fique parado e segure triângulo para curar 1 de vida. Options pausa e mostra o mapa. Lareiras salvam o jogo.'];
   return touchOn
     ? ['Controles: ◀ ▶ para andar, PULAR para pular e ATACAR para atacar. ▲ ataca para cima. ▼ ataca para baixo no ar: acerte um inimigo assim para quicar nele (pogo).',
-       '❚❚ pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.']
+       'Cada golpe que acerta dá uma brasa (as bolinhas embaixo da vida). Com 3 brasas, fique parado e segure CURAR para recuperar 1 de vida. ❚❚ pausa e mostra o mapa. Lareiras salvam o jogo.']
     : ['Controles: setas (ou A/D) para andar, Z (ou Espaço) para pular, X (ou clique do mouse) para atacar. Segure ↑ e aperte X para atacar para cima. No ar, segure ↓ e aperte X para atacar para baixo e quicar no inimigo (pogo).',
-       'Esc pausa e mostra o mapa. Lareiras acesas salvam o jogo e recuperam sua vida. Procure as cartas perdidas da Lume pela cidade.'];
+       'Cada golpe que acerta dá uma brasa (as bolinhas embaixo da vida). Com 3 brasas, fique parado e segure V para curar 1 de vida. Esc pausa e mostra o mapa. Lareiras salvam o jogo. Procure as cartas perdidas da Lume.'];
 }
-function startNew() {
-  save = newSave(); writeSave(); bossIntroSeen = false;
+function startNew(diff) {
+  save = newSave(diff); writeSave(); bossIntroSeen = false;
   P = makePlayer();
   state = 'play';
   loadRoom('R0', 'start');
-  showDialog([...INTRO, ...controlsText()], null);
+  playCutscene(INTRO_CUT, () => { state = 'play'; showDialog([{ who: 'Brasa', text: 'Uma forja antiga... Que frio. Preciso chegar ao Coração do Relógio, lá no alto da cidade.' }, ...controlsText()], null); });
 }
 function continueGame() {
   const s = loadSave(); if (!s) return;
@@ -621,7 +790,8 @@ function burst(x, y, n, color, spd = 3, life = 30, size = 3) {
 function hurtPlayer(dmg, srcX, contact) {
   if (P.inv > 0 || state !== 'play') return;
   if (contact && P.safeT > 0) return;
-  P.hp -= dmg; P.inv = 70; P.hurtLock = 10; P.dashT = 0;
+  P.healT = 0;
+  P.hp -= dmg; P.inv = D().inv; P.hurtLock = 10; P.dashT = 0;
   P.vx = (P.x + P.w / 2 < srcX ? -1 : 1) * 5; P.vy = -5;
   shake = 8; sfx(140, 0.18, 'sawtooth', 0.05, -60);
   burst(P.x + P.w / 2, P.y + P.h / 2, 12, '#ff9a3c');
@@ -658,7 +828,18 @@ function updatePlayer(inp) {
     if (frameN % 2 === 0) parts.push({ x: P.x + P.w / 2, y: P.y + P.h / 2, vx: 0, vy: 0, life: 14, max: 14, color: '#6fe8ff', size: 6 });
     if (P.dashT === 0) P.vx = P.face * RUN * 0.8;
   } else {
+    // cura: segurar parada no chão gasta 3 brasas e devolve 1 de vida
+    const canHeal = held('heal') && P.onGround && P.embers >= D().healCost && P.hp < P.maxHp && P.hurtLock <= 0 && P.atkT <= 0;
+    if (canHeal) {
+      P.healT++;
+      if (frameN % 3 === 0) parts.push({ x: P.x + P.w / 2 + (Math.random() - 0.5) * 30, y: P.y + P.h, vx: 0, vy: -1.5 - Math.random(), life: 26, max: 26, color: '#ffb347', size: 3 });
+      if (P.healT >= D().healTime) {
+        P.healT = 0; P.embers -= D().healCost; P.hp = Math.min(P.maxHp, P.hp + 1);
+        burst(P.x + P.w / 2, P.y + 6, 24, '#ffe08a', 3, 34); sfx(523, 0.12, 'triangle', 0.04, 200); setTimeout(() => sfx(784, 0.2, 'triangle', 0.04), 90);
+      }
+    } else P.healT = 0;
     if (P.hurtLock > 0) P.hurtLock--;
+    else if (P.healT > 0) { P.vx *= 0.5; }
     else {
       P.vx += (dir * RUN - P.vx) * 0.45;
       if (Math.abs(P.vx) < 0.05) P.vx = 0;
@@ -688,6 +869,8 @@ function updatePlayer(inp) {
     let d = inp.atkDir || (held('up') ? 'up' : held('down') ? 'down' : 'side');
     if (d === 'down' && P.onGround) d = 'side';
     P.atkDir = d; P.atkT = 12; P.atkCd = 18; P.atkHits = new Set();
+    { const hx = P.x + P.w / 2, hy = P.y - 4, a = d === 'up' ? -Math.PI / 2 : d === 'down' ? Math.PI / 2 : (P.face > 0 ? 0 : Math.PI);
+      for (let k = 0; k < 9; k++) { const aa = a + (Math.random() - 0.5) * 1.4, sp = 1.5 + Math.random() * 2.5; parts.push({ x: hx, y: hy, vx: Math.cos(aa) * sp, vy: Math.sin(aa) * sp - 1, life: 20, max: 20, color: ['#fff3b0', '#ffb347', '#ff6a1a'][k % 3], size: 2 + Math.random() * 2 }); } }
     sfx(220, 0.14, 'sawtooth', 0.03, 500); sfx(900, 0.06, 'square', 0.02, -500);
   }
 
@@ -704,14 +887,14 @@ function updatePlayer(inp) {
     const kx = P.atkDir === 'side' ? P.face * 4.5 : 0, ky = P.atkDir === 'up' ? -3.5 : P.atkDir === 'down' ? 3 : -1.5;
     for (const e of enemies) {
       if (e.hp > 0 && !P.atkHits.has(e) && overlap(hb, e)) {
-        P.atkHits.add(e); e.hp--; e.flash = 8; e.kb = 8; e.kvx = kx; e.kvy = ky;
+        P.atkHits.add(e); e.hp--; e.flash = 8; e.kb = 8; e.kvx = kx; e.kvy = ky; P.embers = Math.min(6, P.embers + 1);
         fireHit(e.x + e.w / 2, e.y + e.h / 2); sfx(300, 0.07, 'square', 0.04, -120);
         if (P.atkDir === 'down') pogo = true;
         if (e.hp <= 0) { burst(e.x + e.w / 2, e.y + e.h / 2, 22, e.t === 'flyer' ? '#b9a6e8' : '#bfe9ff', 4, 34); sfx(180, 0.2, 'triangle', 0.05, -100); }
       }
     }
     if (boss && bossHittable() && !P.atkHits.has(boss) && overlap(hb, boss)) {
-      P.atkHits.add(boss); boss.hp--; boss.flash = 6; shake = 3;
+      P.atkHits.add(boss); boss.hp--; boss.flash = 6; shake = 3; P.embers = Math.min(6, P.embers + 1);
       fireHit(boss.x + boss.w / 2, Math.max(boss.y + 10, Math.min(boss.y + boss.h - 10, P.y + P.h / 2))); sfx(260, 0.08, 'square', 0.045, -80);
       if (P.atkDir === 'down') pogo = true;
       if (boss.hp <= 0) defeatBoss(); else bossCheckPhase();
@@ -799,17 +982,20 @@ function updateObjects() {
       o.gone = true; save.taken[o.key] = true; writeSave();
       burst(o.x + 10, o.y + 10, 24, '#ffe9b0', 3, 40); sfx(587, 0.15, 'triangle', 0.04); setTimeout(() => sfx(880, 0.25, 'triangle', 0.04), 120);
       const n = lettersFound(), rid = o.key.split(':')[0];
-      const pages = [{ who: 'Carta da Lume (' + n + ' de 4)', text: LETTERS[rid] }];
-      if (n === 1) pages.push({ who: 'Brasa', text: 'Lume... é o nome gravado na lanterna onde eu nasci. Ela escreveu para o Mestre Tibério!' });
+      const pages = [{ who: 'Carta da Lume (' + n + ' de 4)', text: LETTERS_SEQ[Math.max(0, Math.min(3, n - 1))] }];
+      if (n === 1) pages.push({ who: 'Brasa', text: 'Lume... o nome da lanterna onde eu cheguei. Ela me mandou para cá de propósito!' });
+      if (n === 3) pages.push({ who: 'Brasa', text: 'Então eu não vou sumir lá dentro... Preciso contar isso ao Mestre Tibério.' });
       if (n === 4 && save.won) {
-        pages.push({ who: 'Brasa', text: 'A última carta! Vou levar todas ao Tibério.' },
-          { who: '', text: 'Brasa levou as quatro cartas ao Coração do Relógio. Tibério leu uma por uma, sorrindo e chorando ao mesmo tempo.' },
-          { who: 'Tibério', text: '"Deixe a chama acesa, para eu achar o caminho no escuro"... Agora ela está acesa. A Lume vai ver a luz do relógio lá das montanhas.' });
-        showDialog(pages, () => { state = 'ending'; endT = 0; });
+        pages.push({ who: 'Brasa', text: 'A última carta! A Lume está voltando. Vou mostrar ao Mestre Tibério.' },
+          { who: 'Tibério', text: '"A nevasca está passando. Estou voltando para casa"... Vamos até o portão, faísca. Quero ser o primeiro a ver aquela lanterna.' });
+        showDialog(pages, () => playCutscene(endingCut(4), () => { state = 'ending'; endT = 0; }));
       } else {
-        if (n === 4) pages.push({ who: 'Brasa', text: 'Ela estava voltando para casa... e o caminho dela ficou escuro quando a chama do relógio apagou. Preciso mostrar estas cartas ao Tibério.' });
+        if (n === 4) pages.push({ who: 'Brasa', text: 'A Lume está voltando! Preciso mostrar estas cartas ao Mestre Tibério antes de acender o coração.' });
         showDialog(pages, null);
       }
+    } else if (o.t === 'relic' && o.locked) {
+      if (enemies.length === 0) { o.locked = false; burst(o.x + 10, o.y + 10, 30, '#bfe9ff', 4, 40); sfx(660, 0.2, 'triangle', 0.05); setTimeout(() => sfx(990, 0.25, 'triangle', 0.04), 120); toast = { text: 'Os guardiões caíram. A gaiola de gelo se abriu!', t: 200 }; }
+      else if (ov && !toast) toast = { text: 'A gaiola só abre quando todos os guardiões da torre caírem (faltam ' + enemies.length + ').', t: 150 };
     } else if (o.t === 'relic' && ov && !o.gone) {
       o.gone = true;
       save.abilities[o.ab] = true; save.taken[o.key] = true; writeSave();
@@ -838,7 +1024,7 @@ function updateEnemies() {
     if (e.t === 'walker') {
       e.vy = Math.min(e.vy + GRAV, MAXFALL);
       let vx;
-      if (e.kb > 0) { e.kb--; vx = e.kvx; e.kvx *= 0.85; } else vx = e.dir * 0.9;
+      if (e.kb > 0) { e.kb--; vx = e.kvx; e.kvx *= 0.85; } else vx = e.dir * (e.big ? 1.3 : 0.9) * D().enemySpd;
       const hit = moveX(e, vx);
       moveY(e, e.vy);
       if (e.kb <= 0) {
@@ -856,7 +1042,7 @@ function updateEnemies() {
       const ecx = e.x + e.w / 2, ecy = e.y + e.h / 2;
       const dx = pcx - ecx, dy = pcy - ecy, d = Math.hypot(dx, dy);
       if (e.kb > 0) { e.kb--; e.x += e.kvx; e.y += e.kvy; e.kvx *= 0.85; }
-      else if (d < 250 && d > 1) { e.x += dx / d * 1.1; e.y += dy / d * 1.1 + Math.sin(e.tt * 0.15) * 0.4; }
+      else if (d < 250 && d > 1) { const sp = 1.1 * D().enemySpd; e.x += dx / d * sp; e.y += dy / d * sp + Math.sin(e.tt * 0.15) * 0.4; }
       else e.y += Math.sin(e.tt * 0.05) * 0.6;
       e.x = Math.max(T, Math.min(W - T - e.w, e.x));
       if (roomId === 'R2') e.x = Math.min(e.x, 11 * T); // não pairar sobre o abismo (evita pular o Ímpeto)
@@ -868,11 +1054,12 @@ function updateEnemies() {
 }
 
 // ====== Chefe ======
-function bossPhaseOf(hp) { return hp > 20 ? 1 : hp > 10 ? 2 : 3; }
+function bossPhaseOf(hp) { const m = boss ? boss.max : 30; return hp > m * 2 / 3 ? 1 : hp > m / 3 ? 2 : 3; }
+function bt(n) { return Math.max(8, Math.round(n * D().bossTime)); }
 function bossHittable() { return boss && boss.st !== 'down' && boss.st !== 'idle' && boss.st !== 'roar'; }
 const BOSS_LINES = {
-  2: 'Tibério: "Você não entende! Todo mundo que eu amo vai embora!"',
-  3: 'Tibério: "Se o relógio andar... ela nunca mais vai voltar!"',
+  2: 'Tibério: "Você não entende! O relógio devora tudo que entra nele!"',
+  3: 'Tibério: "Se o tempo andar, a última luz se apaga... e eu fico sozinho!"',
 };
 function bossCheckPhase() {
   const ph = bossPhaseOf(boss.hp);
@@ -893,8 +1080,8 @@ function bossChoose() {
   const pcx = P.x + P.w / 2, bcx = boss.x + boss.w / 2;
   boss.face = pcx < bcx ? -1 : 1;
   boss.secondLeap = false;
-  if (pick === 'charge') { boss.st = 'tell'; boss.t = [0, 36, 30, 28][ph]; sfx(110, 0.3, 'sawtooth', 0.03, 60); }
-  else if (pick === 'leap') { boss.st = 'leaptell'; boss.t = [0, 26, 22, 18][ph]; boss.tx = Math.max(-7, Math.min(7, (pcx - bcx) / 44)); }
+  if (pick === 'charge') { boss.st = 'tell'; boss.t = bt([0, 36, 30, 28][ph]); sfx(110, 0.3, 'sawtooth', 0.03, 60); }
+  else if (pick === 'leap') { boss.st = 'leaptell'; boss.t = bt([0, 26, 22, 18][ph]); boss.tx = Math.max(-7, Math.min(7, (pcx - bcx) / 44)); }
   else if (pick === 'shards') { boss.st = 'shardtell'; boss.t = ph === 3 ? 22 : 28; sfx(1500, 0.25, 'sine', 0.025, 400); }
   else if (pick === 'bell') { boss.st = 'bell'; boss.t = 112; sfx(330, 0.9, 'triangle', 0.05, -100); }
   else {
@@ -925,6 +1112,8 @@ function updateBoss() {
     case 'idle': break;
     case 'wait':
       boss.face = (P.x + P.w / 2) < (boss.x + boss.w / 2) ? -1 : 1;
+      boss.talkT = (boss.talkT || 0) + 1;
+      if (!bossLine && boss.talkT > 540) { const pool = BOSS_TAUNTS[ph]; bossLine = { text: pool[Math.floor(Math.random() * pool.length)], t: 170 }; boss.talkT = 0; }
       if (--boss.t <= 0) bossChoose();
       break;
     case 'roar':
@@ -932,17 +1121,18 @@ function updateBoss() {
       if (--boss.t <= 0) { boss.st = 'wait'; boss.t = 30; P.safeT = Math.max(P.safeT, 20); }
       break;
     case 'tell':
-      if (--boss.t <= 0) { boss.st = 'charge'; boss.vx = boss.face * [0, 7, 8, 9][ph]; }
+      if (--boss.t <= 0) { boss.st = 'charge'; boss.vx = boss.face * [0, 7, 8, 9][ph] * D().bossSpd; }
       break;
     case 'leaptell':
-      if (--boss.t <= 0) { boss.st = 'leap'; boss.vy = -12; boss.vx = boss.tx; sfx(160, 0.2, 'triangle', 0.04, 200); }
+      if (--boss.t <= 0) { boss.st = 'leap'; boss.vy = -12; boss.vx = boss.tx * Math.min(1.15, D().bossSpd); sfx(160, 0.2, 'triangle', 0.04, 200); }
       break;
     case 'charge':
       boss.x += boss.vx;
       if (frameN % 2 === 0) parts.push({ x: boss.x + boss.w / 2 - boss.vx * 4, y: FLOOR_Y - 6, vx: 0, vy: -0.5, life: 16, max: 16, color: '#cfeaff', size: 4 });
       if (boss.x <= T || boss.x + boss.w >= W - T) {
         boss.x = Math.max(T, Math.min(W - T - boss.w, boss.x)); boss.vx = 0;
-        boss.st = 'stun'; boss.t = [0, 60, 50, 40][ph]; shake = 8; sfx(90, 0.25, 'square', 0.05, -30);
+        boss.st = 'stun'; boss.t = bt([0, 60, 50, 40][ph]); shake = 8; sfx(90, 0.25, 'square', 0.05, -30);
+        if (!boss.stunTalk && !bossLine) { boss.stunTalk = true; bossLine = { text: 'Tibério: "Ai, minhas costas... já não tenho idade para isso."', t: 150 }; }
         burst(boss.face > 0 ? W - T : T, FLOOR_Y - 30, 18, '#cfeaff', 4, 30);
       }
       break;
@@ -958,11 +1148,11 @@ function updateBoss() {
         if (ph === 3 && !boss.secondLeap) {
           boss.secondLeap = true; boss.st = 'leaptell'; boss.t = 16;
           boss.tx = Math.max(-7, Math.min(7, ((P.x + P.w / 2) - (boss.x + boss.w / 2)) / 44));
-        } else { boss.st = 'wait'; boss.t = [0, 55, 45, 40][ph]; }
+        } else { boss.st = 'wait'; boss.t = bt([0, 55, 45, 40][ph]); }
       }
       break;
     case 'icecast':
-      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = [0, 80, 70, 60][ph]; }
+      if (--boss.t <= 0) { boss.st = 'wait'; boss.t = bt([0, 80, 70, 60][ph]); }
       break;
     case 'shardtell':
       if (--boss.t <= 0) {
@@ -983,16 +1173,15 @@ function updateBoss() {
       if (boss.t % 6 === 0 && boss.t < 80) burst(boss.x + boss.w / 2, boss.y + 30, 6, '#9ff0ff', 3, 30);
       if (boss.t === 90) {
         const n = lettersFound();
-        const pages = [{ who: 'Tibério', text: 'O calor... eu tinha me esquecido de como é.' }];
+        const pages = [{ who: 'Tibério', text: 'Você... ainda está acesa. Mesmo depois de tudo.' }];
         if (n >= 4) pages.push(
-          { who: 'Brasa', text: 'Estas são as cartas da Lume. O carteiro nunca conseguiu entregar. Ela nunca esqueceu o senhor.' },
-          { who: 'Tibério', text: '"Deixe a chama acesa, para eu achar o caminho no escuro"... Eu apaguei justamente a luz que ia trazer ela de volta.' },
-          { who: 'Brasa', text: 'Então vamos acender de novo. Bem forte, para ela ver lá das montanhas.' });
+          { who: 'Brasa', text: 'São as cartas da Lume. Ela descobriu que o coração divide o fogo. E ela está voltando para casa.' },
+          { who: 'Tibério', text: 'É a letra dela... Então eu congelei a cidade inteira por um medo errado.' },
+          { who: 'Brasa', text: 'O senhor só queria proteger todo mundo. Agora me deixe tentar.' });
         else pages.push(
-          { who: 'Brasa', text: n === 0 ? 'A Lume escreveu cartas para o senhor, mas elas se perderam pela cidade quando o gelo chegou. Ela não esqueceu o senhor.' : 'A Lume escreveu para o senhor. Eu achei ' + (n === 1 ? 'uma carta' : ['', '', 'duas', 'três'][n] + ' cartas') + ' dela. Ela não esqueceu o senhor.' },
-          { who: 'Tibério', text: 'Então eu parei o tempo por nada... Me ajude a consertar isso, pequena faísca.' });
-        pages.push({ who: '', text: 'O cristal de gelo se partiu, e a chama voltou ao Coração do Relógio. Os sinos de Vélia tocaram de novo.' });
-        showDialog(pages, () => { state = 'ending'; endT = 0; save.boss = true; save.won = true; writeSave(); for (let r = 16; r <= 19; r++) grid[r][0] = '.'; });
+          { who: 'Brasa', text: n === 0 ? 'Eu não sei o que tem lá dentro, Mestre. Mas sei que uma cidade parada não é uma cidade viva.' : 'A Lume me deixou ' + (n === 1 ? 'uma carta' : ['', '', 'duas', 'três'][n] + ' cartas') + '. Ela confia em mim. Confie também.' },
+          { who: 'Tibério', text: 'Se você for mesmo... vá com cuidado, pequena faísca.' });
+        showDialog(pages, () => { save.boss = true; save.won = true; writeSave(); for (let r = 16; r <= 19; r++) grid[r][0] = '.'; playCutscene(endingCut(n), () => { state = 'ending'; endT = 0; }); });
       }
       break;
   }
@@ -1045,14 +1234,19 @@ function step() {
   if (shake > 0) shake--;
   if (state === 'title') stepTitle(inp);
   else if (state === 'dialog') { stepDialog(inp); updateParts(); }
-  else if (state === 'pause') stepPause(inp);
+  else if (state === 'pause') { if (inp.map) openMap('pause'); else stepPause(inp); }
+  else if (state === 'map') stepMap(inp);
+  else if (state === 'cutscene') stepCutscene(inp);
+  else if (state === 'skins') stepSkins(inp);
   else if (state === 'padtest') stepPadTest(inp);
   else if (state === 'padcfg') stepPadCfg(inp);
   else if (state === 'dead') { deadT++; updateParts(); if (deadT > 50 && (inp.confirm || inp.tap)) respawn(); }
-  else if (state === 'ending') { endT++; if (endT > 90 && (inp.confirm || inp.tap)) { state = 'title'; menuMode = 'main'; menuSel = 0; } }
+  else if (state === 'ending') { endT++; if (endT === 2) checkSkins(); if (endT > 90 && (inp.confirm || inp.tap)) { state = 'title'; menuMode = 'main'; menuSel = 0; } }
   else if (state === 'play') {
     if (inp.pause) { openPause(); return; }
+    if (inp.map) { openMap('play'); return; }
     save.time += 1 / 60;
+    if (frameN % 30 === 0) checkSkins();
     updatePlayer(inp);
     if (state === 'play') updateObjects();
     if (state === 'play') updateEnemies();
@@ -1069,6 +1263,7 @@ function updateParts() {
 // ====== Menus ======
 function titleItems() {
   if (menuMode === 'confirm') return [{ k: 'yes', t: 'Sim, começar de novo' }, { k: 'no', t: 'Não, voltar' }];
+  if (menuMode === 'diff') return [{ k: 'd_easy', t: 'Fácil' }, { k: 'd_normal', t: 'Médio' }, { k: 'd_hard', t: 'Difícil' }, { k: 'no', t: 'Voltar' }];
   const s = hasSave();
   return [{ k: 'new', t: 'Novo jogo' }, { k: 'cont', t: 'Continuar', off: !s }, { k: 'pad', t: 'Testar controle' }];
 }
@@ -1088,38 +1283,101 @@ function stepTitle(inp) {
   const it = menuNav(inp, items);
   if (!it || it.off) return;
   sfx(660, 0.08, 'triangle', 0.04);
-  if (it.k === 'new') { if (hasSave()) { menuMode = 'confirm'; menuSel = 1; } else startNew(); }
+  if (it.k === 'new') { if (hasSave()) { menuMode = 'confirm'; menuSel = 1; } else { menuMode = 'diff'; menuSel = 1; } }
+  else if (it.k.startsWith('d_')) { menuMode = 'main'; startNew(it.k.slice(2)); }
   else if (it.k === 'cont') continueGame();
   else if (it.k === 'pad') { state = 'padtest'; menuSel = 2; }
-  else if (it.k === 'yes') { menuMode = 'main'; startNew(); }
+  else if (it.k === 'yes') { menuMode = 'diff'; menuSel = 1; }
   else if (it.k === 'no') { menuMode = 'main'; menuSel = 0; }
 }
 function openPause() { state = 'pause'; menuSel = 0; clearHeld(); }
-function pauseItems() { return [{ k: 'go', t: 'Continuar' }, { k: 'snd', t: 'Som: ' + (soundOn ? 'ligado' : 'desligado') }, { k: 'menu', t: 'Sair para o menu' }]; }
+const SKINS = [
+  { id: 'classica', name: 'Clássica', how: 'Já vem liberada.', cape: '#2b1d1a', head: '#3a2824', flame: ['#ff5a1a', '#ff9a3a', '#ffd36a', '#fffbe6'], glow: '255,150,60', ok: () => true },
+  { id: 'azul', name: 'Chama Azul', how: 'Ache 2 cartas da Lume.', cape: '#1c2440', head: '#26304f', flame: ['#2a6bff', '#4fa3ff', '#a8e4ff', '#f2fbff'], glow: '90,160,255', ok: () => lettersFound() >= 2 },
+  { id: 'rubi', name: 'Brasa Rubi', how: 'Ache a chama extra escondida no alto da Torre do Sino.', cape: '#3a1020', head: '#4a1628', flame: ['#d01848', '#ff3a6a', '#ff9ab0', '#fff0f4'], glow: '255,60,110', ok: () => !!save.taken['R4:H'] },
+  { id: 'dourada', name: 'Brasa Dourada', how: 'Vença o Mestre Tibério.', cape: '#3d2a0a', head: '#4d3610', flame: ['#e0a000', '#ffc928', '#fff07a', '#fffde8'], glow: '255,210,80', ok: () => !!save.won },
+  { id: 'lume', name: 'Lanterna da Lume', how: 'Ache as 4 cartas e vença o jogo.', cape: '#0f3330', head: '#16443f', flame: ['#10b89a', '#3fe0c0', '#b6fff0', '#f2fffb'], glow: '60,230,200', ok: () => !!save.won && lettersFound() >= 4 },
+  { id: 'gelo', name: 'Chama de Gelo', how: 'Vença o jogo no Difícil.', cape: '#1e2c3a', head: '#2a3c4e', flame: ['#7fc8ff', '#bfe6ff', '#eef9ff', '#ffffff'], glow: '190,230,255', ok: () => !!save.won && save.diff === 'hard' },
+];
+const SKINKEY = 'brasa_skins_v1';
+let skinData = { u: ['classica'], sel: 'classica' };
+try { const sd = JSON.parse(localStorage.getItem(SKINKEY) || 'null'); if (sd && Array.isArray(sd.u)) { skinData.u = ['classica', ...sd.u.filter(x => SKINS.some(k => k.id === x) && x !== 'classica')]; if (skinData.u.includes(sd.sel)) skinData.sel = sd.sel; } } catch (e) { }
+function curSkin() { return SKINS.find(k => k.id === skinData.sel) || SKINS[0]; }
+function saveSkins() { try { localStorage.setItem(SKINKEY, JSON.stringify(skinData)); } catch (e) { } }
+function checkSkins() {
+  if (!save) return;
+  for (const k of SKINS) if (!skinData.u.includes(k.id) && k.ok()) {
+    skinData.u.push(k.id); saveSkins();
+    toast = { text: 'Nova aparência liberada: ' + k.name + '! Troque em Pausa > Aparência.', t: 260 };
+    sfx(880, 0.12, 'triangle', 0.04); setTimeout(() => sfx(1175, 0.18, 'triangle', 0.04), 110);
+    return;
+  }
+}
+function skinItems() { return [...SKINS.map(k => ({ k: k.id, t: k.name, off: !skinData.u.includes(k.id) })), { k: 'back', t: 'Voltar' }]; }
+function stepSkins(inp) {
+  if (inp.pause || inp.dash) { state = 'pause'; menuSel = 2; return; }
+  const items = skinItems(), it = menuNav(inp, items);
+  if (!it) return;
+  if (it.k === 'back') { state = 'pause'; menuSel = 2; return; }
+  if (it.off) { sfx(150, 0.1, 'square', 0.03); return; }
+  skinData.sel = it.k; saveSkins(); sfx(660, 0.08, 'triangle', 0.04);
+}
+function drawSkins() {
+  cutSky('#1a1224', '#0a0810');
+  ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 28px Georgia,serif'; ctx.fillText('Aparência da Brasa', W / 2, 42);
+  const items = skinItems(); menuRects = [];
+  items.forEach((it, i) => {
+    const x = 70, y = 70 + i * 52, w = 400, h = 44; menuRects.push({ x, y, w, h, i });
+    const sk = SKINS[i];
+    ctx.fillStyle = i === menuSel ? 'rgba(255,140,50,.28)' : 'rgba(255,255,255,.06)'; rr(x, y, w, h, 10); ctx.fill();
+    if (i === menuSel) { ctx.strokeStyle = 'rgba(255,180,100,.8)'; ctx.lineWidth = 2; ctx.stroke(); }
+    if (sk) { ctx.fillStyle = it.off ? 'rgba(255,255,255,.2)' : sk.flame[1]; ctx.beginPath(); ctx.arc(x + 24, y + 22, 9, 0, 7); ctx.fill(); }
+    ctx.textAlign = 'left'; ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = it.off ? 'rgba(255,255,255,.35)' : '#ffe9cc';
+    ctx.fillText(it.t + (it.off ? '  (bloqueada)' : sk && sk.id === skinData.sel ? '  ✓ em uso' : ''), x + 44, y + 28);
+  });
+  const sk = SKINS[menuSel];
+  if (sk) {
+    const save0 = skinData.sel; skinData.sel = sk.id; cutBrasa(720, 300, 4, frameN); skinData.sel = save0;
+    if (!skinData.u.includes(sk.id)) { ctx.fillStyle = 'rgba(10,8,18,.55)'; ctx.fillRect(600, 110, 240, 230); ctx.font = 'bold 40px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.textAlign = 'center'; ctx.fillText('?', 720, 240); }
+    ctx.textAlign = 'center'; ctx.font = 'bold 20px system-ui,sans-serif'; ctx.fillStyle = '#ffe4c2'; ctx.fillText(sk.name, 720, 380);
+    ctx.font = '15px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; wrap('Como liberar: ' + sk.how, 320).forEach((l, i) => ctx.fillText(l, 720, 408 + i * 22));
+  }
+  ctx.textAlign = 'center'; ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillText('Aparências liberadas: ' + skinData.u.length + ' de ' + SKINS.length + ' (valem para todos os jogos salvos).   ' + (padOn ? 'X escolhe, bolinha volta.' : touchOn ? 'Toque para escolher.' : 'Enter escolhe, Esc volta.'), W / 2, H - 14);
+}
+let mapFrom = 'play', mapT = 0;
+function openMap(from) { mapFrom = from; mapT = 0; state = 'map'; clearHeld(); sfx(520, 0.06, 'triangle', 0.03); }
+function stepMap(inp) {
+  mapT++;
+  if (mapT > 6 && (inp.map || inp.pause || inp.confirm || inp.tap || inp.dash)) { state = mapFrom; if (mapFrom === 'pause') menuSel = 0; for (const k in latch) latch[k] = 0; }
+}
+function pauseItems() { return [{ k: 'go', t: 'Continuar' },  { k: 'map', t: 'Mapa geral' }, { k: 'skin', t: 'Aparência: ' + curSkin().name }, { k: 'snd', t: 'Som: ' + (soundOn ? 'ligado' : 'desligado') }, { k: 'menu', t: 'Sair para o menu' }]; }
 function stepPause(inp) {
   if (inp.pause) { state = 'play'; return; }
   const it = menuNav(inp, pauseItems());
   if (!it) return;
   if (it.k === 'go') { state = 'play'; for (const k in latch) latch[k] = 0; }
+  else if (it.k === 'map') openMap('pause');
+  else if (it.k === 'skin') { state = 'skins'; menuSel = Math.max(0, SKINS.indexOf(curSkin())); }
   else if (it.k === 'snd') { soundOn = !soundOn; sfx(660, 0.08, 'triangle', 0.04); }
   else if (it.k === 'menu') { writeSave(); state = 'title'; menuMode = 'main'; menuSel = hasSave() ? 1 : 0; }
 }
 
 // ====== Tela de teste do controle ======
 let padCfg = null;
-const CFG_STEPS = [['jump', 'PULAR', 'X'], ['attack', 'ATACAR', 'quadrado'], ['dash', 'ÍMPETO', 'bolinha'], ['pause', 'PAUSA', 'Options']];
+const CFG_STEPS = [['jump', 'PULAR', 'X'], ['attack', 'ATACAR', 'quadrado'], ['dash', 'ÍMPETO', 'bolinha'], ['heal', 'CURAR', 'triângulo'], ['map', 'MAPA', 'touchpad ou Share'], ['pause', 'PAUSA', 'Options']];
 function padTestItems() { return [{ k: 'cfg', t: 'Configurar botões', off: !padInfo }, { k: 'reset', t: 'Voltar ao padrão', off: !(padInfo && padCustom[padInfo.id]) }, { k: 'back', t: 'Voltar' }]; }
 function stepPadTest(inp) {
   if (inp.pause) { state = 'title'; menuSel = 0; return; }
   const it = menuNav(inp, padTestItems());
   if (!it || it.off) return;
   if (it.k === 'back') { state = 'title'; menuSel = 0; }
-  else if (it.k === 'cfg') { padCfg = { i: 0, map: { jump: [], attack: [], dash: [], pause: [] }, wait: 20 }; state = 'padcfg'; }
+  else if (it.k === 'cfg') { padCfg = { i: 0, map: { jump: [], attack: [], dash: [], heal: [], map: [], pause: [] }, wait: 20 }; state = 'padcfg'; }
   else if (it.k === 'reset') { delete padCustom[padInfo.id]; try { localStorage.setItem(PADKEY, JSON.stringify(padCustom)); } catch (e) { } toast = { text: 'Botões do controle voltaram ao padrão.', t: 140 }; }
 }
 function stepPadCfg(inp) {
   if (inp.pause || inp.tap || !padInfo) { state = 'padtest'; menuSel = 0; padCfg = null; return; }
-  if (padInfo.raw.length < 4) { toast = { text: 'Este controle tem poucos botões para configurar.', t: 160 }; state = 'padtest'; padCfg = null; return; }
+  if (padInfo.raw.length < CFG_STEPS.length) { toast = { text: 'Este controle tem poucos botões para configurar.', t: 160 }; state = 'padtest'; padCfg = null; return; }
   if (padCfg.wait > 0) { padCfg.wait--; return; }
   const idx = padPrevRawEdges.findIndex(v => v);
   if (idx < 0) return;
@@ -1170,11 +1428,11 @@ function drawPadTest() {
       ctx.fillStyle = '#ccc'; ctx.font = '11px system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.fillText('eixo ' + i + (i === padInfo.hatAxis ? ' (direcional)' : ''), x, y - 2); ctx.textAlign = 'center';
     });
     // ações entendidas pelo jogo
-    const acts = [['left', '◀'], ['right', '▶'], ['up', '▲'], ['down', '▼'], ['jump', 'PULAR'], ['attack', 'ATACAR'], ['dash', 'ÍMPETO'], ['pause', 'PAUSA']];
+    const acts = [['left', '◀'], ['right', '▶'], ['up', '▲'], ['down', '▼'], ['jump', 'PULAR'], ['attack', 'ATACAR'], ['dash', 'ÍMPETO'], ['heal', 'CURAR'], ['map', 'MAPA'], ['pause', 'PAUSA']];
     const now = padInfo.now || {};
     ctx.font = 'bold 14px system-ui,sans-serif';
     acts.forEach(([k, t], i) => {
-      const x = W / 2 - 4 * 92 + i * 92 + 8, y = ay + 62;
+      const x = W / 2 - 5 * 92 + i * 92 + 8, y = ay + 62;
       ctx.fillStyle = now[k] ? '#ff8a35' : 'rgba(255,255,255,.10)'; rr(x, y, 80, 30, 8); ctx.fill();
       ctx.fillStyle = now[k] ? '#1a0d05' : '#f3e6d6'; ctx.fillText(t, x + 40, y + 20);
     });
@@ -1278,6 +1536,14 @@ function drawObjects() {
       ctx.fillStyle = '#f6ead0'; ctx.fillRect(cx - 10, cy - 7, 20, 14);
       ctx.strokeStyle = '#b08a58'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - 10, cy - 7); ctx.lineTo(cx, cy + 1); ctx.lineTo(cx + 10, cy - 7); ctx.stroke();
       ctx.fillStyle = '#d0503a'; ctx.beginPath(); ctx.arc(cx, cy + 1, 2.5, 0, 7); ctx.fill();
+    } else if (o.t === 'npc' && o.look === 'tiberio') {
+      const cx = o.x + o.w / 2, by = FLOOR_Y;
+      ctx.fillStyle = '#3a4f7a'; ctx.beginPath(); ctx.moveTo(cx - 10, by - 44); ctx.lineTo(cx + 10, by - 44); ctx.lineTo(cx + 18, by); ctx.lineTo(cx - 18, by); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e4ecf5'; ctx.beginPath(); ctx.arc(cx, by - 50, 10, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#2c3f66'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, by - 50); ctx.lineTo(cx, by - 57); ctx.moveTo(cx, by - 50); ctx.lineTo(cx + 5, by - 48); ctx.stroke();
+      ctx.fillStyle = '#eef3f8'; ctx.beginPath(); ctx.moveTo(cx - 8, by - 42); ctx.lineTo(cx + 8, by - 42); ctx.lineTo(cx, by - 28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffb04a'; ctx.beginPath(); ctx.moveTo(cx, by - 26); ctx.lineTo(cx + 6, by - 18); ctx.lineTo(cx, by - 10); ctx.lineTo(cx - 6, by - 18); ctx.closePath(); ctx.fill();
+      if (nearTablet === o) { ctx.fillStyle = '#ffd9a8'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('…', cx, by - 66); }
     } else if (o.t === 'npc') {
       const cx = o.x + o.w / 2, by = FLOOR_Y;
       ctx.fillStyle = '#9cc6dc'; rr(cx - 11, by - 34, 22, 34, 6); ctx.fill();
@@ -1288,6 +1554,11 @@ function drawObjects() {
       if (nearTablet === o) { ctx.fillStyle = '#ffd9a8'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('…', cx, by - 64); }
     } else if (o.t === 'relic') {
       const cx = o.x + 10, cy = o.y + 10 + Math.sin(frameN * 0.06) * 4, col = ABIL[o.ab].color;
+      if (o.locked) {
+        ctx.strokeStyle = 'rgba(200,240,255,.85)'; ctx.lineWidth = 2.5;
+        for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(cx + k * 7, o.y - 14); ctx.lineTo(cx + k * 7, o.y + 22); ctx.stroke(); }
+        ctx.beginPath(); ctx.arc(cx, o.y - 14, 15, Math.PI, 0); ctx.stroke(); ctx.fillStyle = 'rgba(200,240,255,.25)'; ctx.fillRect(cx - 16, o.y + 20, 32, 4);
+      }
       const rg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 40); rg.addColorStop(0, col + 'aa'); rg.addColorStop(1, col + '00');
       ctx.fillStyle = rg; ctx.fillRect(cx - 40, cy - 40, 80, 80);
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(frameN * 0.03); ctx.fillStyle = col;
@@ -1306,10 +1577,10 @@ function drawEnemies() {
     const fl = e.flash > 0 && e.flash % 2 === 0;
     if (e.t === 'walker') {
       const face = e.kb > 0 ? Math.sign(-e.kvx) || e.dir : e.dir;
-      ctx.fillStyle = fl ? '#fff' : '#8fc6e8';
+      ctx.fillStyle = fl ? '#fff' : e.big ? '#4f86b8' : '#8fc6e8';
       rr(e.x, e.y + 4, e.w, e.h - 4, 7); ctx.fill();
       ctx.fillStyle = fl ? '#fff' : '#d8f1ff';
-      for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(e.x + 3 + k * 6, e.y + 6); ctx.lineTo(e.x + 6 + k * 6, e.y - 2); ctx.lineTo(e.x + 9 + k * 6, e.y + 6); ctx.fill(); }
+      for (let k = 0; k < (e.big ? 4 : 3); k++) { ctx.beginPath(); ctx.moveTo(e.x + 3 + k * 6, e.y + 6); ctx.lineTo(e.x + 6 + k * 6, e.y - 2); ctx.lineTo(e.x + 9 + k * 6, e.y + 6); ctx.fill(); }
       ctx.fillStyle = '#16202e'; ctx.fillRect(face > 0 ? e.x + e.w - 8 : e.x + 4, e.y + 9, 4, 4);
     } else {
       const cx = e.x + e.w / 2, cy = e.y + e.h / 2, wing = Math.sin(e.tt * 0.4) * 7;
@@ -1393,20 +1664,46 @@ function drawPlayer() {
   if (!P) return;
   if (P.inv > 0 && P.inv < 9000 && Math.floor(P.inv / 4) % 2 === 0 && state === 'play') return;
   const x = P.x, y = P.y, cx = x + P.w / 2;
-  const rg = ctx.createRadialGradient(cx, y + 8, 2, cx, y + 8, 70); rg.addColorStop(0, 'rgba(255,150,60,.35)'); rg.addColorStop(1, 'rgba(255,120,40,0)');
+  const SK = curSkin();
+  const rg = ctx.createRadialGradient(cx, y + 8, 2, cx, y + 8, 70); rg.addColorStop(0, `rgba(${SK.glow},.35)`); rg.addColorStop(1, `rgba(${SK.glow},0)`);
   ctx.fillStyle = rg; ctx.fillRect(cx - 70, y - 62, 140, 140);
+  // o corpo dá um tranco para o lado do golpe
+  if (P.atkT > 0 && P.atkDir === 'side') { ctx.save(); ctx.translate(P.face * 2.5 * (P.atkT / 12), 0); }
   // capa
-  ctx.fillStyle = '#2b1d1a';
+  ctx.fillStyle = SK.cape;
   ctx.beginPath(); ctx.moveTo(cx - 6, y + 10); ctx.lineTo(cx + 6, y + 10); ctx.lineTo(x + P.w + 2 - P.face * 2, y + P.h); ctx.lineTo(x - 2 - P.face * 2, y + P.h); ctx.closePath(); ctx.fill();
   // cabeça
-  ctx.fillStyle = '#3a2824'; ctx.beginPath(); ctx.arc(cx, y + 9, 8, 0, 7); ctx.fill();
+  ctx.fillStyle = SK.head; ctx.beginPath(); ctx.arc(cx, y + 9, 8, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff6e0'; ctx.fillRect(cx + P.face * 2 - 1, y + 7, 3, 4); ctx.fillRect(cx + P.face * 6 - 1, y + 7, 2, 4);
-  // chama
-  const f = Math.sin(frameN * 0.35) * 2, big = P.atkT > 0 ? 8 : 0;
-  ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.moveTo(cx - 6, y + 3); ctx.quadraticCurveTo(cx - P.face * 4 + f, y - 16 - big, cx + 6, y + 3); ctx.fill();
-  ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(cx - 3, y + 3); ctx.quadraticCurveTo(cx - P.face * 2 + f, y - 8, cx + 3, y + 3); ctx.fill();
+  drawHeadFlame(cx, y);
+  if (P.atkT > 0 && P.atkDir === 'side') ctx.restore();
   // golpe de fogo
   if (P.atkT > 0) drawFireSlash();
+}
+function drawHeadFlame(cx, y) {
+  const atk = P.atkT > 0 ? P.atkT / 12 : 0, grow = save ? lettersFound() * 1.5 : 0, heal = Math.min(1, P.healT / D().healTime);
+  const f = Math.sin(frameN * 0.35) * 2 + Math.sin(frameN * 0.9) * 1;
+  let lean = -P.vx * 1.6 + f, h = 16 + grow + heal * 10, wdt = 6 + grow * 0.3;
+  if (atk > 0) {
+    if (P.atkDir === 'side') { lean = P.face * 14 * atk + f; h += 10 * atk; wdt += 2 * atk; }
+    else if (P.atkDir === 'up') { lean = f * 0.5; h += 20 * atk; wdt += 1; }
+    else { lean = f; h -= 5 * atk; wdt += 5 * atk; }
+  }
+  const by = y + 3, tipX = cx + lean, tipY = y - h;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const rg = ctx.createRadialGradient(tipX, y - h * 0.4, 2, tipX, y - h * 0.4, 26 + atk * 20); rg.addColorStop(0, `rgba(${curSkin().glow},${0.35 + atk * 0.4})`); rg.addColorStop(1, `rgba(${curSkin().glow},0)`);
+  ctx.fillStyle = rg; ctx.fillRect(cx - 60, y - 70, 120, 110);
+  ctx.restore();
+  const FL = curSkin().flame, layers = [[1, FL[0]], [0.72, FL[1]], [0.48, FL[2]]];
+  if (atk > 0.4 || heal > 0.5) layers.push([0.26, FL[3]]);
+  for (const [k, col] of layers) {
+    ctx.fillStyle = col; ctx.beginPath();
+    ctx.moveTo(cx - wdt * k, by);
+    ctx.quadraticCurveTo(cx - wdt * k - lean * 0.15, by - h * 0.55 * k, cx + lean * k, by - (by - tipY) * k);
+    ctx.quadraticCurveTo(cx + wdt * k - lean * 0.15, by - h * 0.55 * k, cx + wdt * k, by);
+    ctx.closePath(); ctx.fill();
+  }
+  if (heal > 0) { ctx.strokeStyle = `rgba(255,220,140,${0.8})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, y + 13, 22, -Math.PI / 2, -Math.PI / 2 + heal * Math.PI * 2); ctx.stroke(); }
 }
 function drawFireSlash() {
   const prog = 1 - P.atkT / 12, base = slashAngle();
@@ -1442,9 +1739,16 @@ function flameIcon(x, y, on) {
 }
 function drawHUD() {
   for (let i = 0; i < P.maxHp; i++) flameIcon(28 + i * 24, 24, i < P.hp);
+  for (let i = 0; i < 6; i++) { ctx.fillStyle = i < P.embers ? (P.embers >= D().healCost && i < D().healCost ? '#ffe08a' : '#ff9a3a') : 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(30 + i * 13 + (i >= 3 ? 6 : 0), 70, 4.5, 0, 7); ctx.fill(); }
   let ix = 28;
   ctx.font = 'bold 11px system-ui,sans-serif'; ctx.textAlign = 'left';
   for (const k of ['dash', 'double']) if (save.abilities[k]) { ctx.fillStyle = ABIL[k].color; ctx.fillText(ABIL[k].name, ix - 8, 54); ix += ctx.measureText(ABIL[k].name).width + 14; }
+  if (!touchOn && state === 'play') {
+    ctx.fillStyle = 'rgba(10,8,18,.55)'; rr(MAPBTN.x, MAPBTN.y, MAPBTN.w, MAPBTN.h, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,200,140,.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(padOn ? 'MAPA (touchpad)' : 'MAPA (M)', MAPBTN.x + MAPBTN.w / 2, MAPBTN.y + 20);
+  }
   if (banner > 0) {
     ctx.globalAlpha = Math.min(1, banner / 30); ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9cc';
     ctx.font = '600 24px Georgia,serif'; ctx.fillText(room.name, W / 2, 62); ctx.globalAlpha = 1;
@@ -1517,10 +1821,12 @@ function drawTitle() {
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 64px Georgia,serif'; ctx.fillText('BRASA', cx, 228);
   ctx.font = 'italic 24px Georgia,serif'; ctx.fillStyle = '#bfe2ff'; ctx.fillText('e o Relógio de Vélia', cx, 262);
   if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 310); }
-  drawMenu(titleItems(), 330);
+  if (menuMode === 'diff') { ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Escolha a dificuldade', cx, 292); }
+  drawMenu(titleItems(), menuMode === 'diff' ? 326 : 330);
+  if (menuMode === 'diff') { const dk = ['easy', 'normal', 'hard'][menuSel]; ctx.font = '14px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.textAlign = 'center'; ctx.fillText(dk ? DIFFS[dk].desc : '', cx, H - 6); }
   ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'center';
   ctx.fillStyle = padInfo ? 'rgba(170,255,200,.8)' : 'rgba(255,255,255,.4)';
-  if (menuMode !== 'confirm') ctx.fillText(padInfo ? 'Controle detectado: ' + padInfo.id.slice(0, 50) : 'Nenhum controle detectado. Se ligou um, aperte um botão dele.', cx, H - 46);
+  if (menuMode === 'main') ctx.fillText(padInfo ? 'Controle detectado: ' + padInfo.id.slice(0, 50) : 'Nenhum controle detectado. Se ligou um, aperte um botão dele.', cx, H - 46);
   ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.45)';
   ctx.fillStyle = 'rgba(255,255,255,.45)';
   ctx.fillText(padInfo ? 'Direcional para escolher, X para confirmar' + ((!actx || actx.state !== 'running') ? ' · para ter som, clique uma vez na tela' : '') : touchOn ? 'Toque numa opção' : '↑ ↓ para escolher, Enter para confirmar', cx, H - 22);
@@ -1544,14 +1850,71 @@ function drawMap(x0, y0) {
     if (ROOMS[id].map.some(r => r.indexOf('S') >= 0)) { flameIcon(x + cw - 12, y + 10, true); }
   }
 }
+function drawWorldMap() {
+  ctx.fillStyle = 'rgba(6,6,14,.93)'; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 28px Georgia,serif'; ctx.fillText('Mapa de Vélia', W / 2, 40);
+  const cw = 170, ch = 92, gap = 34, x0 = W / 2 - (4 * cw + 3 * gap) / 2, y0 = 64;
+  const cell = id => { const [mx, my] = MAPPOS[id]; return [x0 + mx * (cw + gap), y0 + my * (ch + gap)]; };
+  for (const [a, b] of MAPLINKS) {
+    const [ax, ay] = cell(a), [bx, by] = cell(b), both = save.visited[a] && save.visited[b];
+    ctx.strokeStyle = both ? 'rgba(255,200,140,.6)' : 'rgba(255,255,255,.14)'; ctx.lineWidth = both ? 4 : 2;
+    ctx.setLineDash(both ? [] : [6, 6]); ctx.beginPath(); ctx.moveTo(ax + cw / 2, ay + ch / 2); ctx.lineTo(bx + cw / 2, by + ch / 2); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const id in MAPPOS) {
+    const [x, y] = cell(id), vis = !!save.visited[id], here = id === roomId && P;
+    ctx.fillStyle = here ? '#7a4220' : vis ? '#374264' : '#1e1e2c'; rr(x, y, cw, ch, 10); ctx.fill();
+    ctx.strokeStyle = here ? 'rgba(255,190,110,.95)' : vis ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.15)'; ctx.lineWidth = here ? 2.5 : 1.5;
+    if (!vis) ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.font = 'bold 14px system-ui,sans-serif'; ctx.fillStyle = vis ? '#fff' : 'rgba(255,255,255,.45)';
+    const lines = wrap(ROOMS[id].name, cw - 14);
+    lines.forEach((l, i) => ctx.fillText(l, x + cw / 2, y + 24 + i * 17));
+    if (!vis) { ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fillText('ainda não visitado', x + cw / 2, y + ch - 14); continue; }
+    // ícones: lareira, carta, relíquia, coração, chefe
+    const icons = [];
+    const m = ROOMS[id].map.join('');
+    if (m.indexOf('S') >= 0) icons.push(['save']);
+    if (m.indexOf('L') >= 0) icons.push(['letter', !!save.taken[id + ':L']]);
+    if (m.indexOf('P') >= 0) icons.push(['relic', !!save.taken[id + ':P']]);
+    if (m.indexOf('H') >= 0) icons.push(['heart', !!save.taken[id + ':H']]);
+    if (id === 'R6') icons.push(['boss', !!save.boss]);
+    icons.forEach((ic, i) => drawMapIcon(ic[0], ic[1], x + cw / 2 - (icons.length - 1) * 13 + i * 26, y + ch - 18));
+    if (here) {
+      const px = x + 8 + (P.x + P.w / 2) / W * (cw - 16), py = y + 6 + (P.y + P.h / 2) / H * (ch - 12), pr = 5 + Math.sin(frameN * 0.15) * 1.5;
+      ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(px, py, pr, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.arc(px, py, pr - 2, 0, 7); ctx.fill();
+    }
+  }
+  // legenda
+  const ly = y0 + 3 * (ch + gap) - 6;
+  const leg = [['save', false, 'lareira (salva)'], ['letter', false, 'carta da Lume'], ['relic', false, 'poder'], ['heart', false, 'chama extra'], ['boss', false, 'chefe'], ['you', false, 'você']];
+  ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'left';
+  let lx = W / 2 - 400;
+  for (const [k, done, t] of leg) {
+    if (k === 'you') { ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.arc(lx, ly - 4, 5, 0, 7); ctx.fill(); }
+    else drawMapIcon(k, done, lx, ly - 4);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(t, lx + 14, ly); lx += 28 + ctx.measureText(t).width + 18;
+  }
+  ctx.textAlign = 'center'; ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillText('Ícone apagado = já pego. Cartas: ' + lettersFound() + ' de 4.  ' + (padOn ? 'Bolinha ou touchpad fecha.' : touchOn ? 'Toque para fechar.' : 'M, Esc ou clique fecham.'), W / 2, H - 18);
+}
+function drawMapIcon(k, done, x, y) {
+  ctx.save(); ctx.globalAlpha = done ? 0.3 : 1;
+  if (k === 'save') flameIcon(x, y, true);
+  else if (k === 'letter') { ctx.fillStyle = '#f6ead0'; ctx.fillRect(x - 8, y - 6, 16, 12); ctx.strokeStyle = '#b08a58'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - 8, y - 6); ctx.lineTo(x, y + 1); ctx.lineTo(x + 8, y - 6); ctx.stroke(); }
+  else if (k === 'relic') { ctx.fillStyle = '#7fe0ff'; ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 7, y); ctx.lineTo(x, y + 9); ctx.lineTo(x - 7, y); ctx.closePath(); ctx.fill(); }
+  else if (k === 'heart') { ctx.fillStyle = '#ff6a4a'; ctx.beginPath(); ctx.moveTo(x, y + 7); ctx.bezierCurveTo(x - 11, y - 2, x - 5, y - 10, x, y - 3); ctx.bezierCurveTo(x + 5, y - 10, x + 11, y - 2, x, y + 7); ctx.fill(); }
+  else if (k === 'boss') { ctx.fillStyle = '#bfe8ff'; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fill(); ctx.strokeStyle = '#2c3f66'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 6); ctx.moveTo(x, y); ctx.lineTo(x + 4, y + 2); ctx.stroke(); }
+  ctx.restore();
+}
 function drawPause() {
   ctx.fillStyle = 'rgba(5,5,12,.82)'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 30px Georgia,serif'; ctx.fillText('Pausa', W / 2, 44);
-  ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('Mapa (lugares visitados; chama = lareira para salvar)', W / 2, 66);
-  drawMap(W / 2 - (4 * 120 + 3 * 26) / 2, 80);
-  ctx.textAlign = 'center'; ctx.font = 'bold 15px system-ui,sans-serif'; ctx.fillStyle = '#ffe9b0';
-  ctx.fillText('Cartas da Lume encontradas: ' + lettersFound() + ' de 4', W / 2, 336);
-  drawMenu(pauseItems(), 382);
+  ctx.textAlign = 'center'; ctx.font = 'bold 16px system-ui,sans-serif'; ctx.fillStyle = '#ffe9b0';
+  ctx.fillText('Cartas da Lume: ' + lettersFound() + ' de 4   ·   Vida máxima: ' + save.maxHp + '   ·   Dificuldade: ' + D().name, W / 2, 82);
+  ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.fillText(padOn ? 'Touchpad ou Share abre o mapa a qualquer hora' : touchOn ? 'O botão Mapa, no canto de cima, abre o mapa a qualquer hora' : 'A tecla M abre o mapa a qualquer hora', W / 2, 106);
+  drawMenu(pauseItems(), 170);
 }
 function drawDead() {
   ctx.fillStyle = `rgba(0,0,0,${Math.min(0.75, deadT / 50)})`; ctx.fillRect(0, 0, W, H);
@@ -1566,11 +1929,11 @@ function drawEnding() {
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 44px Georgia,serif'; ctx.fillText('Vélia voltou a andar', W / 2, 110);
   ctx.font = '19px system-ui,sans-serif'; ctx.fillStyle = '#f7e9d8';
   const nL = lettersFound();
-  const lines = ['Os moradores acordaram, as ruas derreteram e o grande relógio voltou a contar as horas.',
-    'Tibério aprendeu que o tempo que passa leva coisas, mas também traz gente de volta.'];
-  if (nL >= 4) lines.push('Poucos dias depois, uma lanterna apareceu na estrada das montanhas. Era Lume, voltando para casa, guiada pela luz do relógio.');
-  else lines.push('Dizem que ainda há cartas perdidas em Vélia... (você achou ' + nL + ' de 4). Ache todas para ver o final completo.');
-  lines.push('E Brasa, a pequena faísca, virou a chama que aquece a cidade.');
+  const lines = ['Brasa entrou no Coração do Relógio e saiu dele inteira. Agora o relógio tem um pedaço dela, e ela um pedaço dele.',
+    'Tibério aprendeu que proteger alguém não é prender o tempo.'];
+  if (nL >= 4) lines.push('E Lume voltou para casa. Tibério foi o primeiro a correr até o portão.');
+  else lines.push('Ainda há cartas perdidas em Vélia (você achou ' + nL + ' de 4). Ache todas para ver o final completo.');
+  lines.push('Aparências liberadas: ' + skinData.u.length + ' de ' + SKINS.length + '. Troque em Pausa > Aparência.');
   let y = 160;
   for (const l of lines) for (const w of wrap(l, 760)) { ctx.fillText(w, W / 2, y); y += 28; }
   ctx.font = 'bold 22px system-ui,sans-serif'; ctx.fillStyle = '#ffcf8a';
@@ -1579,9 +1942,24 @@ function drawEnding() {
   ctx.font = 'bold 26px Georgia,serif'; ctx.fillStyle = '#fff'; ctx.fillText('Obrigado por jogar!', W / 2, y + 112);
   if (endT > 90) { ctx.font = '16px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(padOn ? 'X para voltar ao menu' : touchOn ? 'Toque para voltar ao menu' : 'Enter para voltar ao menu', W / 2, H - 30); }
 }
+function drawMargins() {
+  ctx.setTransform(baseScale, 0, 0, cv.height / H, 0, 0);
+  if (offX > 0) {
+    const th = (P && room && !['title', 'padtest', 'padcfg', 'ending', 'cutscene', 'skins'].includes(state)) ? THEMES[room.theme] : { a: '#140d1c', b: '#2a1610' };
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.a); g.addColorStop(1, th.b);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, H);
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, offX, H); ctx.fillRect(offX + W, 0, offX, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    for (let y = 0; y < H; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(offX, y); ctx.moveTo(offX + W, y); ctx.lineTo(VW, y); ctx.stroke(); }
+  }
+  ctx.setTransform(baseScale, 0, 0, cv.height / H, offX * baseScale, 0);
+}
 function render() {
+  drawMargins();
   ctx.save();
   if (state === 'title') { drawTitle(); ctx.restore(); return; }
+  if (state === 'cutscene' && cut) { drawCutscene(); ctx.restore(); return; }
+  if (state === 'skins') { drawSkins(); ctx.restore(); return; }
   if (state === 'padtest' || state === 'padcfg') { drawPadTest(); ctx.restore(); return; }
   if (state === 'ending') { drawEnding(); ctx.restore(); return; }
   if (shake > 0 && state === 'play') ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
@@ -1600,9 +1978,10 @@ function render() {
   if (P) drawHUD();
   if (state === 'dialog') drawDialog();
   else if (state === 'pause') drawPause();
+  else if (state === 'map') drawWorldMap();
   else if (state === 'dead') drawDead();
   ctx.restore();
-  const hideTouch = state === 'title' || state === 'ending' || state === 'padtest' || state === 'padcfg';
+  const hideTouch = state === 'title' || state === 'ending' || state === 'padtest' || state === 'padcfg' || state === 'map' || state === 'cutscene' || state === 'skins';
   if (touchEl.style.visibility !== (hideTouch ? 'hidden' : '')) touchEl.style.visibility = hideTouch ? 'hidden' : '';
   // botão de ímpeto apagado até ganhar a habilidade
   const bD = document.getElementById('bD');
