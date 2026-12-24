@@ -1822,14 +1822,14 @@ function drawTitle() {
   ctx.font = 'italic 24px Georgia,serif'; ctx.fillStyle = '#bfe2ff'; ctx.fillText('e o Relógio de Vélia', cx, 262);
   if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 310); }
   if (menuMode === 'diff') { ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Escolha a dificuldade', cx, 292); }
-  drawMenu(titleItems(), menuMode === 'diff' ? 326 : 330);
-  if (menuMode === 'diff') { const dk = ['easy', 'normal', 'hard'][menuSel]; ctx.font = '14px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.textAlign = 'center'; ctx.fillText(dk ? DIFFS[dk].desc : '', cx, H - 6); }
+  drawMenu(titleItems(), menuMode === 'diff' ? 318 : 330);
+  if (menuMode === 'diff') { const dk = ['easy', 'normal', 'hard'][menuSel]; ctx.font = '14px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.textAlign = 'center'; ctx.fillText(dk ? DIFFS[dk].desc : '', cx, H - 8); }
   ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'center';
   ctx.fillStyle = padInfo ? 'rgba(170,255,200,.8)' : 'rgba(255,255,255,.4)';
   if (menuMode === 'main') ctx.fillText(padInfo ? 'Controle detectado: ' + padInfo.id.slice(0, 50) : 'Nenhum controle detectado. Se ligou um, aperte um botão dele.', cx, H - 46);
   ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.45)';
   ctx.fillStyle = 'rgba(255,255,255,.45)';
-  ctx.fillText(padInfo ? 'Direcional para escolher, X para confirmar' + ((!actx || actx.state !== 'running') ? ' · para ter som, clique uma vez na tela' : '') : touchOn ? 'Toque numa opção' : '↑ ↓ para escolher, Enter para confirmar', cx, H - 22);
+  if (menuMode !== 'diff') ctx.fillText(padInfo ? 'Direcional para escolher, X para confirmar' + ((!actx || actx.state !== 'running') ? ' · para ter som, clique uma vez na tela' : '') : touchOn ? 'Toque numa opção' : '↑ ↓ para escolher, Enter para confirmar', cx, H - 22);
 }
 function drawMap(x0, y0) {
   const cw = 120, ch = 60, gap = 26;
