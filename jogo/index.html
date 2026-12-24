@@ -467,7 +467,7 @@ document.addEventListener('webkitfullscreenchange', () => setTimeout(resize, 150
 if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) enableTouch();
 // Direcional de deslizar: encostou o dedo no lado esquerdo, a base nasce ali e segue o dedo.
 const stickEl = document.getElementById('stick'), knobEl = document.getElementById('knob');
-const stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0, jump: false };
+const stick = { id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
 const btnTouches = new Set(); // dedos que começaram num botão: nunca viram direcional
 let btnDown = new Set();
 function stickR() { return Math.max(36, Math.min(72, Math.min(window.innerWidth, window.innerHeight) * 0.145)); }
@@ -478,7 +478,7 @@ function stickMove(x, y) {
   if (d > R) { stick.ox += dx * (1 - R / d); stick.oy += dy * (1 - R / d); dx *= R / d; dy *= R / d; } // a base vem junto: virar é sempre um movimento curto
   stick.dx = dx / R; stick.dy = dy / R;
 }
-function stickEnd() { stick.id = null; stick.dx = stick.dy = 0; stick.jump = false; }
+function stickEnd() { stick.id = null; stick.dx = stick.dy = 0; }
 function stickDraw() {
   if (!stickEl) return;
   const on = stick.id !== null, R = stickR();
@@ -508,12 +508,10 @@ function onTouches(e) {
     if (on && !btnDown.has(act)) { latch[act] = 1; if (act === 'jump' || act === 'attack') { latch.confirm = 1; latch.atkDir = ''; } }
     th[act] = on ? 1 : 0;
   }
-  // direções: esquerda e direita andam, cima pula e mira para cima, baixo desce mais depressa e mira para baixo
+  // direções: esquerda e direita andam (e dão a direção do pulo), cima olha e mira para cima, baixo desce mais depressa e mira para baixo. Pular é só no botão.
   th.left = stick.dx < -0.28 ? 1 : 0; th.right = stick.dx > 0.28 ? 1 : 0;
-  th.up = stick.dy < -0.5 ? 1 : 0; th.down = stick.dy > 0.5 ? 1 : 0;
-  if (!stick.jump && stick.dy < -0.66) { stick.jump = true; if (state === 'play') latch.jump = 1; }
-  else if (stick.jump && stick.dy > -0.42) stick.jump = false;
-  if (stick.jump) th.jump = 1;
+  const steep = Math.abs(stick.dy) > Math.abs(stick.dx) * 0.7; // a diagonal ainda mira, o dedo só um pouco torto não
+  th.up = steep && stick.dy < -0.45 ? 1 : 0; th.down = steep && stick.dy > 0.45 ? 1 : 0;
   if (stick.id !== null && state === 'play' && P && (th.left || th.right)) tipDone('slide');
   const p = active.has('pause');
   if (p && !pauseTouchDown) latch.pause = 1;
@@ -993,7 +991,7 @@ const byTouch = () => touchOn && !padOn;
 const TIPS = {
   slide: () => 'Deslize o dedo no lado esquerdo da tela para andar',
   walk: () => byTouch() ? 'Deslize o dedo para os lados e segure para andar' : 'Ande com ' + kn('walk'),
-  jump: () => byTouch() ? 'Deslize para cima ou toque em PULAR. Segure para ir mais alto' : 'Pule com ' + kn('jump') + '. Segure para ir mais alto',
+  jump: () => byTouch() ? 'Toque em PULAR. O dedo da esquerda dá a direção do pulo' : 'Pule com ' + kn('jump') + '. Segure para ir mais alto',
   attack: () => 'Ataque com ' + kn('attack') + '. O fogo quebra este gelo',
   warm: () => 'Acerte o gelo do morador para aquecê-lo',
   pogo: () => byTouch() ? 'No ar, deslize para baixo e ataque para quicar no inimigo' : 'No ar, segure ' + kn('down') + ' e ataque para quicar no inimigo',
@@ -1008,7 +1006,7 @@ function updateTips() {
   for (const [x, k] of room.tips || []) if (!save.tips[k] && k !== 'heal' && Math.abs(P.x - x * T) < 130 && (k !== 'spark' || save.abilities.spark)) { tipNow = k; return; }
 }
 function helpPages() {
-  return [{ who: 'Controles', text: byTouch() ? 'Deslize o dedo no lado esquerdo da tela: para os lados anda, para cima pula, para baixo desce mais rápido. Com o dedo para cima ou para baixo, ATACAR mira o golpe.' : 'Andar: ' + kn('walk') + '.  Pular: ' + kn('jump') + '.  Atacar: ' + kn('attack') + '. Segure ' + kn('up') + ' ou ' + kn('down') + ' para mirar o golpe.' },
+  return [{ who: 'Controles', text: byTouch() ? 'Deslize o dedo no lado esquerdo da tela: para os lados anda, para cima olha e mira, para baixo desce mais rápido. PULAR pula na direção do dedo. ATACAR acerta para onde você mira.' : 'Andar: ' + kn('walk') + '.  Pular: ' + kn('jump') + '.  Atacar: ' + kn('attack') + '. Segure ' + kn('up') + ' ou ' + kn('down') + ' para mirar o golpe.' },
     { who: 'Controles', text: 'Cada acerto dá uma brasa. Segure ' + kn('heal') + ' parado para curar.' + (save.abilities.spark ? ' Toque rápido para lançar uma fagulha.' : '') + (save.abilities.dash ? ' Ímpeto: ' + kn('dash') + '.' : '') },
     { who: 'Controles', text: 'Mapa: ' + kn('map') + '. Pausa: ' + kn('pause') + '. As lareiras curam e guardam o ponto de volta.' }];
 }
@@ -2165,6 +2163,7 @@ function drawHazards() {
     }
   }
 }
+let lookK = 0;
 function pose() { // números da animação, iguais para as duas personagens
   const air = !P.onGround, run = !air && Math.abs(P.vx) > 0.6, ph = P.run * 1.9;
   const s = P.squash > 0 ? P.squash / 8 * 0.24 : P.squash < 0 ? P.squash / 7 * 0.2 : 0;
@@ -2172,7 +2171,8 @@ function pose() { // números da animação, iguais para as duas personagens
   if (run) { l1 = Math.sin(ph) * 6; l2 = -l1; u1 = Math.max(0, Math.cos(ph)) * 4; u2 = Math.max(0, -Math.cos(ph)) * 4; bob = -Math.abs(Math.sin(ph)) * 2; }
   else if (air) { if (P.vy < 0) { l1 = 3; l2 = -3; u1 = 4; u2 = 1; } else { l1 = 5; l2 = -4; u1 = 1; u2 = 3; } }
   else bob = Math.sin(frameN * 0.06) * 0.7;
-  return { air, run, sx: 1 + s, sy: 1 - s, l1, l2, u1, u2, bob, blink: frameN % 210 < 6, tilt: P.dashT > 0 ? 0.32 : run ? 0.07 : 0 };
+  lookK += ((held('up') && state === 'play' && P.healT <= 0 ? 1 : 0) - lookK) * 0.35; if (lookK < 0.02) lookK = 0;
+  return { look: lookK, air, run, sx: 1 + s, sy: 1 - s, l1, l2, u1, u2, bob, blink: frameN % 210 < 6, tilt: P.dashT > 0 ? 0.32 : run ? 0.07 : 0 };
 }
 function drawPlayer() {
   if (!P) return;
@@ -2193,8 +2193,9 @@ function legs(q, col, y, h) {
 }
 function flamePath(x, y, w, h, lean) { ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * 1.25 - lean * 0.1, y - h * 0.5, x + lean, y - h); ctx.quadraticCurveTo(x + w * 1.25 - lean * 0.1, y - h * 0.5, x + w, y); ctx.closePath(); ctx.fill(); }
 // daqui para baixo tudo olha para a direita; quem espelha é o drawPlayer
+function headUp(q, y) { const k = q.look || 0; if (k) { ctx.translate(0, y); ctx.rotate(-0.5 * k); ctx.translate(0, -y); } } // cabeça virada para cima
 function bodyBrasa(SK, q) {
-  const b = q.bob, atk = P.atkT > 0 ? P.atkT / 12 : 0, v = Math.abs(P.vx), fl = Math.sin(frameN * 0.35) * 2 + Math.sin(frameN * 0.9);
+  const lk = q.look || 0, b = q.bob, atk = P.atkT > 0 ? P.atkT / 12 : 0, v = Math.abs(P.vx), fl = Math.sin(frameN * 0.35) * 2 + Math.sin(frameN * 0.9);
   legs(q, '#1c1210', -7, 7);
   // capa balançando
   const back = -9 - v * 1.6 - (P.dashT > 0 ? 9 : 0), lift = q.air ? Math.max(-9, Math.min(9, -P.vy)) * -0.9 : 0;
@@ -2202,10 +2203,11 @@ function bodyBrasa(SK, q) {
   ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fillRect(-2, -15 + b, 7, 9);
   // braço
   ctx.strokeStyle = SK.head; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(3, -13 + b);
-  if (atk > 0) { if (P.atkDir === 'up') ctx.lineTo(7, -26 + b); else if (P.atkDir === 'down') ctx.lineTo(7, -2); else ctx.lineTo(14, -13 + b); } else if (P.healT > 0) ctx.lineTo(8, -17 + b); else ctx.lineTo(6 - q.l1 * 0.7, -6 + b); ctx.stroke();
+  if (atk > 0) { if (P.atkDir === 'up') ctx.lineTo(7, -26 + b); else if (P.atkDir === 'down') ctx.lineTo(7, -2); else ctx.lineTo(14, -13 + b); } else if (P.healT > 0) ctx.lineTo(8, -17 + b); else ctx.lineTo(6 - q.l1 * 0.7 + 5 * lk, -6 + b - 13 * lk); ctx.stroke();
+  ctx.save(); headUp(q, -20 + b);
   // cabeça
   ctx.fillStyle = SK.head; ctx.beginPath(); ctx.arc(0, -20 + b, 8.5, 0, 7); ctx.fill();
-  ctx.fillStyle = '#fff6e0'; if (q.blink) { ctx.fillRect(1, -19 + b, 3, 1.5); ctx.fillRect(6, -19 + b, 2, 1.5); } else { ctx.fillRect(1, -22 + b, 3, 5); ctx.fillRect(6, -22 + b, 2, 5); }
+  ctx.fillStyle = '#fff6e0'; if (q.blink) { ctx.fillRect(1, -19 + b, 3, 1.5); ctx.fillRect(6, -19 + b, 2, 1.5); } else { ctx.fillRect(1, -22 + b - 3 * lk, 3, 5); ctx.fillRect(6, -22 + b - 3 * lk, 2, 5); }
   // chama
   const grow = lettersFound() * 1.5, heal = Math.min(1, P.healT / D().healTime); let h = 17 + grow + heal * 10, w = 6.5, lean = -v * 1.7 + fl;
   if (q.air) h += Math.max(-5, Math.min(6, P.vy * 0.8)); if (P.dashT > 0) lean -= 12;
@@ -2213,21 +2215,24 @@ function bodyBrasa(SK, q) {
   glow(lean * 0.5, -32 + b, 26 + atk * 18, SK.glow, 0.35 + atk * 0.35);
   [[1, 0], [0.7, 1], [0.44, 2]].forEach(([k, i]) => { ctx.fillStyle = SK.flame[i]; flamePath(0, -25 + b, w * k, h * k, lean * k); });
   if (atk > 0.4 || heal > 0.5) { ctx.fillStyle = SK.flame[3]; flamePath(0, -25 + b, w * 0.24, h * 0.26, lean * 0.24); }
+  ctx.restore();
 }
 function bodyLume(SK, q) {
-  const b = q.bob, atk = P.atkT > 0 ? P.atkT / 12 : 0, v = Math.abs(P.vx);
+  const lk = q.look || 0, b = q.bob, atk = P.atkT > 0 ? P.atkT / 12 : 0, v = Math.abs(P.vx);
   legs(q, '#3b2a22', -8, 8);
   // cachecol na cor da chama escolhida
   ctx.fillStyle = SK.flame[0]; const sway = Math.sin(frameN * 0.2) * 2 - (q.air ? P.vy * 1.1 : 0); ctx.beginPath(); ctx.moveTo(-2, -19 + b); ctx.quadraticCurveTo(-10 - v, -21 + sway * 0.4, -14 - v * 2.4, -16 + sway); ctx.lineTo(-13 - v * 2.2, -12 + sway); ctx.quadraticCurveTo(-8 - v, -16 + sway * 0.4, -1, -15 + b); ctx.fill();
   // casaco
   ctx.fillStyle = '#8a4432'; ctx.beginPath(); ctx.moveTo(-5, -18 + b); ctx.lineTo(5, -18 + b); ctx.lineTo(9, -5); ctx.lineTo(-9 - v * 0.5, -5); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#5e2c20'; ctx.fillRect(-8, -7, 16, 2); ctx.fillStyle = '#e8c070'; ctx.fillRect(2, -14 + b, 2, 2); ctx.fillRect(3, -10 + b, 2, 2);
   // cabeça e cabelo
+  ctx.save(); headUp(q, -21 + b);
   ctx.fillStyle = '#4a2a1c'; ctx.beginPath(); ctx.arc(-1, -24 + b, 8.5, 0, 7); ctx.fill(); ctx.fillRect(-9, -24 + b, 6, 8);
   ctx.fillStyle = '#f0c8a0'; ctx.beginPath(); ctx.arc(1.5, -23 + b, 6.5, 0, 7); ctx.fill(); ctx.fillStyle = '#4a2a1c'; ctx.beginPath(); ctx.arc(0, -26 + b, 7.5, Math.PI, 0.1); ctx.fill();
-  ctx.fillStyle = '#2a1a14'; if (q.blink) { ctx.fillRect(2, -22 + b, 2, 1); ctx.fillRect(6, -22 + b, 1.5, 1); } else { ctx.fillRect(2, -24 + b, 2, 4); ctx.fillRect(6, -24 + b, 1.5, 4); }
+  ctx.fillStyle = '#2a1a14'; if (q.blink) { ctx.fillRect(2, -22 + b, 2, 1); ctx.fillRect(6, -22 + b, 1.5, 1); } else { ctx.fillRect(2, -24 + b - 2 * lk, 2, 4); ctx.fillRect(6, -24 + b - 2 * lk, 1.5, 4); }
+  ctx.restore();
   ctx.fillStyle = SK.flame[1]; ctx.fillRect(-5, -19 + b, 11, 4);
   // lanterna: no alto quando plana, à frente quando ataca
-  let lx = 11, ly = -12 + b; if (P.glide) { lx = 3; ly = -44; } else if (atk > 0) { const a = (P.atkDir === 'up' ? -Math.PI / 2 : P.atkDir === 'down' ? Math.PI / 2 : 0) + (1 - atk) * 1.6 - 0.8; lx = 4 + Math.cos(a) * 20; ly = -14 + Math.sin(a) * 20; } else if (P.healT > 0) { lx = 8; ly = -20; } else ly += Math.sin(P.run * 1.9) * 1.5;
+  let lx = 11, ly = -12 + b; if (P.glide) { lx = 3; ly = -44; } else if (atk > 0) { const a = (P.atkDir === 'up' ? -Math.PI / 2 : P.atkDir === 'down' ? Math.PI / 2 : 0) + (1 - atk) * 1.6 - 0.8; lx = 4 + Math.cos(a) * 20; ly = -14 + Math.sin(a) * 20; } else if (P.healT > 0) { lx = 8; ly = -20; } else ly += Math.sin(P.run * 1.9) * 1.5 - 20 * lk;
   ctx.strokeStyle = '#8a4432'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(3, -14 + b); ctx.lineTo(lx * 0.8, ly - 3); ctx.stroke();
   glow(lx, ly + 4, 34 + atk * 14, SK.glow, 0.55); ctx.fillStyle = '#7d6648'; ctx.fillRect(lx - 5, ly - 4, 10, 2); ctx.fillRect(lx - 5, ly + 8, 10, 2); ctx.fillStyle = '#fff0c0'; ctx.fillRect(lx - 4, ly - 2, 8, 10); ctx.fillStyle = SK.flame[1]; flamePath(lx, ly + 8, 2.8, 9 + Math.sin(frameN * 0.3), 0);
 }
@@ -2506,7 +2511,7 @@ function render() {
 
 // ====== Versão nova ======
 // O navegador pode guardar uma cópia antiga. O jogo pergunta qual é a versão publicada e se troca sozinho no menu.
-const VERSION = '6.3';
+const VERSION = '6.4';
 let newVersion = '', verT = 0, verTold = false;
 function checkVersion() {
   if (typeof window.fetch !== 'function' || Date.now() - verT < 60000) return;
@@ -2548,7 +2553,7 @@ window.__brasa = {
   get roomId() { return roomId; }, get enemies() { return enemies; }, set enemies(v) { enemies = v; },
   get boss() { return boss; }, get hazards() { return hazards; }, get objs() { return objs; }, get dlg() { return dlg; },
   get lastSafe() { return lastSafe; }, get grid() { return grid; },
-  kb, latch, ROOMS, T, W, H, SONGS, songNotes, cam, SOLID, CITLINES,
+  touchHeld: k => !!th[k], kb, latch, ROOMS, T, W, H, SONGS, songNotes, cam, SOLID, CITLINES,
   get who() { return who; }, set who(v) { who = v; charData.sel = v; }, get plats() { return plats; }, get shots() { return shots; }, set boss(v) { boss = v; },
   get roomT() { return roomT; }, set roomT(v) { roomT = v; }, get stopT() { return stopT; }, set stopT(v) { stopT = v; }, get tipNow() { return tipNow; }, get chars() { return charData; }, get MW() { return MW; }, get MH() { return MH; }, get trCool() { return trCool; }, set trCool(v) { trCool = v; },
   solid, setBossIntro(v) { bossIntroSeen = v; }, openHelp() { showDialog(helpPages(), null); },
