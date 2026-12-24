@@ -262,11 +262,51 @@ let padCustom = {};
 try { const v = JSON.parse(localStorage.getItem(PADKEY) || '{}'); padCustom = v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { padCustom = {}; }
 function validMap(m) { return m && typeof m === 'object' && ['jump', 'attack', 'dash', 'pause'].every(k => Array.isArray(m[k]) && m[k].every(n => Number.isInteger(n))); }
 let padInfo = null, padRawPrev = [], padHatAxis = -1, padSeenId = '';
+// Com mais de um controle ligado (ou um virtual parado), vale o que foi mexido por último
+let padSeen = {}, padAll = [], hidPad = null, hidDev = null, hidMsg = '';
+function padSig(x) { return x.buttons.map(b => (b && (b.pressed || b.value > 0.5)) ? 1 : 0).join('') + '|' + Array.from(x.axes || []).slice(0, 10).map(v => Math.round((v || 0) * 3)).join(','); }
 function pickPad() {
   let pads = [];
   try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()) : []; } catch (e) { pads = []; }
-  const live = pads.filter(x => x && x.connected !== false && x.buttons && x.buttons.length);
-  return live.find(x => x.mapping === 'standard') || live.find(x => /054c|sony|wireless controller|dualshock/i.test(x.id || '')) || live[0] || null;
+  let live = pads.filter(x => x && x.connected !== false && x.buttons && x.buttons.length);
+  if (hidPad) live = [hidPad, ...live.filter(x => !/054c|sony|wireless controller|dualshock|playstation|dualsense/i.test(x.id || ''))];
+  const was = padSeen; padSeen = {};
+  for (const x of live) { const k = x.index + ':' + x.id, sig = padSig(x), o = was[k]; padSeen[k] = { sig, t: o ? (o.sig !== sig ? frameN + 1 : o.t) : 0 }; }
+  const score = x => padSeen[x.index + ':' + x.id].t;
+  const sony = x => /054c|sony|wireless controller|dualshock|playstation|dualsense/i.test(x.id || '');
+  const best = live.slice().sort((a, b) => score(b) - score(a) || (b.mapping === 'standard') - (a.mapping === 'standard') || sony(b) - sony(a))[0] || null;
+  padAll = live.map(x => ({ id: x.id || 'Controle', on: x === best, moved: score(x) > 0 }));
+  return best;
+}
+// Caminho direto (WebHID, só no Chrome e no Edge): lê o controle da Sony sem passar pelo sistema de jogos do navegador
+const HID5 = [0x0ce6, 0x0df2];
+function onHid(e) {
+  const d = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength), v5 = HID5.includes(e.device.productId);
+  let o = -1, long = false;
+  if (e.reportId === 0x01) { o = 0; long = d.length > 20; } else if (e.reportId === 0x11 && !v5) { o = 2; long = true; } else if (e.reportId === 0x31 && v5) { o = 1; long = true; }
+  if (o < 0 || d.length < o + 9) return;
+  const bi = v5 && long ? o + 7 : o + 4, tl = v5 && long ? o + 4 : o + 7, b1 = d[bi], b2 = d[bi + 1], b3 = d[bi + 2], h = b1 & 15, ax = v => { const n = (v - 127.5) / 127.5; return Math.abs(n) < 0.12 ? 0 : n; };
+  const bt = [b1 & 32, b1 & 64, b1 & 16, b1 & 128, b2 & 1, b2 & 2, b2 & 4 || d[tl] > 60, b2 & 8 || d[tl + 1] > 60, b2 & 16, b2 & 32, b2 & 64, b2 & 128,
+    h === 0 || h === 1 || h === 7, h >= 3 && h <= 5, h >= 5 && h <= 7, h >= 1 && h <= 3, b3 & 1, b3 & 2];
+  hidPad = { index: 'hid', id: (e.device.productName || 'Controle') + ' (conexão direta)', mapping: 'standard', connected: true, axes: [ax(d[o]), ax(d[o + 1]), ax(d[o + 2]), ax(d[o + 3])], buttons: bt.map(v => ({ pressed: !!v, value: v ? 1 : 0 })) };
+  hidMsg = '';
+}
+async function openHid(list) {
+  for (const d of list) {
+    if (!d || d.vendorId !== 0x054c) { if (d) hidMsg = 'Esse aparelho não é um controle da Sony.'; continue; }
+    try { if (!d.opened) await d.open(); d.removeEventListener('inputreport', onHid); d.addEventListener('inputreport', onHid); hidDev = d; hidMsg = 'Controle aberto. Aperte um botão dele.'; return true; }
+    catch (e) { hidMsg = 'O Mac não liberou o controle. Feche o Steam por completo e tente de novo.'; }
+  }
+  return false;
+}
+function askHid() {
+  try {
+    navigator.hid.requestDevice({ filters: [{ vendorId: 0x054c }] }).then(l => { if (!l.length) hidMsg = 'Nenhum controle escolhido. Se a lista veio vazia, o Mac não está vendo o controle: troque o cabo.'; else openHid(l); })
+      .catch(() => { hidMsg = 'O navegador não abriu a lista. Clique de novo no botão com o mouse.'; });
+  } catch (e) { hidMsg = 'Este navegador não tem conexão direta. Use o Chrome.'; }
+}
+if (navigator.hid) { // reabre sozinho o controle que já foi autorizado
+  try { navigator.hid.getDevices().then(openHid).catch(() => { }); navigator.hid.addEventListener('disconnect', e => { if (e.device === hidDev) { hidPad = null; hidDev = null; } }); navigator.hid.addEventListener('connect', e => { if (!hidDev) openHid([e.device]); }); } catch (e) { }
 }
 function hatDir(v) {
   // direcional que chega como um eixo só ("hat"): -1 = cima, e a cada 2/7 gira 45° no sentido horário; fora de [-1,1] = solto
@@ -276,7 +316,7 @@ function hatDir(v) {
 }
 function pollPad() {
   const pad = pickPad();
-  if (!pad) { for (const k in gp) gp[k] = 0; padInfo = null; padPrev = {}; padHatAxis = -1; padSeenId = ''; return; }
+  if (!pad) { padOn = false; for (const k in gp) gp[k] = 0; padInfo = null; padPrev = {}; padHatAxis = -1; padSeenId = ''; return; }
   if (pad.id !== padSeenId) padHatAxis = -1;
   padOn = true;
   const kind = padKind(pad);
@@ -443,6 +483,7 @@ function takeInput() {
 
 // ====== Som ======
 let actx = null, soundOn = true;
+try { soundOn = localStorage.getItem('brasa_som') !== 'off'; } catch (e) { }
 function initAudio() {
   try {
     if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); }
@@ -1359,19 +1400,27 @@ function stepPause(inp) {
   if (it.k === 'go') { state = 'play'; for (const k in latch) latch[k] = 0; }
   else if (it.k === 'map') openMap('pause');
   else if (it.k === 'skin') { state = 'skins'; menuSel = Math.max(0, SKINS.indexOf(curSkin())); }
-  else if (it.k === 'snd') { soundOn = !soundOn; sfx(660, 0.08, 'triangle', 0.04); }
+  else if (it.k === 'snd') { soundOn = !soundOn; try { localStorage.setItem('brasa_som', soundOn ? 'on' : 'off'); } catch (e) { } sfx(660, 0.08, 'triangle', 0.04); }
   else if (it.k === 'menu') { writeSave(); state = 'title'; menuMode = 'main'; menuSel = hasSave() ? 1 : 0; }
 }
 
 // ====== Tela de teste do controle ======
 let padCfg = null;
 const CFG_STEPS = [['jump', 'PULAR', 'X'], ['attack', 'ATACAR', 'quadrado'], ['dash', 'ÍMPETO', 'bolinha'], ['heal', 'CURAR', 'triângulo'], ['map', 'MAPA', 'touchpad ou Share'], ['pause', 'PAUSA', 'Options']];
-function padTestItems() { return [{ k: 'cfg', t: 'Configurar botões', off: !padInfo }, { k: 'reset', t: 'Voltar ao padrão', off: !(padInfo && padCustom[padInfo.id]) }, { k: 'back', t: 'Voltar' }]; }
+function padTestItems() {
+  const it = [];
+  if (padInfo) it.push({ k: 'cfg', t: 'Configurar botões' });
+  if (padInfo && padCustom[padInfo.id]) it.push({ k: 'reset', t: 'Voltar ao padrão' });
+  else if (navigator.hid && !hidPad) it.push({ k: 'hid', t: 'Conectar controle direto' });
+  it.push({ k: 'back', t: 'Voltar' });
+  return it;
+}
 function stepPadTest(inp) {
   if (inp.pause) { state = 'title'; menuSel = 0; return; }
   const it = menuNav(inp, padTestItems());
   if (!it || it.off) return;
   if (it.k === 'back') { state = 'title'; menuSel = 0; }
+  else if (it.k === 'hid') askHid();
   else if (it.k === 'cfg') { padCfg = { i: 0, map: { jump: [], attack: [], dash: [], heal: [], map: [], pause: [] }, wait: 20 }; state = 'padcfg'; }
   else if (it.k === 'reset') { delete padCustom[padInfo.id]; try { localStorage.setItem(PADKEY, JSON.stringify(padCustom)); } catch (e) { } toast = { text: 'Botões do controle voltaram ao padrão.', t: 140 }; }
 }
@@ -1401,15 +1450,18 @@ function drawPadTest() {
   ctx.font = '16px system-ui,sans-serif';
   if (!padInfo) {
     ctx.fillStyle = '#ffd0a0';
-    ctx.fillText('Nenhum controle detectado.', W / 2, 100);
-    ctx.fillStyle = '#f3e6d6';
-    ['Conecte o controle e aperte qualquer botão dele com esta página aberta.',
-     'Se nada aparecer: use o Google Chrome, troque o cabo (alguns cabos só carregam)',
-     'e confira se o Mac reconhece o controle no "Informações do Sistema" > USB.'].forEach((l, i) => ctx.fillText(l, W / 2, 132 + i * 24));
+    ctx.fillText('O navegador ainda não recebeu nenhum controle.', W / 2, 86);
+    ctx.fillStyle = '#f3e6d6'; ctx.font = '15px system-ui,sans-serif';
+    ['1. Clique nesta página e aperte um botão do controle.',
+     '2. Feche o Steam por completo (menu Steam > Sair). Ele pode prender o controle.',
+     navigator.hid ? '3. Clique com o mouse em "Conectar controle direto" e escolha Wireless Controller.' : '3. Abra o jogo no Google Chrome: nele há uma conexão direta com o controle.',
+     '4. Tente outro cabo USB (alguns só carregam) ou o Bluetooth: segure SHARE + PS até a luz piscar.',
+     '5. No Mac, em Privacidade > Monitoramento de Entrada, deixe o navegador ligado e abra-o de novo.',
+     '6. Se nada mudar, teste no Firefox.'].forEach((l, i) => ctx.fillText(l, W / 2, 120 + i * 27));
   } else {
     const kindTxt = { standard: 'padrão', ps4raw: 'fora do padrão (lido como PlayStation 4)', generic: 'fora do padrão (genérico)', custom: 'personalizado por você' }[padInfo.kind];
     ctx.fillStyle = '#bfe2ff'; ctx.fillText('Detectado: ' + padInfo.id.slice(0, 70), W / 2, 84);
-    ctx.fillStyle = '#ffe9b0'; ctx.fillText('Mapeamento: ' + kindTxt, W / 2, 106);
+    ctx.fillStyle = '#ffe9b0'; ctx.fillText('Mapeamento: ' + kindTxt + (padAll.length > 1 ? '   ·   ' + padAll.length + ' controles ligados: vale o último que você mexeu' : ''), W / 2, 106);
     // botões crus
     const n = padInfo.raw.length, per = Math.min(n, 18), bw = 40, x0 = W / 2 - per * bw / 2;
     ctx.font = 'bold 13px system-ui,sans-serif';
@@ -1446,7 +1498,9 @@ function drawPadTest() {
     ctx.fillText('(no PlayStation: ' + st[2] + ')  ·  Esc ou toque na tela para cancelar', W / 2, 400);
     menuRects = [];
   } else {
-    drawMenu(padTestItems(), 388);
+    if (hidMsg) { ctx.font = 'bold 15px system-ui,sans-serif'; ctx.fillStyle = '#ffd36a'; ctx.textAlign = 'center'; ctx.fillText(hidMsg, W / 2, 334); }
+    if (padAll.length > 1) { ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.textAlign = 'center'; ctx.fillText('Vistos: ' + padAll.map(x => (x.on ? '▶ ' : '') + x.id.slice(0, 34)).join('   |   ').slice(0, 130), W / 2, 316); }
+    drawMenu(padTestItems(), 404);
     ctx.font = '13px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'center';
     ctx.fillText('No controle: direcional escolhe, segure X para confirmar, Options volta. No notebook: setas, Enter e Esc.', W / 2, 360);
   }
@@ -1821,7 +1875,7 @@ function drawTitle() {
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 64px Georgia,serif'; ctx.fillText('BRASA', cx, 228);
   ctx.font = 'italic 24px Georgia,serif'; ctx.fillStyle = '#bfe2ff'; ctx.fillText('e o Relógio de Vélia', cx, 262);
   if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 290); }
-  if (menuMode === 'diff') { ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Escolha a dificuldade', cx, 292); }
+  if (menuMode === 'diff') { ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Escolha a dificuldade', cx, 284); }
   drawMenu(titleItems(), menuMode === 'diff' ? 318 : 330);
   if (menuMode === 'diff') { const dk = ['easy', 'normal', 'hard'][menuSel]; ctx.font = '14px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.textAlign = 'center'; ctx.fillText(dk ? DIFFS[dk].desc : '', cx, H - 8); }
   ctx.font = '13px system-ui,sans-serif'; ctx.textAlign = 'center';
@@ -1955,6 +2009,7 @@ function drawMargins() {
   ctx.setTransform(baseScale, 0, 0, cv.height / H, offX * baseScale, 0);
 }
 function render() {
+  { const v = state === 'play' ? '' : 'hidden'; if (touchEl.style.visibility !== v) touchEl.style.visibility = v; }
   drawMargins();
   ctx.save();
   if (state === 'title') { drawTitle(); ctx.restore(); return; }
@@ -1981,8 +2036,6 @@ function render() {
   else if (state === 'map') drawWorldMap();
   else if (state === 'dead') drawDead();
   ctx.restore();
-  const hideTouch = state === 'title' || state === 'ending' || state === 'padtest' || state === 'padcfg' || state === 'map' || state === 'cutscene' || state === 'skins';
-  if (touchEl.style.visibility !== (hideTouch ? 'hidden' : '')) touchEl.style.visibility = hideTouch ? 'hidden' : '';
   // botão de ímpeto apagado até ganhar a habilidade
   const bD = document.getElementById('bD');
   const want = !save.abilities.dash;
