@@ -1321,7 +1321,7 @@ function updateObjects() {
       burst(o.x + 10, o.y + 10, 40, ABIL[o.ab].color, 4, 50); sfx(523, 0.15, 'triangle', 0.05); setTimeout(() => sfx(784, 0.3, 'triangle', 0.05), 140);
       const me = CHARS[who].name;
       const txt = o.ab === 'dash'
-        ? [{ who: '', text: 'ÍMPETO! Aperte ' + kn('dash') + ' para disparar para a frente, no chão ou no ar. Enquanto ele dura, nenhum golpe te acerta.' }, { who: me, text: 'Agora dá para cruzar o abismo de espinhos da galeria. E tem uma saída aqui ao lado.' }]
+        ? [{ who: '', text: 'ÍMPETO! Aperte ' + kn('dash') + ' para disparar para a frente, no chão ou no ar. Enquanto ele dura, nenhum golpe te acerta.' }, { who: me, text: 'Agora dá para cruzar o abismo de espinhos da galeria.' }]
         : o.ab === 'double' ? [{ who: '', text: 'SALTO DO SINO! Pule de novo enquanto estiver no ar.' }, { who: me, text: 'Os telhados, lá nas Ruas Congeladas. Agora eu alcanço.' }]
         : [{ who: '', text: 'FAGULHA! Um toque rápido em ' + kn('heal') + ' lança fogo longe e gasta 1 brasa. Segurar continua curando.' }, { who: me, text: 'Isto passa até por grades. Deve acender os candeeiros dos telhados.' }];
       showDialog(txt, null);
