@@ -171,24 +171,49 @@ function renderCams(r) {
 
 // ---------- METAR e TAF ----------
 const MIN = window.MINIMA || {};
+// só a parte observada: sem tendência (TEMPO, BECMG) nem RMK. null = o METAR não traz o dado
 function parseWx(raw) {
-  let vis = 9999, ceil = 99999;
-  if (/\bCAVOK\b/.test(raw)) return { vis, ceil };
-  const v = raw.match(/\s(\d{4})(?:NDV)?\s/); if (v) vis = +v[1];
-  const re = /\b(BKN|OVC|VV)(\d{3})/g; let m; while ((m = re.exec(raw))) ceil = Math.min(ceil, +m[2] * 100);
-  return { vis, ceil };
+  const t = ' ' + String(raw || '').split(/\s(?:TEMPO|BECMG|NOSIG|RMK)\b/)[0].replace(/=/g, ' ') + ' ';
+  const al = [];
+  if (/\s(?:\+|-|VC)?TS[A-Z]*\s/.test(t)) al.push('trovoada');
+  if (/\s[+-]?(?:SQ|FC)\s/.test(t)) al.push('tempestade ou funil');
+  if (/(?:\d{3}|\/{3})CB\s/.test(t)) al.push('CB');
+  const g = t.match(/\d{2,3}G(\d{2,3})KT/); if (g && +g[1] >= 25) al.push('rajada de ' + +g[1] + ' kt');
+  if (/\sNIL\s/.test(t)) return { vis: null, ceil: null, al };
+  if (/\sCAVOK\s/.test(t)) return { vis: 9999, ceil: 99999, al };
+  const v = t.match(/\s(\d{4})(?:NDV)?\s/), vis = v ? +v[1] : null;
+  let ceil = 99999, m; const re = /\s(?:BKN|OVC|VV)(\d{3})/g; while ((m = re.exec(t))) ceil = Math.min(ceil, +m[1] * 100);
+  // nuvem sem altura (OVC///, //////) ou nenhum grupo de nuvem: teto desconhecido, a não ser que outro grupo já dê um teto
+  if (ceil === 99999 && (/\s(?:BKN|OVC|VV|\/{3})\/{3}/.test(t) || !/\s(?:FEW|SCT)\d{3}|\s(?:NSC|NCD|SKC|CLR)\s/.test(t))) ceil = null;
+  return { vis, ceil, al };
 }
-// verde: dentro do mínimo VFR; amarelo: abaixo do VFR mas acima do mínimo IFR; vermelho: abaixo do mínimo IFR (ou do VFR, onde não há IFR)
-function wxState(id, raw) {
-  const m = MIN[id] || { vfr: { c: 1500, v: 5000, src: 'ICA 100-12 (padrão)' }, ifr: null };
-  const { vis, ceil } = parseWx(raw);
-  const ok = (x) => x && ceil >= x.c && vis >= x.v;
-  if (ok(m.vfr)) return { cls: 'ok', txt: 'VFR', m };
-  if (m.ifr && ok(m.ifr)) return { cls: 'ifr', txt: 'Só IFR', m };
-  return { cls: 'closed', txt: m.ifr ? 'Fechado (abaixo do mínimo IFR)' : 'Fechado (abaixo do mínimo VFR; sem procedimento IFR)', m };
+// rota de helicóptero do site (REH)? num GPX aberto não dá para saber: vale o mínimo maior
+const isHeli = () => kind === 'heli' && !!cur && !cur.file;
+const OLD_WX = 90; // minutos: acima disso o METAR não ganha cor
+// verde: dentro do mínimo VFR; amarelo: abaixo do VFR mas acima do mínimo IFR; vermelho: abaixo do mínimo IFR (ou do VFR, onde não há IFR);
+// laranja: dentro do VFR, mas com trovoada, CB ou rajada forte; cinza: METAR velho ou sem o dado
+function wxState(id, raw, age) {
+  const base = MIN[id] || { vfr: { c: 1500, v: 5000, src: 'ICA 100-12 (padrão)' }, ifr: null };
+  const m = base.heli && isHeli() ? Object.assign({}, base, { vfr: base.heli }) : base;
+  const { vis, ceil, al } = parseWx(raw), more = al.length ? ' · ' + al.join(', ') : '';
+  if (age == null || age > OLD_WX) return { cls: 'nd', txt: age == null ? 'Sem hora: não usar' : 'METAR velho: não usar', m };
+  const below = x => (ceil != null && ceil < x.c) || (vis != null && vis < x.v), full = vis != null && ceil != null;
+  if (!below(m.vfr)) {
+    if (!full) return { cls: 'nd', txt: (vis == null && ceil == null ? 'Sem dados de teto e visibilidade' : vis == null ? 'Sem dado de visibilidade' : 'Sem dado de teto') + more, m };
+    return al.length ? { cls: 'al', txt: 'Atenção' + more, m } : { cls: 'ok', txt: 'VFR', m };
+  }
+  if (m.ifr && !below(m.ifr)) return full ? { cls: 'ifr', txt: 'Só IFR' + more, m } : { cls: 'nd', txt: 'Abaixo do VFR; dados incompletos' + more, m };
+  return { cls: 'closed', txt: (m.ifr ? 'Fechado (abaixo do mínimo IFR)' : m.iac ? 'Abaixo do mínimo VFR' : 'Fechado (abaixo do mínimo VFR; sem procedimento IFR)') + more, m };
 }
 const minTxt = m => `Mínimo VFR: teto ${m.vfr.c} ft e visibilidade ${m.vfr.v >= 1000 ? (m.vfr.v / 1000).toString().replace('.', ',') + ' km' : m.vfr.v + ' m'} (${m.vfr.src})` +
-  (m.ifr ? `. Mínimo IFR usado: ${m.ifr.c} ft e ${m.ifr.v} m (${m.ifr.src}, categoria A)` : '. Sem procedimento IFR para uso civil') + (m.note ? '. ' + m.note : '');
+  (m.ifr ? `. Mínimo IFR usado: ${m.ifr.c} ft e ${m.ifr.v} m (${m.ifr.src}, categoria A)` : m.iac ? '. ' + m.iac : '. Sem procedimento IFR para uso civil') + (m.note ? '. ' + m.note : '');
+// fim da validade do TAF (DDHH/DDHH); o mês sai da data mais próxima da emissão ou de agora
+function tafEnd(b) {
+  const x = String(b.rawTAF || '').match(/\s\d{4}\/(\d{2})(\d{2})\s/); if (!x) return null;
+  const ref = b.issue ? new Date(b.issue * 1000) : new Date();
+  return [-1, 0, 1].map(k => Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth() + k, +x[1], +x[2])).sort((p, q) => Math.abs(p - ref) - Math.abs(q - ref))[0];
+}
+const dmhm = d => (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ') + hm(d);
 let wxIds = [];
 function stationsFor(r) {
   const P = r.D.pts, ids = [];
@@ -216,13 +241,14 @@ function fetchLive(ids) {
 const WX_URL = 'https://raw.githubusercontent.com/wagnermarinho-mrn/Rotas-marte/wx-data/wx.json';
 function loadWx(user) {
   if (!wxIds.length) { $('wx').innerHTML = '<p class="nt">Nenhuma estação com METAR perto desta rota.</p>'; return; }
-  $('wxWhen').textContent = 'Buscando...';
+  $('wxWhen').textContent = 'Buscando...'; wxAt = Date.now();
   Promise.all([getW(), fetchLive(wxIds)]).then(() => drawWx(user));
 }
 // cópia atualizada a cada 10 min no ramo wx-data; a do próprio site fica de reserva
 function getW() {
-  const get = u => fetch(u + '?_=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-  return get(WX_URL).then(x => x || get('data/wx.json')).then(x => { W = x; });
+  const get = u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); return fetch(u + '?_=' + Date.now(), { cache: 'no-store', signal: c.signal }).then(r => r.ok ? r.json() : null).catch(() => null).finally(() => clearTimeout(t)); };
+  // se a cópia boa já foi lida nesta visita, uma falha não troca por outra mais velha
+  return get(WX_URL).then(x => x || W || get('data/wx.json')).then(x => { if (x) W = x; });
 }
 function drawWx(user) {
   const [M, T] = wxMerge();
@@ -231,7 +257,7 @@ function drawWx(user) {
   const up = W && W.updated ? new Date(W.updated) : null;
   const srcs = [...new Set(Object.values(M).filter(x => wxIds.includes(x.icaoId)).map(x => x.src))];
   $('wxWhen').textContent = (user ? 'Atualizado agora, às ' + new Date().toLocaleTimeString('pt-BR') + '. ' : '') +
-    'Fonte: ' + (srcs.join(' e ') || 'REDEMET') + '.' + (up ? ' Cópia do site às ' + hm(up) + '.' : '') + (live.ok ? ' Busca direta às ' + hm(live.at) + '.' : live.ok === false ? ' A busca direta não respondeu; mostrando a cópia do site.' : '');
+    'Fonte: ' + (srcs.join(' e ') || 'REDEMET') + '.' + (up ? ' Cópia do site: ' + dmhm(up) + '.' + (Date.now() - up > 40 * 60000 ? ' Atenção: a cópia não está sendo atualizada.' : '') : '') + (live.ok ? ' Busca direta às ' + hm(live.at) + '.' : live.ok === false ? ' A busca direta não respondeu; mostrando a cópia do site.' : '');
 }
 function wxMerge() {
   const M = Object.assign({}, (W && W.metar) || {}), T = Object.assign({}, (W && W.taf) || {});
@@ -244,17 +270,23 @@ function wxTable(ids, M, T) {
   return `<table class="stack wx"><thead><tr><th>Estação</th><th>METAR</th><th>TAF</th></tr></thead><tbody>${ids.map(id => {
     const a = M[id], b = T[id];
     const age = a && a.obsTime ? Math.round((now - a.obsTime) / 60) : null;
-    const st = a ? wxState(id, a.rawOb) : null;
+    const st = a ? wxState(id, a.rawOb, age) : { cls: 'nd', txt: 'Sem METAR', m: null };
+    const te = b ? tafEnd(b) : null, tv = te != null && te < Date.now();
     const old = age != null && age > 60;
-    return `<tr class="${st ? 'w-' + st.cls : ''}"><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${st ? `<span class="fc ${st.cls}">${esc(st.txt)}</span> ` : ''}${age != null ? `<span class="${old ? 'stale' : ''}">${old ? 'Atenção: METAR com ' + fm(age) + ' de idade' : 'observado há ' + fm(age)}</span>` : ''}${a.src ? ` <span class="src">${esc(a.src)}</span>` : ''}</span><span class="mins">${st ? esc(minTxt(st.m)) : ''}</span>` : '<span class="nt">sem METAR nas últimas 3 h</span>'}</td><td>${b ? `<code>${esc(b.rawTAF)}</code>${b.src ? `<span class="via"><span class="src">${esc(b.src)}</span></span>` : ''}` : '<span class="nt">sem TAF</span>'}</td></tr>`;
-  }).join('')}</tbody></table><p class="nt">Verde: dentro do mínimo VFR. Amarelo: só IFR. Vermelho: abaixo do mínimo IFR, ou abaixo do VFR onde não há procedimento IFR. A conta usa o teto (BKN, OVC ou VV mais baixo) e a visibilidade do METAR, comparados com os mínimos mostrados em cada linha, tirados das cartas do AISWEB em 20/12/2026. Confira a carta em vigor antes do voo; a cor não substitui a análise do piloto. <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Abrir a REDEMET</a></p>`;
+    return `<tr class="${st ? 'w-' + st.cls : ''}"><td><b>${esc(id)}</b><span class="via">${esc(stName(id))}</span></td><td>${a ? `<code>${esc(a.rawOb)}</code><span class="via">${st ? `<span class="fc ${st.cls}">${esc(st.txt)}</span> ` : ''}${age != null ? `<span class="${old ? 'stale' : ''}">${old ? 'Atenção: METAR com ' + fm(age) + ' de idade' : 'observado há ' + fm(age)}</span>` : ''}${a.src ? ` <span class="src">${esc(a.src)}</span>` : ''}</span><span class="mins">${st ? esc(minTxt(st.m)) : ''}</span>` : `<span class="fc nd">${esc(st.txt)}</span> <span class="nt">nenhum METAR recebido</span>`}</td><td>${b ? `${tv ? `<span class="stale">TAF vencido desde ${esc(dmhm(new Date(te)))}</span> ` : ''}<code>${esc(b.rawTAF)}</code>${b.src ? `<span class="via"><span class="src">${esc(b.src)}</span></span>` : ''}` : '<span class="nt">sem TAF</span>'}</td></tr>`;
+  }).join('')}</tbody></table><p class="nt"><b>Verde:</b> dentro do mínimo VFR. <b>Laranja:</b> teto e visibilidade dentro do VFR, mas com trovoada, CB ou rajada de 25 kt ou mais. <b>Amarelo:</b> só IFR. <b>Vermelho:</b> abaixo do mínimo IFR, ou abaixo do VFR onde o site não tem mínimo IFR. <b>Cinza:</b> METAR com mais de 1 h 30 min ou sem o dado; não use a cor. A conta usa o teto (BKN, OVC ou VV mais baixo) e a visibilidade observados, sem a tendência (TEMPO, BECMG), comparados com os mínimos mostrados em cada linha, tirados do AISWEB em 20/12/2026 (Marte em 24/12/2026). Confira a carta em vigor antes do voo; a cor não substitui a análise do piloto. <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">Abrir a REDEMET</a></p>`;
 }
 function wxFail() {
   $('wxWhen').textContent = 'Não consegui buscar METAR e TAF agora.';
   $('wx').innerHTML = `<p>Abra direto nas fontes oficiais: <a href="https://redemet.decea.mil.br/" target="_blank" rel="noopener">REDEMET</a> ou <a href="https://aviationweather.gov/data/metar/?ids=${esc(wxIds.join(','))}&taf=on" target="_blank" rel="noopener">aviationweather.gov (${esc(wxIds.join(', '))})</a>.</p>`;
 }
 $('wxRef').addEventListener('click', () => loadWx(true));
-setInterval(() => { if (document.visibilityState !== 'visible') return; if (!$('main').hidden) loadWx(); }, 10 * 60000);
+let wxAt = 0;
+const wxSeen = () => document.visibilityState === 'visible' && !$('main').hidden && wxIds.length;
+setInterval(() => { if (wxSeen()) loadWx(); }, 10 * 60000);
+// a idade anda a cada minuto; ao voltar para a página, corrige na hora e busca de novo
+setInterval(() => { if (wxSeen() && W) drawWx(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!wxSeen()) return; if (W) drawWx(); if (Date.now() - wxAt > 2 * 60000) loadWx(); });
 
 // nascer e pôr do sol (NOAA simplificado), hora de Brasília (UTC-3)
 function sunTimes(lat, lon, d) {
@@ -285,6 +317,17 @@ function windy() {
 }
 
 // ---------- NOTAM ----------
+// avisos com data de fim (data/notam.js): somem sozinhos quando vencem
+function avisosDe(r, now = Date.now()) {
+  const has = c => r.o === c || r.d === c || r.D.pts.some(p => new RegExp('\\b' + c + '\\b').test(p.name));
+  return ((window.NOTAM || {}).avisos || []).filter(a => now <= Date.parse(a.ate) && has(a.ad))
+    .map(a => ({ ...a, agora: now >= Date.parse(a.de) && new Date(now).getUTCHours() === a.h0 }));
+}
+function renderAvisos(r) {
+  const L = avisosDe(r);
+  $('avisos').hidden = !L.length;
+  $('avisos').innerHTML = L.map(a => `<p>${a.agora ? '<span class="fc closed">Em vigor agora</span> ' : ''}<b>${esc(a.tit)}</b></p>${a.p.map(x => `<p>${esc(x)}</p>`).join('')}<p class="nt">Lido no AISWEB em ${esc(a.chk)}. Confira de novo antes do voo.</p>`).join('');
+}
 function renderNotam(r) {
   const P = r.D.pts, ads = [];
   const add = (c, n) => { if (c && /^S[A-Z0-9]{3}$/.test(c) && !ads.some(a => a[0] === c)) ads.push([c, n]); };
@@ -293,7 +336,8 @@ function renderNotam(r) {
   add(r.d, r.dn);
   wxIds.forEach(id => add(id, stName(id)));
   const N = window.NOTAM || { ads: {}, none: [] };
-  const perm = c => { if ((N.skip || []).includes(c)) return ''; const L = (N.ads || {})[c]; if (L && L.length) return `<ul class="perm">${L.map(x => `<li><b>${esc(x.n)}</b> (PERM desde ${esc(x.d)}): ${esc(x.t)}</li>`).join('')}</ul>`; return (N.none || []).includes(c) ? '<span class="nt">Nenhum NOTAM permanente.</span>' : '<span class="nt">NOTAM permanente não conferido para este aeródromo.</span>'; };
+  const av = avisosDe(r);
+  const perm = c => { if ((N.skip || []).includes(c)) return av.filter(a => a.ad === c).map(a => `<p><b>${esc(a.tit)}</b> Detalhes no topo da página.</p>`).join(''); const L = (N.ads || {})[c]; if (L && L.length) return `<ul class="perm">${L.map(x => `<li><b>${esc(x.n)}</b> (PERM desde ${esc(x.d)}): ${esc(x.t)}</li>`).join('')}</ul>`; return (N.none || []).includes(c) ? '<span class="nt">Nenhum NOTAM permanente.</span>' : '<span class="nt">NOTAM permanente não conferido para este aeródromo.</span>'; };
   $('notam').innerHTML = `<div class="ads">${ads.map(([c, n]) => `<div class="ad"><b>${esc(c)}</b><span class="nt">${esc(n)}</span>${perm(c)}<a href="https://aisweb.decea.mil.br/?i=aerodromos&codigo=${esc(c)}#notam" target="_blank" rel="noopener">Todos os NOTAM no AISWEB</a></div>`).join('')}</div>
   <p class="nt">Aqui aparecem só os NOTAM permanentes, conferidos no AISWEB em ${esc(N.checked || '')}. Os temporários mudam todo dia: abra o AISWEB antes de cada voo.</p>
   <p class="nt">No AISWEB, a página de cada aeródromo mostra ROTAER, cartas, NOTAM, nascer e pôr do sol. Rotas de helicóptero e REA: <a href="https://aisweb.decea.mil.br/?i=publicacoes&p=aic" target="_blank" rel="noopener">AIC no AISWEB</a> (AIC N 29/26).</p>`;
@@ -370,6 +414,7 @@ function render(r) {
   const now = new Date(), A = P[0], B = P[P.length - 1], sa = sunTimes(A.lat, A.lon, now), sb = sunTimes(B.lat, B.lon, now);
   $('sun').innerHTML = `<span>Hoje em ${esc(A.name)}: nascer ${sa[0]}, pôr do sol ${sa[1]}</span><span>Em ${esc(r.d)}: nascer ${sb[0]}, pôr do sol ${sb[1]}</span><span class="nt">Hora de Brasília, cálculo aproximado (±2 min).</span>`;
   windy();
+  renderAvisos(r);
   renderNotam(r);
   $('body').innerHTML = r.body;
   retime();

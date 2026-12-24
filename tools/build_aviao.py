@@ -191,7 +191,7 @@ L.update({
  'ÉDEN>RONDON': dict(via='REA ALFA', alt='máx 4000 / mín 3200 ft (AIC: 009°)', freq='FCA NORTE 135,675 (classe G)', note='Rodovia Marechal Rondon, través E de Porto Feliz e W de Itu.'),
  'SDPW>PEDRAS': dict(via='Saída de SDPW (VAC)', alt='conforme a VAC de SDPW; chegar em PEDRAS entre 3200 e 4500 ft', freq='FCA PIRACICABA 125,125; em PEDRAS, FCA NORTE 135,675',
      note='Aviões de instrução perto do aeródromo; urubus na THR 17. Área de paraquedismo em volta de SDPW: confira NOTAM.'),
- 'SBSR>PEDRAS': dict(via='DCT', alt='DCT; 6500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+ 'SBSR>PEDRAS': dict(via='DCT', alt='DCT; 7500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
      note='Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.'),
  'SBAU>PEDRAS': dict(via='DCT', alt='DCT; chegar em PEDRAS abaixo de 4500 ft', freq='Saída de SBAU: confira o AFIS no NOTAM; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
      note='Trecho longo sobre canavial. Serra de São Pedro / Itaqueri (cerca de 3400 ft) antes de PEDRAS. Concentração de pássaros perto da RWY 05 de SBAU.'),
@@ -241,7 +241,7 @@ L.update({
  'H:SBRP>MORRO PIRIPAU': dict(via='circuito', alt='conforme TWR', freq='TORRE RIBEIRÃO 118,000', note='Saída setor E pelo Morro Piripau (VAC de SBRP).'),
  'H:MORRO PIRIPAU>PEDRAS': dict(via='DCT', alt='DCT; abaixo de 5000 ft ao entrar sob a TMA-SP', freq='Saindo do CTR Ribeirão: APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
      note='Rio Claro e a área da AFA (Pirassununga) perto da rota. Cuesta de Analândia e Serra de Itaqueri a oeste (até cerca de 3300 ft).'),
- 'H:SBSR>PEDRAS': dict(via='DCT', alt='DCT; 6500 ft se o teto deixar, por causa da Serra de Itaqueri; abaixo de 5000 ft ao entrar sob a TMA-SP', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
+ 'H:SBSR>PEDRAS': dict(via='DCT', alt='DCT; 7500 ft se o teto deixar, por causa da Serra de Itaqueri; abaixo de 5000 ft ao entrar sob a TMA-SP', freq='RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400',
      note='Saída conforme a VAC de SBSR. Serra de Itaqueri / São Pedro (cerca de 3400 ft) uns 25 NM antes de PEDRAS.'),
  # Sorocaba pela REH RAPOSO
  'SDCO>CLUBE': dict(via='Saída de SDCO pela REH RAPOSO', alt='conforme TORRE SOROCABA', freq='TORRE SOROCABA 118,800', note='Saída compulsória pelo CLUBE no sentido leste. Chame a TWR em CLUBE para prosseguir.'),

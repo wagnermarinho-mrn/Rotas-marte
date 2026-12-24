@@ -1,5 +1,5 @@
 {
- "gerado": "21/12/2026 15:19 UTC",
+ "gerado": "22/12/2026 13:53 UTC",
  "fonte": "AIC N 29/26 (REH e REA da TMA-SP), VAC e ROTAER, como conferidos pelo site em 20/12/2026. Trechos DCT, notas e rumos são do site.",
  "aviso": "Não é fonte oficial. Confira na AIC em vigor.",
  "pontos": [
@@ -170,6 +170,12 @@
    "lat": -23.413889,
    "lon": -46.037222,
    "coord": "23°24'50\"S 046°02'14\"W (AIC, REA BRAVO)"
+  },
+  {
+   "name": "HPARK",
+   "lat": -23.564818,
+   "lon": -46.830227,
+   "coord": "23°33'53\"S 046°49'49\"W (Helipark, coordenada do arquivo da rota)"
   },
   {
    "name": "ILHA ANCHIETA",
@@ -482,6 +488,12 @@
    "lat": -22.175,
    "lon": -51.424444,
    "coord": "22°10'30\"S 051°25'28\"W (ROTAER, ARP)"
+  },
+  {
+   "name": "SBJH",
+   "lat": -23.426944,
+   "lon": -47.165833,
+   "coord": "23°25'37\"S 047°09'57\"W (ROTAER, ARP)"
   },
   {
    "name": "SBMT",
@@ -1181,7 +1193,7 @@
    "de": "SBSR",
    "para": "PEDRAS",
    "via": "DCT",
-   "alt": "sugestão 5500 ft (nível VFR para RM 162°); 6500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft",
+   "alt": "sugestão 5500 ft (nível VFR para RM 162°); 7500 ft se o teto deixar, por causa da Serra de Itaqueri; chegar em PEDRAS abaixo de 4500 ft",
    "rm": 162,
    "nm": 158.0,
    "freq": "RÁDIO RIO PRETO 130,850 na saída; depois o APP da área (ver ERC); antes de PEDRAS, APP-YS 122,400",
@@ -1312,6 +1324,19 @@
    ]
   },
   {
+   "de": "RODOANEL RAPOSO",
+   "para": "HPARK",
+   "via": "DCT ao heliponto",
+   "alt": "desça a partir do Rodoanel",
+   "rm": 348,
+   "nm": 2.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Cerca de 2 NM do Rodoanel ao heliponto.",
+   "rotas": [
+    "sbjh-hpark"
+   ]
+  },
+  {
    "de": "PARAIBUNA",
    "para": "SJCI",
    "via": "DCT pela Rodovia dos Tamoios, depois CTR-SJ",
@@ -1416,6 +1441,19 @@
    ]
   },
   {
+   "de": "MAILASQUI",
+   "para": "SBJH",
+   "via": "Portão MAILASQUI, depois conforme a Rádio Catarina",
+   "alt": "conforme a Rádio Catarina; para o RNP X RWY 12 use a carta e a base de dados do equipamento",
+   "rm": 350,
+   "nm": 9.9,
+   "freq": "RÁDIO CATARINA 131,800 antes de entrar na FIZ-Catarina",
+   "nota": "Aeródromo a 2549 ft. Pista 12/30 (2470 m), cabeceira 12 deslocada 173 m. Toque e arremetida proibidos, exceto aeronaves baseadas. Helicóptero só faz aproximação direta ao pátio com autorização da Rádio Catarina (ROTAER). Pássaros cruzando 08-10h e 19-21h (hora local). Telefone da rádio: (11) 4130-4874.",
+   "rotas": [
+    "hpark-sbjh"
+   ]
+  },
+  {
    "de": "ESCOLA PM",
    "para": "ABRIL",
    "via": "Portão de SBMT",
@@ -1478,6 +1516,19 @@
    "nota": "Na FIZ-Sorocaba o setor E entra e sai pelos portões INDUSTRIAL e RAPOSO (Tabela 7 da AIC).",
    "rotas": [
     "sbmt-sdco-rea"
+   ]
+  },
+  {
+   "de": "SBJH",
+   "para": "MAILASQUI",
+   "via": "Saída conforme a Rádio Catarina, portão MAILASQUI",
+   "alt": "chegue em MAILASQUI a 4000 ft (altitude da REH RAPOSO no sentido leste)",
+   "rm": 170,
+   "nm": 9.9,
+   "freq": "RÁDIO CATARINA 131,800 até MAILASQUI; depois FCA NORTE 135,675",
+   "nota": "Tráfego de SBJH entra e sai por ALUMÍNIO ou MAILASQUI.",
+   "rotas": [
+    "sbjh-hpark"
    ]
   },
   {
@@ -1570,6 +1621,19 @@
    "nota": "SANTOS DUMONT é portão de Amarais. Aeromodelismo na SBR-403 (teto 2700 ft) ao sul da pista de Amarais.",
    "rotas": [
     "sdyh-sbmt"
+   ]
+  },
+  {
+   "de": "HPARK",
+   "para": "RODOANEL RAPOSO",
+   "via": "Saída do heliponto, DCT",
+   "alt": "suba para entrar na REH RAPOSO a 3400-3600 ft",
+   "rm": 168,
+   "nm": 2.0,
+   "freq": "COORDENAÇÃO HELICÓPTERO 127,350",
+   "nota": "Cerca de 2 NM até o Rodoanel na Raposo Tavares.",
+   "rotas": [
+    "hpark-sbjh"
    ]
   },
   {
@@ -3347,7 +3411,8 @@
    "freq": "FCA SUL 126,650",
    "nota": "Heliponto SDNI entre EXTRA COTIA e VARGEM GRANDE; REA OSCAR acima em VARGEM GRANDE.",
    "rotas": [
-    "sbmt-sdco"
+    "sbmt-sdco",
+    "hpark-sbjh"
    ]
   },
   {
@@ -3360,7 +3425,8 @@
    "freq": "FCA SUL 126,650; no Rodoanel, COORDENAÇÃO HELICÓPTERO 127,350",
    "nota": "",
    "rotas": [
-    "sdco-sbmt"
+    "sdco-sbmt",
+    "sbjh-hpark"
    ]
   },
   {
@@ -3386,7 +3452,8 @@
    "freq": "FCA NORTE 135,675",
    "nota": "Aviões acima no cruzamento da REA OSCAR (VARGEM GRANDE).",
    "rotas": [
-    "sdco-sbmt"
+    "sdco-sbmt",
+    "sbjh-hpark"
    ]
   },
   {
@@ -3425,7 +3492,8 @@
    "freq": "FCA SUL 126,650 ao sair do Rodoanel",
    "nota": "Cruzamento com a REA PAPA em EXTRA COTIA.",
    "rotas": [
-    "sbmt-sdco"
+    "sbmt-sdco",
+    "hpark-sbjh"
    ]
   },
   {
@@ -3464,7 +3532,8 @@
    "freq": "FCA NORTE 135,675 (tabela da REH; o item 6.2.4 manda FCA SUL na Raposo)",
    "nota": "Trecho mais alto da saída.",
    "rotas": [
-    "sbmt-sdco"
+    "sbmt-sdco",
+    "hpark-sbjh"
    ]
   },
   {
@@ -3477,7 +3546,8 @@
    "freq": "FCA SUL 126,650",
    "nota": "Aeródromo SDNI à margem sul da rodovia entre VARGEM GRANDE e EXTRA COTIA. Aviões acima na REA PAPA (EXTRA COTIA).",
    "rotas": [
-    "sdco-sbmt"
+    "sdco-sbmt",
+    "sbjh-hpark"
    ]
   },
   {

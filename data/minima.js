@@ -1,13 +1,16 @@
 // Mínimos usados nas cores do METAR (conferidos em 20/12/2026 nas cartas do AISWEB).
 // vfr: teto e visibilidade do mínimo VFR. ifr: o mínimo direto (straight-in) da carta IAC indicada:
 // teto = altura sobre a cabeceira (OCH) e visibilidade da carta (sem ALS, ou com ALS no ILS).
+// heli: mínimo VFR que vale só nas rotas de helicóptero. iac: há procedimento IFR, mas o mínimo não entra na conta. SBMT relido em 24/12/2026.
 // Onde a carta não traz mínimo VFR, vale o padrão da ICA 100-12 (1500 ft e 5 km).
 (function(){
 const P='ICA 100-12 (padrão)';
 const v=(c,vis,src)=>({c:c,v:vis,src:src||P});
 const i=(c,vis,src)=>({c:c,v:vis,src:src});
 window.MINIMA={
-SBMT:{vfr:v(700,5000,'VAC SBMT item 3.2, teto 700 ft; visibilidade 5 km do ROTAER'),ifr:null,note:'Sem IAC. O ROTAER traz 1500 ft e 5 km para pouso e circuito.'},
+SBMT:{vfr:v(1500,5000,'ROTAER, pouso e circuito nas pistas 12/30'),
+ heli:v(700,5000,'só helicóptero: VAC SBMT item 3.2, AMDT 2613A1; visibilidade 5 km do ROTAER'),ifr:null,
+ iac:'A IAC RNP A RWY 12 (AMDT 2613A1) fica fora de uso até 27/12/2026 às 23h59 (NOTAM F7278/26); o mínimo dela não entra nesta conta, veja a carta'},
 SBSP:{vfr:v(1500,5000),ifr:i(200,800,'IAC ILS V RWY 35L, AMDT 2608A1 (visibilidade lida de forma incompleta: conferir na carta)')},
 SBGR:{vfr:v(1500,5000),ifr:i(200,800,'IAC ILS R RWY 10R, AMDT 2504A1, com ALS')},
 SBKP:{vfr:v(1500,5000),ifr:i(200,800,'IAC ILS Z RWY 15, AMDT 2510A1, com ALS')},

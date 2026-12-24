@@ -96,6 +96,7 @@ for r in out:
                             if q[k].get(f): q[k][f] = q[k][f].replace(a, b)
     # as câmeras agora ficam no fim da página: tira a lista repetida de dentro do texto da rota
     r['body'] = _cut(r['body'], ['<h2>Câmeras públicas</h2>', '<h2>Câmeras no trajeto</h2>'])
+    r['body'] = r['body'].replace('Elevação 2372 ft', 'Elevação 2370 ft')  # VAC e ROTAER de SBMT, 24/12/2026
 
 # câmeras extras (achadas depois): entram na rota se ficam a até 10 NM de um ponto ou 60 NM do destino
 import math, subprocess, sys
