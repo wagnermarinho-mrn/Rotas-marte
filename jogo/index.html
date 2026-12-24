@@ -1820,7 +1820,7 @@ function drawTitle() {
   ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(cx - 9, 150); ctx.quadraticCurveTo(cx + f / 2, 105, cx + 9, 150); ctx.fill();
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4c2'; ctx.font = 'bold 64px Georgia,serif'; ctx.fillText('BRASA', cx, 228);
   ctx.font = 'italic 24px Georgia,serif'; ctx.fillStyle = '#bfe2ff'; ctx.fillText('e o Relógio de Vélia', cx, 262);
-  if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 310); }
+  if (menuMode === 'confirm') { ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Isso apaga o jogo salvo. Tem certeza?', cx, 290); }
   if (menuMode === 'diff') { ctx.font = 'bold 18px system-ui,sans-serif'; ctx.fillStyle = '#ffd0a0'; ctx.fillText('Escolha a dificuldade', cx, 292); }
   drawMenu(titleItems(), menuMode === 'diff' ? 318 : 330);
   if (menuMode === 'diff') { const dk = ['easy', 'normal', 'hard'][menuSel]; ctx.font = '14px system-ui,sans-serif'; ctx.fillStyle = '#f3e6d6'; ctx.textAlign = 'center'; ctx.fillText(dk ? DIFFS[dk].desc : '', cx, H - 8); }
